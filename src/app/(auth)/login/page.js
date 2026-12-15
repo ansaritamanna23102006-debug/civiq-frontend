@@ -50,9 +50,14 @@ export default function LoginPage() {
       )}
 
       {statusMsg && (
-        <div style={{ padding: "0.85rem 0.95rem", borderRadius: 10, background: "var(--civiq-green-soft)", color: "#0e6606", fontSize: "0.85rem", fontWeight: 600, marginBottom: "1rem", border: "1px solid #c2e2c0", display: "flex", gap: "0.5rem", alignItems: "flex-start" }}>
-          <span style={{ marginTop: 2, flexShrink: 0 }}><CheckCircleIcon size={16} /></span>
-          <span>{statusMsg}</span>
+        <div style={{ padding: "0.85rem 0.95rem", borderRadius: 10, background: "var(--civiq-green-soft)", color: "#0e6606", fontSize: "0.85rem", fontWeight: 600, marginBottom: "1rem", border: "1px solid #c2e2c0", display: "flex", flexDirection: "column", gap: "0.55rem" }}>
+          <div style={{ display: "flex", gap: "0.5rem", alignItems: "flex-start" }}>
+            <span style={{ marginTop: 2, flexShrink: 0 }}><CheckCircleIcon size={16} /></span>
+            <span>{statusMsg}</span>
+          </div>
+          <Link href="/explore" className="btn-primary btn-sm" style={{ alignSelf: "flex-start" }}>
+            Continue to Explore &rarr;
+          </Link>
         </div>
       )}
 

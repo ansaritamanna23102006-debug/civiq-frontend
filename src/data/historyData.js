@@ -19,7 +19,7 @@ export const HISTORY_PERIODS = [
     id: "1950-1960",
     range: "1950–1960",
     title: "Establishing Democracy",
-    image: "/images/hero-parliament.jpg",
+    image: "/images/cat-democracy.jpg",
     primeMinisters: ["Jawaharlal Nehru"],
     overview:
       "Universal adult franchise was tested in the landmark 1951–52 General Election, states were reorganized along linguistic lines, and foundational public institutions took shape.",

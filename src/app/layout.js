@@ -1,14 +1,22 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "CIVIQ – India's Civic Intelligence Platform",
+  title: "CIVIQ — Know more. Verify everything.",
   description:
-    "Understand India. Decide Better. Explore India's political landscape, economic performance, Constitution, and democratic systems with facts, data, and transparency.",
+    "CIVIQ brings together verified information and public data on India's politics, economy and governance, so you can check a claim before you share it.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body suppressHydrationWarning>{children}</body>
     </html>
   );

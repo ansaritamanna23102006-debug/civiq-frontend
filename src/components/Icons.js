@@ -23,40 +23,6 @@ export function IndiaFlagIcon({ width = 18, height = 12 }) {
   );
 }
 
-export function AshokaChakraWatermark({ className = "" }) {
-  const spokes = Array.from({ length: 24 }, (_, i) => i * 15);
-  return (
-    <svg className={className} viewBox="0 0 200 200" fill="none" aria-hidden="true">
-      <circle cx="100" cy="100" r="88" stroke="#17233B" strokeWidth="5" />
-      <circle cx="100" cy="100" r="78" stroke="#17233B" strokeWidth="1.5" />
-      <circle cx="100" cy="100" r="16" stroke="#17233B" strokeWidth="3" />
-      {spokes.map((deg) => (
-        <line
-          key={deg}
-          x1="100"
-          y1="100"
-          x2="100"
-          y2="22"
-          stroke="#17233B"
-          strokeWidth="2.2"
-          transform={`rotate(${deg} 100 100)`}
-        />
-      ))}
-    </svg>
-  );
-}
-
-export function HeritageSkylineSVG() {
-  return (
-    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" style={{ width: "100%", height: "100%" }} aria-hidden="true">
-      <path
-        d="M0 120V92H45V70L65 55L85 70V92H125V62H145V48L155 38L165 48V62H185V92H235V72C235 55 260 40 275 40C290 40 315 55 315 72V92H355V60H380V44H420V60H445V92H495V74L515 50L535 74V92H585V66H605V35C605 22 622 14 635 14C648 14 665 22 665 35V66H685V92H740V58H768V30L785 18L802 30V58H830V92H885V68C885 45 920 26 945 26C970 26 1005 45 1005 68V92H1055V62H1095V42L1115 28L1135 42V62H1175V92H1230V72H1255V48H1290V72H1320V92H1370V66L1395 45L1420 66V92H1440V120H0Z"
-        fill="#8E6E4E"
-      />
-    </svg>
-  );
-}
-
 export function SearchIcon({ size = 18 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
