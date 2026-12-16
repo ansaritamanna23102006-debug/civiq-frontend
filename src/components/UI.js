@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRightIcon } from "./Icons";
 import { SourceAttribution } from "./DataStates";
 
-export function PageHeader({ kicker, title, description, badge, actions }) {
+export function PageHeader({ kicker, title, description, actions }) {
   return (
     <section
       style={{
@@ -30,7 +30,6 @@ export function PageHeader({ kicker, title, description, badge, actions }) {
                 {description}
               </p>
             )}
-            {badge && <div style={{ marginTop: "0.85rem" }}>{badge}</div>}
           </div>
           {actions && <div style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem" }}>{actions}</div>}
         </div>

@@ -1,0 +1,1057 @@
+/* ==========================================================
+   CIVIQ Constitution Book — Physical Hardcover & 3D Page Turn
+   ========================================================== */
+
+.cbook-page-wrap {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 76px);
+  padding: 0.9rem 1.75rem 2.25rem;
+  background:
+    radial-gradient(circle at 0% 100%, rgba(214, 154, 36, 0.12) 0%, transparent 34%),
+    radial-gradient(circle at 100% 100%, rgba(21, 127, 61, 0.08) 0%, transparent 34%),
+    var(--civiq-ivory);
+  overflow-x: hidden;
+}
+
+.cbook-page-wrap.is-embedded {
+  min-height: 0;
+  padding-bottom: 1.5rem;
+}
+
+.cbook-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 1240px;
+  margin: 0 auto 1.15rem;
+}
+
+.cbook-page-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 700;
+  color: var(--civiq-charcoal);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.cbook-page-subtitle {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--civiq-text-muted);
+}
+
+.cbook-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 10px;
+  background: var(--civiq-white);
+  border: 1px solid var(--civiq-border);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--civiq-charcoal);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.cbook-back-btn:hover {
+  border-color: var(--civiq-red);
+  color: var(--civiq-red);
+}
+
+/* Centered Hardcover Stage — deliberately bounded (~78% of reading area, max 1040px) */
+.cbook-stage {
+  width: clamp(660px, 79%, 1040px);
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Mahogany Leather & Antique Gold Hardcover Binding */
+.cbook-cover {
+  position: relative;
+  width: 100%;
+  padding: 9px 13px 13px;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #752a19 0%, #521a0e 45%, #3d1108 100%);
+  border: 1.5px solid #b58333;
+  box-shadow:
+    0 24px 48px rgba(34, 18, 10, 0.24),
+    0 8px 18px rgba(34, 18, 10, 0.14),
+    inset 0 1px 0 rgba(255, 232, 182, 0.35),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Antique brass corner accents on the physical mahogany cover */
+.cbook-brass-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: #d69a24;
+  border-style: solid;
+  pointer-events: none;
+  z-index: 3;
+}
+.cbook-brass-tl { top: 3px; left: 3px; border-width: 2px 0 0 2px; border-radius: 6px 0 0 0; }
+.cbook-brass-tr { top: 3px; right: 3px; border-width: 2px 2px 0 0; border-radius: 0 6px 0 0; }
+.cbook-brass-bl { bottom: 3px; left: 3px; border-width: 0 0 2px 2px; border-radius: 0 0 0 6px; }
+.cbook-brass-br { bottom: 3px; right: 3px; border-width: 0 2px 2px 0; border-radius: 0 0 6px 0; }
+
+/* Visible Stacked Paper Edges (Left, Right & Bottom thickness) */
+.cbook-pages-stack {
+  position: relative;
+  border-radius: 4px;
+  padding: 2px 9px 9px;
+  background:
+    linear-gradient(
+      to bottom,
+      #f8efe1 0%,
+      #eadbc4 52%,
+      #d8c2a3 100%
+    );
+  box-shadow:
+    inset 6px 0 0 #efe2cf,
+    inset 7px 0 0 #d5be9e,
+    inset 10px 0 0 #f7eddc,
+    inset -6px 0 0 #efe2cf,
+    inset -7px 0 0 #d5be9e,
+    inset -10px 0 0 #f7eddc,
+    inset 0 -6px 0 #eadbc4,
+    inset 0 -7px 0 #cbb28e,
+    0 3px 10px rgba(23, 23, 23, 0.18);
+}
+
+/* Red & Antique Gold Ribbon Bookmark hanging below bottom centre spine */
+.cbook-ribbon-bookmark {
+  position: absolute;
+  left: 50%;
+  bottom: -26px;
+  width: 24px;
+  height: 30px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to right,
+    #7f0911 0%,
+    #a80f19 32%,
+    #d69a24 46%,
+    #a80f19 54%,
+    #7f0911 100%
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+  box-shadow: 0 5px 10px rgba(23, 23, 23, 0.25);
+  z-index: 8;
+  pointer-events: none;
+}
+
+.cbook-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: clamp(440px, calc(100vh - 210px), 545px);
+  border-radius: 4px;
+  background: #e6d5be;
+  perspective: 3000px;
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+/* Realistic Centre Spine Gutter Shadow */
+.cbook-spread::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  left: 50%;
+  width: 38px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to right,
+    rgba(62, 34, 16, 0) 0%,
+    rgba(62, 34, 16, 0.08) 32%,
+    rgba(42, 20, 8, 0.28) 50%,
+    rgba(62, 34, 16, 0.08) 68%,
+    rgba(62, 34, 16, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 9;
+}
+
+.cbook-folio {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0.72rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.cbook-folio-left {
+  border-radius: 4px 16px 14px 4px / 4px 6px 6px 4px;
+  background: linear-gradient(
+    to right,
+    #f6ebd9 0%,
+    #fffaf2 6%,
+    #fffdf9 76%,
+    #fbf2e4 92%,
+    #eadac3 100%
+  );
+  box-shadow:
+    inset -12px 0 18px rgba(72, 42, 18, 0.09),
+    inset 2px 0 4px rgba(130, 92, 50, 0.14);
+}
+
+.cbook-folio-right {
+  border-radius: 16px 4px 4px 14px / 6px 4px 4px 6px;
+  background: linear-gradient(
+    to left,
+    #f6ebd9 0%,
+    #fffaf2 6%,
+    #fffdf9 76%,
+    #fbf2e4 92%,
+    #eadac3 100%
+  );
+  box-shadow:
+    inset 12px 0 18px rgba(72, 42, 18, 0.09),
+    inset -2px 0 4px rgba(130, 92, 50, 0.14);
+}
+
+.cbook-paper-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(166, 128, 78, 0.06) 1px, transparent 0);
+  background-size: 16px 16px;
+  opacity: 0.55;
+}
+
+/* Ornate Double Red & Gold Page Border */
+.cbook-ornate-frame {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.95rem 1.2rem;
+  background: rgba(255, 253, 249, 0.94);
+  border: 1.8px solid var(--civiq-red);
+  outline: 1.1px solid var(--civiq-gold);
+  outline-offset: -6px;
+  box-shadow: inset 0 0 0 8px rgba(255, 250, 241, 0.72);
+  overflow: hidden;
+}
+
+.cbook-corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 2;
+}
+.cbook-corner-tl { top: 4px; left: 4px; }
+.cbook-corner-tr { top: 4px; right: 4px; transform: scaleX(-1); }
+.cbook-corner-bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+.cbook-corner-br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+
+/* Left Folio Typography & Elements */
+.cbook-left-frame {
+  text-align: center;
+  align-items: center;
+}
+
+.cbook-emblem-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  margin-top: 0.15rem;
+}
+
+.cbook-motto {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #8a601b;
+}
+
+.cbook-cover-title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.5rem;
+}
+
+.cbook-main-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.32rem, 1.9vw, 1.72rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--civiq-charcoal);
+  margin: 0;
+}
+
+.cbook-part-subtitle {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--civiq-red);
+  padding: 0.38rem 0.65rem 0;
+  border-top: 1px solid var(--civiq-border);
+  line-height: 1.35;
+  max-width: 100%;
+}
+
+.cbook-small-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 110px;
+  color: var(--civiq-gold);
+}
+.cbook-small-divider span {
+  flex: 1;
+  height: 1px;
+  background: var(--civiq-gold);
+  opacity: 0.7;
+}
+.cbook-small-divider i {
+  font-style: normal;
+  font-size: 0.65rem;
+}
+
+.cbook-edition-box {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border-radius: 9px;
+  background: #fbf4e7;
+  border: 1px solid #e6d7be;
+  text-align: left;
+}
+.cbook-edition-box.is-omitted {
+  background: #f5f2ed;
+  border-color: var(--civiq-border);
+}
+.cbook-edition-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8a5d0b;
+  margin-bottom: 0.2rem;
+}
+.cbook-edition-box.is-omitted .cbook-edition-label {
+  color: var(--civiq-text-muted);
+}
+.cbook-edition-text {
+  font-size: 0.74rem;
+  color: var(--civiq-charcoal);
+  line-height: 1.42;
+  margin: 0;
+}
+
+/* Right Folio Elements (Decorative Red Ribbon Header + Article Body + Context Box) */
+.cbook-right-frame {
+  justify-content: flex-start;
+  gap: 0.55rem;
+}
+
+.is-very-dense .cbook-right-frame {
+  padding: 0.7rem 0.98rem;
+  gap: 0.35rem;
+}
+
+.cbook-right-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.32rem;
+  padding-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+.is-very-dense .cbook-right-header {
+  gap: 0.22rem;
+  padding-top: 0;
+}
+
+.cbook-mobile-part-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #8a5d0b;
+}
+
+.cbook-article-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.28rem 1.05rem;
+  background: linear-gradient(135deg, #b5131e 0%, #8a0b14 100%);
+  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid #d69a24;
+  border-radius: 4px;
+  box-shadow: 0 3px 8px rgba(138, 11, 20, 0.22);
+}
+.cbook-article-ribbon.is-omitted {
+  background: linear-gradient(135deg, #686058 0%, #4e4740 100%);
+  border-color: #cfc4b4;
+}
+
+.cbook-ribbon-diamond {
+  width: 5px;
+  height: 5px;
+  background: #f6ce74;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.cbook-article-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.35vw, 1.24rem);
+  font-weight: 700;
+  color: var(--civiq-charcoal);
+  line-height: 1.24;
+  margin: 0.1rem 0 0;
+}
+.is-dense .cbook-article-title {
+  font-size: 0.98rem;
+}
+.is-very-dense .cbook-article-title {
+  font-size: clamp(0.84rem, 1.05vw, 0.95rem);
+  line-height: 1.2;
+}
+
+.cbook-ornament-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 145px;
+}
+.cbook-ornament-rule span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #d69a24, transparent);
+}
+
+.cbook-article-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: auto;
+  margin-bottom: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.65rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.is-very-dense .cbook-article-body {
+  margin-top: 0;
+  margin-bottom: 0;
+  gap: 0.38rem;
+}
+
+.cbook-point-main {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: var(--civiq-charcoal);
+  margin: 0;
+}
+.is-dense .cbook-point-main {
+  font-size: 0.83rem;
+  line-height: 1.46;
+}
+.is-very-dense .cbook-point-main {
+  font-size: clamp(0.7rem, 0.9vw, 0.77rem);
+  line-height: 1.34;
+}
+
+.cbook-context-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  background: #fbf1d9;
+  border: 1px solid #e7d19b;
+  border-left: 3.5px solid var(--civiq-red);
+  flex-shrink: 0;
+}
+.cbook-context-box.is-omitted {
+  background: #f5f2ed;
+  border-color: var(--civiq-border);
+  border-left-color: #71685f;
+}
+.is-very-dense .cbook-context-box {
+  padding: 0.42rem 0.62rem;
+  gap: 0.42rem;
+}
+
+.cbook-context-icon {
+  color: var(--civiq-red);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.cbook-context-box.is-omitted .cbook-context-icon {
+  color: var(--civiq-text-muted);
+}
+
+.cbook-context-copy {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--civiq-charcoal);
+}
+.cbook-context-copy strong {
+  color: var(--civiq-red-deep);
+}
+.cbook-context-box.is-omitted .cbook-context-copy strong {
+  color: var(--civiq-charcoal);
+}
+.is-dense .cbook-context-copy {
+  font-size: 0.76rem;
+  line-height: 1.38;
+}
+.is-very-dense .cbook-context-copy {
+  font-size: clamp(0.67rem, 0.84vw, 0.73rem);
+  line-height: 1.32;
+}
+
+/* Outer Page Corner Turn Hotspots */
+.cbook-corner-turn-btn {
+  position: absolute;
+  bottom: 0;
+  width: 58px;
+  height: 58px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color 0.2s ease;
+}
+.cbook-corner-turn-next {
+  right: 0;
+  border-radius: 28px 0 4px 0;
+}
+.cbook-corner-turn-next:hover:not(:disabled) {
+  background: linear-gradient(315deg, rgba(214, 154, 36, 0.28) 0%, rgba(255, 255, 255, 0) 62%);
+}
+.cbook-corner-turn-prev {
+  left: 0;
+  border-radius: 0 28px 0 4px;
+}
+.cbook-corner-turn-prev:hover:not(:disabled) {
+  background: linear-gradient(45deg, rgba(214, 154, 36, 0.28) 0%, rgba(255, 255, 255, 0) 62%);
+}
+.cbook-corner-turn-btn:disabled {
+  cursor: default;
+}
+
+/* ==========================================================
+   3D Supple 3-Segment Paper Page-Turning Animation (560ms)
+   ========================================================== */
+.cbook-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  transform-style: preserve-3d;
+  z-index: 16;
+  pointer-events: none;
+}
+
+.cbook-leaf-next {
+  left: 50%;
+}
+
+.cbook-leaf-prev {
+  left: 0;
+}
+
+/* Chained paper strips (spine -> middle -> outer edge) so paper bends in an arc */
+.cbook-seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.cbook-seg-next-1 {
+  left: 0;
+  width: 33.3334%;
+  transform-origin: left center;
+  animation: cbookSegNext1 0.64s cubic-bezier(0.24, 0.78, 0.32, 1) forwards;
+}
+.cbook-seg-next-2 {
+  left: 100%;
+  width: 100%;
+  transform-origin: left center;
+  animation: cbookSegNext2 0.64s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+}
+.cbook-seg-next-3 {
+  left: 100%;
+  width: 100%;
+  transform-origin: left center;
+  animation: cbookSegNext3 0.64s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+}
+
+.cbook-seg-prev-1 {
+  right: 0;
+  width: 33.3334%;
+  transform-origin: right center;
+  animation: cbookSegPrev1 0.64s cubic-bezier(0.24, 0.78, 0.32, 1) forwards;
+}
+.cbook-seg-prev-2 {
+  right: 100%;
+  width: 100%;
+  transform-origin: right center;
+  animation: cbookSegPrev2 0.64s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+}
+.cbook-seg-prev-3 {
+  right: 100%;
+  width: 100%;
+  transform-origin: right center;
+  animation: cbookSegPrev3 0.64s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+}
+
+.cbook-seg-face {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -0.5px;
+  right: -0.5px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.cbook-seg-face.is-back-next {
+  transform: rotateY(180deg);
+}
+
+.cbook-seg-face.is-back-prev {
+  transform: rotateY(-180deg);
+}
+
+.cbook-seg-clip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.cbook-seg-sheet {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 300%;
+}
+
+.cbook-seg-sheet.slice-0 { left: 0; }
+.cbook-seg-sheet.slice-1 { left: -100%; }
+.cbook-seg-sheet.slice-2 { left: -200%; }
+
+/* Delicate paper curvature light & shadow highlights across turning segments */
+.cbook-seg-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.cbook-seg-next-1 .is-front::after { animation: cbookSheenInner 0.64s ease-in-out forwards; }
+.cbook-seg-next-2 .is-front::after { animation: cbookSheenMid 0.64s ease-in-out forwards; }
+.cbook-seg-next-3 .is-front::after { animation: cbookSheenOuter 0.64s ease-in-out forwards; }
+.cbook-seg-next-1 .is-back-next::after { animation: cbookSheenBackInner 0.64s ease-in-out forwards; }
+.cbook-seg-next-2 .is-back-next::after { animation: cbookSheenBackMid 0.64s ease-in-out forwards; }
+.cbook-seg-next-3 .is-back-next::after { animation: cbookSheenBackOuter 0.64s ease-in-out forwards; }
+
+.cbook-seg-prev-1 .is-front::after { animation: cbookSheenInner 0.64s ease-in-out forwards; }
+.cbook-seg-prev-2 .is-front::after { animation: cbookSheenMid 0.64s ease-in-out forwards; }
+.cbook-seg-prev-3 .is-front::after { animation: cbookSheenOuter 0.64s ease-in-out forwards; }
+.cbook-seg-prev-1 .is-back-prev::after { animation: cbookSheenBackInner 0.64s ease-in-out forwards; }
+.cbook-seg-prev-2 .is-back-prev::after { animation: cbookSheenBackMid 0.64s ease-in-out forwards; }
+.cbook-seg-prev-3 .is-back-prev::after { animation: cbookSheenBackOuter 0.64s ease-in-out forwards; }
+
+/* Subtle moving soft shadow cast onto underlying page beneath the turning sheet */
+.cbook-cast-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  pointer-events: none;
+  z-index: 12;
+}
+.cbook-cast-shadow-next {
+  left: 50%;
+  animation: cbookCastShadowNext 0.64s cubic-bezier(0.24, 0.78, 0.32, 1) forwards;
+}
+.cbook-cast-shadow-prev {
+  left: 0;
+  animation: cbookCastShadowPrev 0.64s cubic-bezier(0.24, 0.78, 0.32, 1) forwards;
+}
+
+/* Single continuous curve on spine sweep + smooth sine wave curl on outer strips */
+@keyframes cbookSegNext1 {
+  0%   { transform: rotateY(0deg); }
+  100% { transform: rotateY(-180deg); }
+}
+
+@keyframes cbookSegNext2 {
+  0%   { transform: rotateY(0deg); }
+  24%  { transform: rotateY(-14deg); }
+  68%  { transform: rotateY(10deg); }
+  100% { transform: rotateY(0deg); }
+}
+
+@keyframes cbookSegNext3 {
+  0%   { transform: rotateY(0deg); }
+  20%  { transform: rotateY(-22deg); }
+  70%  { transform: rotateY(14deg); }
+  100% { transform: rotateY(0deg); }
+}
+
+@keyframes cbookSegPrev1 {
+  0%   { transform: rotateY(0deg); }
+  100% { transform: rotateY(180deg); }
+}
+
+@keyframes cbookSegPrev2 {
+  0%   { transform: rotateY(0deg); }
+  24%  { transform: rotateY(14deg); }
+  68%  { transform: rotateY(-10deg); }
+  100% { transform: rotateY(0deg); }
+}
+
+@keyframes cbookSegPrev3 {
+  0%   { transform: rotateY(0deg); }
+  20%  { transform: rotateY(22deg); }
+  70%  { transform: rotateY(-14deg); }
+  100% { transform: rotateY(0deg); }
+}
+
+@keyframes cbookTurnNextMobile {
+  0%   { transform: rotateY(0deg); }
+  100% { transform: rotateY(-108deg); }
+}
+
+@keyframes cbookTurnPrevMobile {
+  0%   { transform: rotateY(-108deg); }
+  100% { transform: rotateY(0deg); }
+}
+
+@keyframes cbookSheenInner {
+  0%   { background: transparent; }
+  48%  { background: linear-gradient(to right, rgba(62, 34, 16, 0.12) 0%, rgba(62, 34, 16, 0.06) 100%); }
+  100% { background: linear-gradient(to right, rgba(62, 34, 16, 0.14) 0%, rgba(62, 34, 16, 0.08) 100%); }
+}
+@keyframes cbookSheenMid {
+  0%   { background: transparent; }
+  48%  { background: linear-gradient(to right, rgba(62, 34, 16, 0.06) 0%, rgba(255, 255, 255, 0.12) 60%, rgba(255, 255, 255, 0.16) 100%); }
+  100% { background: linear-gradient(to right, rgba(62, 34, 16, 0.08) 0%, rgba(62, 34, 16, 0.03) 100%); }
+}
+@keyframes cbookSheenOuter {
+  0%   { background: transparent; }
+  48%  { background: linear-gradient(to right, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 70%, rgba(62, 34, 16, 0.04) 100%); }
+  100% { background: linear-gradient(to right, rgba(62, 34, 16, 0.03) 0%, transparent 100%); }
+}
+@keyframes cbookSheenBackInner {
+  0%   { background: linear-gradient(to left, rgba(62, 34, 16, 0.14) 0%, rgba(62, 34, 16, 0.08) 100%); }
+  55%  { background: linear-gradient(to left, rgba(62, 34, 16, 0.1) 0%, rgba(62, 34, 16, 0.04) 100%); }
+  100% { background: transparent; }
+}
+@keyframes cbookSheenBackMid {
+  0%   { background: linear-gradient(to left, rgba(62, 34, 16, 0.08) 0%, rgba(62, 34, 16, 0.03) 100%); }
+  55%  { background: linear-gradient(to left, rgba(62, 34, 16, 0.04) 0%, rgba(255, 255, 255, 0.1) 60%, rgba(255, 255, 255, 0.14) 100%); }
+  100% { background: transparent; }
+}
+@keyframes cbookSheenBackOuter {
+  0%   { background: linear-gradient(to left, rgba(62, 34, 16, 0.03) 0%, transparent 100%); }
+  55%  { background: linear-gradient(to left, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 75%, transparent 100%); }
+  100% { background: transparent; }
+}
+
+@keyframes cbookCastShadowNext {
+  0%   { background: linear-gradient(to right, rgba(34, 18, 10, 0.28) 0%, rgba(34, 18, 10, 0.12) 48%, transparent 100%); opacity: 1; }
+  60%  { background: linear-gradient(to right, rgba(34, 18, 10, 0.18) 0%, transparent 58%); opacity: 0.65; }
+  100% { opacity: 0; }
+}
+
+@keyframes cbookCastShadowPrev {
+  0%   { background: linear-gradient(to left, rgba(34, 18, 10, 0.28) 0%, rgba(34, 18, 10, 0.12) 48%, transparent 100%); opacity: 1; }
+  60%  { background: linear-gradient(to left, rgba(34, 18, 10, 0.18) 0%, transparent 58%); opacity: 0.65; }
+  100% { opacity: 0; }
+}
+
+/* ==========================================================
+   Bottom Controls Bar & Below-Book Table of Contents
+   ========================================================== */
+.cbook-controls-bar {
+  width: 100%;
+  margin-top: 2.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cbook-page-indicator {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--civiq-text-muted);
+}
+
+.cbook-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.cbook-action-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.cbook-btn-cream {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 38px;
+  padding: 0 1.05rem;
+  border-radius: 10px;
+  border: 1.4px solid #dfc183;
+  background: #fffdf9;
+  color: var(--civiq-charcoal);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+}
+.cbook-btn-cream:hover:not(:disabled) {
+  border-color: var(--civiq-gold);
+  background: var(--civiq-gold-soft);
+}
+.cbook-btn-cream.is-active {
+  border-color: var(--civiq-gold);
+  background: var(--civiq-gold-soft);
+  color: #7d5207;
+}
+.cbook-btn-cream:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cbook-btn-red {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  height: 38px;
+  padding: 0 1.15rem;
+  border-radius: 10px;
+  border: 1.4px solid var(--civiq-red);
+  background: var(--civiq-red);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(168, 15, 25, 0.22);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.cbook-btn-red:hover:not(:disabled) {
+  background: var(--civiq-red-deep);
+  border-color: var(--civiq-red-deep);
+}
+.cbook-btn-red:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Below-Book Index & Search Explorer */
+.cbook-toc {
+  width: clamp(660px, 79%, 1040px);
+  max-width: 100%;
+  margin: 1.75rem auto 0;
+  background: var(--civiq-white);
+  border: 1px solid var(--civiq-border);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.cbook-toc-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--civiq-border);
+}
+
+.cbook-toc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.cbook-toc-header {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--civiq-charcoal);
+  margin: 0;
+}
+
+.cbook-toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 0.5rem;
+}
+
+.cbook-part-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  background: transparent;
+  border: none;
+  padding: 0.36rem 0.2rem;
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--civiq-charcoal);
+}
+.cbook-part-btn:hover {
+  color: var(--civiq-red);
+}
+
+.cbook-art-btn {
+  width: 100%;
+  text-align: left;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.cbook-art-btn:hover {
+  background: var(--civiq-ivory);
+}
+.cbook-art-btn.active {
+  background: var(--civiq-red-soft);
+  border-color: #f0c2c5;
+  border-left-color: var(--civiq-red);
+}
+
+/* ==========================================================
+   Tablet & Mobile Responsive Book Modes
+   ========================================================== */
+@media (max-width: 1120px) {
+  .cbook-stage,
+  .cbook-toc {
+    width: 92%;
+  }
+  .cbook-spread {
+    height: clamp(390px, 50vw, 495px);
+  }
+}
+
+@media (max-width: 768px) {
+  .cbook-page-wrap {
+    padding: 0.75rem 0.85rem 1.75rem;
+  }
+  .cbook-stage,
+  .cbook-toc {
+    width: 100%;
+  }
+  .cbook-cover {
+    padding: 7px 9px 10px;
+  }
+  .cbook-pages-stack {
+    padding: 2px 6px 8px;
+  }
+  .cbook-spread {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 410px;
+  }
+  /* Mobile switches cleanly to a single-page book reader */
+  .cbook-spread > .cbook-folio-left,
+  .cbook-spread::after,
+  .cbook-corner-turn-btn {
+    display: none;
+  }
+  .cbook-folio-right {
+    border-radius: 4px;
+    padding: 0.65rem;
+    min-height: 410px;
+  }
+  .cbook-ornate-frame {
+    padding: 0.9rem 0.95rem;
+  }
+  .cbook-leaf,
+  .cbook-leaf-next-mobile,
+  .cbook-leaf-prev-mobile {
+    left: 0;
+    width: 100%;
+    transform-origin: left center;
+  }
+  .cbook-leaf-next-mobile {
+    animation: cbookTurnNextMobile 0.48s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+  }
+  .cbook-leaf-prev-mobile {
+    animation: cbookTurnPrevMobile 0.48s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+  }
+  .cbook-cast-shadow {
+    left: 0;
+    width: 100%;
+  }
+  .cbook-controls-bar {
+    justify-content: center;
+    margin-top: 1.8rem;
+  }
+  .cbook-page-indicator {
+    width: 100%;
+    text-align: center;
+  }
+}

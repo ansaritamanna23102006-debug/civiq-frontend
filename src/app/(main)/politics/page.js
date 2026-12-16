@@ -11,7 +11,7 @@ import { ELECTION_HISTORY, POLITICAL_PARTIES } from "@/data/politicsData";
 const POLITICS_TABS = [
   { id: "parties", label: "Parties & Parliament" },
   { id: "lok-sabha-mps", label: "2024 Lok Sabha MPs" },
-  { id: "maharashtra-mlas", label: "Maharashtra MLAs" },
+  { id: "mlas", label: "State MLAs" },
   { id: "mplads", label: "MPLADS Fund & Works" },
 ];
 
@@ -78,7 +78,7 @@ export default function PoliticsPage() {
 
         {activeTab === "lok-sabha-mps" && <AffidavitDirectoryPanel mode="mp" />}
 
-        {activeTab === "maharashtra-mlas" && <AffidavitDirectoryPanel mode="mla" />}
+        {activeTab === "mlas" && <AffidavitDirectoryPanel mode="mla" />}
 
         {activeTab === "mplads" && <MpladsTrackerPanel />}
 

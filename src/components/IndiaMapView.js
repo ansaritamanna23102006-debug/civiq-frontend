@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { PageHeader } from "@/components/UI";
 import { MapPinIcon, SearchIcon } from "@/components/Icons";
+import IndiaSvgMap from "@/components/IndiaSvgMap";
 import { STATES_DATA } from "@/data/statesData";
 
 const METRIC_FILTERS = [
@@ -24,39 +25,42 @@ function matchesPartyFilter(partyStr, filter) {
 }
 
 function getStateFill(state, metric, isSelected, matchesParty) {
+  // Reserve Civic Red (#A80F19) exclusively for the actively selected state
   if (isSelected) return "#A80F19";
   if (!matchesParty) return "#E8DED2";
 
   if (metric === "gdp") {
-    if (state.gdpLakhCr >= 24) return "#8A0B14";
-    if (state.gdpLakhCr >= 14) return "#C5443C";
-    if (state.gdpLakhCr >= 6) return "#DF9665";
-    return "#F3D9C0";
+    if (state.gdpLakhCr >= 24) return "#9E6322";
+    if (state.gdpLakhCr >= 14) return "#C68B45";
+    if (state.gdpLakhCr >= 6) return "#E2B984";
+    return "#F5E4CC";
   }
   if (metric === "population") {
-    if (state.populationM >= 100) return "#171717";
-    if (state.populationM >= 60) return "#4A433D";
-    if (state.populationM >= 25) return "#8B7E72";
-    return "#D2C5B7";
+    if (state.populationM >= 100) return "#4A433D";
+    if (state.populationM >= 60) return "#756B61";
+    if (state.populationM >= 25) return "#A99E92";
+    return "#E2DAD0";
   }
   if (metric === "literacy") {
-    if (state.literacy >= 88) return "#157F3D";
-    if (state.literacy >= 80) return "#4DA46A";
+    if (state.literacy >= 88) return "#1B6E3A";
+    if (state.literacy >= 80) return "#4E9E6B";
     if (state.literacy >= 75) return "#95C9A5";
-    return "#D5EAD9";
+    return "#DCEEE1";
   }
   if (metric === "healthcare") {
-    if (state.healthIndex >= 82) return "#B06D0E";
+    if (state.healthIndex >= 82) return "#9E640C";
     if (state.healthIndex >= 76) return "#D69A24";
     if (state.healthIndex >= 70) return "#E7BE6A";
-    return "#F6E2B3";
+    return "#F6E4BA";
   }
-  // development default
-  if (state.developmentScore >= 84) return "#A80F19";
+  // development default: warm ivory-gold ramp (no red on unselected states)
+  if (state.developmentScore >= 84) return "#B87A14";
   if (state.developmentScore >= 77) return "#D69A24";
-  if (state.developmentScore >= 71) return "#E6BC65";
+  if (state.developmentScore >= 71) return "#E9C474";
   return "#FBF1D9";
 }
+
+const DARK_FILLS = new Set(["#A80F19", "#9E6322", "#4A433D", "#756B61", "#1B6E3A", "#9E640C", "#B87A14"]);
 
 export default function IndiaMapView() {
   const [selectedId, setSelectedId] = useState("MH");
@@ -164,53 +168,18 @@ export default function IndiaMapView() {
               )}
             </div>
 
-            <svg viewBox="40 20 570 620" style={{ width: "100%", height: "auto", maxHeight: 580, display: "block" }} role="img" aria-label="Interactive Map of India">
-              {/* Subtle ocean/compass frame */}
-              <circle cx="520" cy="540" r="36" fill="none" stroke="#E8DED2" strokeDasharray="3 3" />
-              <text x="520" y="544" textAnchor="middle" fontSize="11" fontWeight="700" fill="#71685F">
-                INDIA
-              </text>
-
-              {STATES_DATA.map((st) => {
-                const isSelected = st.id === selectedState.id;
-                const isHovered = st.id === hoveredId;
-                const pMatch = matchesPartyFilter(st.party, partyFilter);
-                const fill = getStateFill(st, metric, isSelected, pMatch);
-                const darkFill =
-                  isSelected ||
-                  ["#A80F19", "#8A0B14", "#171717", "#4A433D", "#157F3D", "#B06D0E"].includes(fill);
-
-                return (
-                  <g
-                    key={st.id}
-                    style={{ cursor: "pointer" }}
-                    onClick={() => setSelectedId(st.id)}
-                    onMouseEnter={() => setHoveredId(st.id)}
-                    onMouseLeave={() => setHoveredId(null)}
-                  >
-                    <path
-                      d={st.path}
-                      fill={fill}
-                      stroke={isSelected ? "#171717" : "#FFF9F1"}
-                      strokeWidth={isSelected ? "2.6" : isHovered ? "2.2" : "1.4"}
-                      opacity={isHovered && !isSelected ? 0.88 : 1}
-                      style={{ transition: "fill 0.2s ease, stroke-width 0.15s ease" }}
-                    />
-                    <text
-                      x={st.x}
-                      y={st.y}
-                      textAnchor="middle"
-                      fontSize={st.r <= 10 ? "8" : "9.5"}
-                      fontWeight="800"
-                      fill={darkFill ? "#FFFFFF" : "#171717"}
-                      pointerEvents="none"
-                    >
-                      {st.id}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
+            <IndiaSvgMap
+              selectedId={selectedState.id}
+              hoveredId={hoveredId}
+              onSelect={setSelectedId}
+              onHover={setHoveredId}
+              maxHeight={620}
+              isDimmed={(st) => !matchesPartyFilter(st.party, partyFilter)}
+              getFill={(st, { isSelected }) =>
+                getStateFill(st, metric, isSelected, matchesPartyFilter(st.party, partyFilter))
+              }
+              isDarkFill={(fill, _st, { isSelected }) => isSelected || DARK_FILLS.has(fill)}
+            />
 
             {/* Quick State Jump Bar */}
             <div style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid var(--civiq-border)" }}>

@@ -14,10 +14,19 @@ import { formatCivicDate } from "@/services/indicatorService";
 import {
   fetchLokSabhaMpProfile,
   fetchLokSabhaMps,
-  fetchMaharashtraMlaProfile,
-  fetchMaharashtraMlas,
+  fetchMlaProfile,
+  fetchMlas,
   formatInrAmount,
 } from "@/services/politicsIntegrationService";
+
+const NON_ASSEMBLY_UTS = [
+  "Andaman and Nicobar Islands",
+  "Chandigarh",
+  "Dadra and Nagar Haveli and Daman and Diu",
+  "Ladakh",
+  "Lakshadweep",
+];
+const NON_ASSEMBLY_UT_SET = new Set(NON_ASSEMBLY_UTS);
 
 export default function AffidavitDirectoryPanel({ mode = "mp" }) {
   const isMp = mode === "mp";
@@ -52,8 +61,8 @@ export default function AffidavitDirectoryPanel({ mode = "mp" }) {
               { page, limit: 20, state: stateFilter, party: partyFilter, search: appliedSearch },
               { signal }
             )
-          : await fetchMaharashtraMlas(
-              { page, limit: 20, party: partyFilter, search: appliedSearch },
+          : await fetchMlas(
+              { page, limit: 20, state: stateFilter, party: partyFilter, search: appliedSearch },
               { signal }
             );
 
@@ -88,7 +97,7 @@ export default function AffidavitDirectoryPanel({ mode = "mp" }) {
     try {
       const res = isMp
         ? await fetchLokSabhaMpProfile(item.slug)
-        : await fetchMaharashtraMlaProfile(item.slug);
+        : await fetchMlaProfile(item.slug);
       setSelectedProfile(isMp ? res?.mp || item : res?.mla || item);
     } catch (err) {
       setProfileError(err?.message || "Unable to refresh individual affidavit profile");
@@ -111,18 +120,18 @@ export default function AffidavitDirectoryPanel({ mode = "mp" }) {
     setPage(1);
   }
 
-  const hasFilters =
-    (isMp && stateFilter !== "All") || partyFilter !== "All" || Boolean(appliedSearch);
+  const hasFilters = stateFilter !== "All" || partyFilter !== "All" || Boolean(appliedSearch);
+  const isNonAssemblyUt = !isMp && NON_ASSEMBLY_UT_SET.has(stateFilter);
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
       <SectionHeading
-        kicker={isMp ? "18th Lok Sabha (2024)" : "Maharashtra Legislative Assembly"}
-        title={isMp ? "2024 Lok Sabha MPs Directory" : "Maharashtra MLAs Directory"}
+        kicker={isMp ? "18th Lok Sabha (2024)" : "State Legislative Assemblies"}
+        title={isMp ? "2024 Lok Sabha MPs Directory" : "State MLAs Directory"}
         description={
           isMp
             ? "Explore elected 2024 Lok Sabha Members of Parliament by state, constituency, party, education, and declared election affidavit disclosures."
-            : "Explore Maharashtra MLAs by constituency, political party, education, declared assets, and declared election affidavit disclosures."
+            : "Explore State & UT Members of Legislative Assembly across India by state, constituency, political party, education, and declared election affidavit disclosures."
         }
       />
 
@@ -190,7 +199,7 @@ export default function AffidavitDirectoryPanel({ mode = "mp" }) {
             <input
               type="search"
               className="civiq-input"
-              aria-label={isMp ? "Search Lok Sabha MPs" : "Search Maharashtra MLAs"}
+              aria-label={isMp ? "Search Lok Sabha MPs" : "Search State MLAs"}
               placeholder={
                 isMp
                   ? "Search MP name, constituency, or education..."
@@ -202,25 +211,32 @@ export default function AffidavitDirectoryPanel({ mode = "mp" }) {
             />
           </div>
 
-          {isMp && (
-            <select
-              aria-label="Filter MPs by State or UT"
-              className="civiq-select"
-              value={stateFilter}
-              onChange={(e) => {
-                setStateFilter(e.target.value);
-                setPage(1);
-              }}
-              style={{ width: "auto", minWidth: 185 }}
-            >
-              <option value="All">All States &amp; UTs</option>
-              {filterOptions.states.map((st) => (
-                <option key={st} value={st}>
-                  {st}
-                </option>
-              ))}
-            </select>
-          )}
+          <select
+            aria-label={isMp ? "Filter MPs by State or UT" : "Filter MLAs by State or UT"}
+            className="civiq-select"
+            value={stateFilter}
+            onChange={(e) => {
+              setStateFilter(e.target.value);
+              setPage(1);
+            }}
+            style={{ width: "auto", minWidth: 185 }}
+          >
+            <option value="All">All States &amp; UTs</option>
+            {filterOptions.states.map((st) => (
+              <option key={st} value={st}>
+                {st}
+              </option>
+            ))}
+            {!isMp && (
+              <optgroup label="Union Territories — No Legislative Assembly">
+                {NON_ASSEMBLY_UTS.map((ut) => (
+                  <option key={ut} value={ut}>
+                    {ut} — No Legislative Assembly
+                  </option>
+                ))}
+              </optgroup>
+            )}
+          </select>
 
           <select
             aria-label="Filter by political party"
@@ -250,21 +266,37 @@ export default function AffidavitDirectoryPanel({ mode = "mp" }) {
             </button>
           )}
         </form>
+        {!isMp && (
+          <p style={{ marginTop: "0.75rem", marginBottom: 0, fontSize: "0.78rem", color: "var(--civiq-text-muted)" }}>
+            <strong style={{ color: "var(--civiq-charcoal)" }}>31 Vidhan Sabha Jurisdictions Covered:</strong>{" "}
+            All 28 States &amp; 3 UTs (Delhi, Jammu and Kashmir, Puducherry).{" "}
+            <span>
+              <strong>No Legislative Assembly:</strong> {NON_ASSEMBLY_UTS.join(", ")}.
+            </span>
+          </p>
+        )}
       </div>
 
       {/* Results State */}
       {loading ? (
         <LoadingState
-          title={isMp ? "Loading 2024 Lok Sabha MPs..." : "Loading Maharashtra MLAs..."}
+          title={isMp ? "Loading 2024 Lok Sabha MPs..." : "Loading State MLAs..."}
           message="Fetching normalized election affidavit disclosures from CIVIQ backend."
         />
       ) : error ? (
         <ErrorState
-          title={isMp ? "Unable to load Lok Sabha MP directory" : "Unable to load Maharashtra MLA directory"}
+          title={isMp ? "Unable to load Lok Sabha MP directory" : "Unable to load State MLA directory"}
           message={error.message}
           details={error.details}
           status={error.status}
           onRetry={() => setReloadTick((t) => t + 1)}
+        />
+      ) : isNonAssemblyUt ? (
+        <EmptyState
+          title={`${stateFilter} — No Legislative Assembly`}
+          message={`${stateFilter} is a Union Territory without a Legislative Assembly (Vidhan Sabha), so it has no MLA records. Switch to 2024 Lok Sabha MPs for parliamentary representation.`}
+          onAction={handleReset}
+          actionLabel="View All States & UTs"
         />
       ) : items.length === 0 ? (
         <EmptyState
@@ -297,7 +329,7 @@ export default function AffidavitDirectoryPanel({ mode = "mp" }) {
               <thead>
                 <tr>
                   <th>Representative</th>
-                  {isMp && <th>State / UT</th>}
+                  <th>State / UT</th>
                   <th>Constituency</th>
                   <th>Party</th>
                   <th>Education</th>
@@ -312,7 +344,7 @@ export default function AffidavitDirectoryPanel({ mode = "mp" }) {
                     <td>
                       <strong style={{ color: "var(--civiq-charcoal)" }}>{item.name}</strong>
                     </td>
-                    {isMp && <td>{item.stateOrUt || "Unavailable"}</td>}
+                    <td>{item.stateOrUt || "Unavailable"}</td>
                     <td>{item.constituency || "Unavailable"}</td>
                     <td>
                       <span className="civiq-badge civiq-badge-muted">{item.party || "Independent / N/A"}</span>
@@ -406,7 +438,7 @@ export default function AffidavitDirectoryPanel({ mode = "mp" }) {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem", marginBottom: "1rem" }}>
               <div>
                 <span className="civiq-badge civiq-badge-red" style={{ marginBottom: "0.45rem" }}>
-                  {selectedProfile.personType === "MP" ? "2024 Lok Sabha MP" : "Maharashtra MLA"} &bull;{" "}
+                  {selectedProfile.personType === "MP" ? "2024 Lok Sabha MP" : "State MLA"} &bull;{" "}
                   {selectedProfile.party || "N/A"}
                 </span>
                 <h3 className="civiq-h3" style={{ fontSize: "1.28rem" }}>

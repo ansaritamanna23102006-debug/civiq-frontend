@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   AwardIcon,
-  BellIcon,
   BookOpenIcon,
   CloseIcon,
   CompassIcon,
@@ -20,7 +19,6 @@ import {
   ScalesIcon,
   SearchIcon,
   TrendUpIcon,
-  UserIcon,
   WindIcon,
 } from "./Icons";
 import { RoleGuard } from "./ProtectedRoute";
@@ -92,7 +90,7 @@ function getBreadcrumb(pathname) {
   return matched || { section: "Platform", title: "CIVIQ Overview" };
 }
 
-function SidebarBody({ pathname, showAuthed, user, loggingOut, onLogout, onNavigate, onCloseDrawer }) {
+function SidebarBody({ pathname, onNavigate, onCloseDrawer }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
       {/* Brand Lockup */}
@@ -233,109 +231,6 @@ function SidebarBody({ pathname, showAuthed, user, loggingOut, onLogout, onNavig
           );
         })}
       </nav>
-
-      {/* Bottom Citizen Account Card */}
-      <div
-        style={{
-          padding: "0.85rem 0.9rem",
-          borderTop: "1px solid var(--civiq-border)",
-          background: "var(--civiq-cream)",
-        }}
-      >
-        {showAuthed ? (
-          <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }}>
-            <Link
-              href="/profile"
-              onClick={onNavigate}
-              style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}
-            >
-              <span
-                aria-hidden="true"
-                style={{
-                  width: 32,
-                  height: 32,
-                  borderRadius: "50%",
-                  background: "var(--civiq-red-soft)",
-                  border: "1px solid #E3B5B0",
-                  color: "var(--civiq-red)",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontWeight: 800,
-                  fontSize: "0.82rem",
-                  flexShrink: 0,
-                }}
-              >
-                {String(user.fullName || "C").charAt(0).toUpperCase()}
-              </span>
-              <div style={{ minWidth: 0 }}>
-                <div
-                  style={{
-                    fontSize: "0.82rem",
-                    fontWeight: 700,
-                    color: "var(--civiq-charcoal)",
-                    whiteSpace: "nowrap",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                  }}
-                >
-                  {user.fullName}
-                </div>
-                <div style={{ fontSize: "0.7rem", color: "var(--civiq-text-muted)" }}>
-                  Citizen Account
-                </div>
-              </div>
-            </Link>
-            <div style={{ display: "flex", gap: "0.45rem" }}>
-              <Link href="/profile" onClick={onNavigate} className="btn-secondary btn-sm" style={{ flex: 1 }}>
-                Profile
-              </Link>
-              <button
-                type="button"
-                onClick={onLogout}
-                disabled={loggingOut}
-                className="btn-primary btn-sm"
-                style={{ flex: 1 }}
-              >
-                {loggingOut ? "..." : "Logout"}
-              </button>
-            </div>
-          </div>
-        ) : (
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-              <span
-                style={{
-                  width: 30,
-                  height: 30,
-                  borderRadius: "50%",
-                  background: "var(--civiq-gold-soft)",
-                  color: "var(--civiq-gold)",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <UserIcon size={15} />
-              </span>
-              <div>
-                <div style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--civiq-charcoal)" }}>
-                  Citizen Account
-                </div>
-                <div style={{ fontSize: "0.68rem", color: "var(--civiq-text-muted)" }}>
-                  <Link href="/login" onClick={onNavigate} style={{ color: "var(--civiq-red)", fontWeight: 700 }}>
-                    Sign in
-                  </Link>{" "}
-                  or{" "}
-                  <Link href="/register" onClick={onNavigate} style={{ fontWeight: 600 }}>
-                    Register
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
     </div>
   );
 }
@@ -388,13 +283,7 @@ export default function AppShell({ children }) {
   return (
     <div className="civiq-shell">
       <aside className="civiq-sidebar" aria-label="Primary sidebar">
-        <SidebarBody
-          pathname={pathname}
-          showAuthed={showAuthed}
-          user={user}
-          loggingOut={loggingOut}
-          onLogout={handleLogout}
-        />
+        <SidebarBody pathname={pathname} />
       </aside>
 
       {drawerOpen && (
@@ -408,10 +297,6 @@ export default function AppShell({ children }) {
           <div className="civiq-drawer-panel" onClick={(e) => e.stopPropagation()}>
             <SidebarBody
               pathname={pathname}
-              showAuthed={showAuthed}
-              user={user}
-              loggingOut={loggingOut}
-              onLogout={handleLogout}
               onNavigate={() => setDrawerOpen(false)}
               onCloseDrawer={() => setDrawerOpen(false)}
             />
@@ -482,24 +367,6 @@ export default function AppShell({ children }) {
           </form>
 
           <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexShrink: 0 }}>
-            <Link
-              href="/news"
-              aria-label="Latest News & Briefings"
-              style={{
-                width: 34,
-                height: 34,
-                borderRadius: "50%",
-                border: "1px solid var(--civiq-border)",
-                background: "var(--civiq-ivory)",
-                color: "var(--civiq-charcoal)",
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <BellIcon size={16} />
-            </Link>
-
             {showAuthed ? (
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                 <span className="civiq-topbar-authed-name">

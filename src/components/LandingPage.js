@@ -6,12 +6,12 @@ import { useAuth } from "@/context/AuthContext";
 import "./landing.css";
 
 const CATEGORIES = [
-  { title: "Politics", desc: "Elections and leaders", href: "/politics" },
+  { title: "Politics", desc: "Elections and leaders", href: "/politics", protected: true },
   { title: "Economy", desc: "Growth and prices", href: "/dashboard", protected: true },
-  { title: "Governance", desc: "Laws and delivery", href: "/constitution" },
-  { title: "Infrastructure", desc: "Public works", href: "/map" },
+  { title: "Governance", desc: "Laws and delivery", href: "/constitution", protected: true },
+  { title: "Infrastructure", desc: "Public works", href: "/map", protected: true },
   { title: "Demographics", desc: "People and states", href: "/explore" },
-  { title: "Air quality", desc: "City and AQI", href: "/aqi" },
+  { title: "Air quality", desc: "City and AQI", href: "/aqi", protected: true },
 ];
 
 const CORE_PAGES = [
@@ -57,7 +57,7 @@ export default function LandingPage() {
         {/* 1 & 2. HERO WITH INTEGRATED LIGHT NAVBAR */}
         <section id="top" className="l-hero" aria-labelledby="hero-heading">
           <Image
-            src="/hero@2x.jpg"
+            src="/images/civiq-parliament-hero.jpg"
             alt=""
             fill
             quality={75}

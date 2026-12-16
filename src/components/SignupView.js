@@ -3,7 +3,8 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CheckCircleIcon, CiviqLogo } from "@/components/Icons";
+import { ArrowRightIcon, CheckCircleIcon, UserIcon } from "@/components/Icons";
+import { EyeIcon, LockOutlineIcon, MailOutlineIcon } from "@/components/AuthSplitScene";
 import { ErrorState } from "@/components/DataStates";
 import { useAuth } from "@/context/AuthContext";
 import { validateEmail, validateFullName, validatePassword } from "@/lib/authValidation";
@@ -79,21 +80,16 @@ export default function SignupView() {
   };
 
   return (
-    <div className="civiq-card" style={{ width: "100%", maxWidth: 460, padding: "2rem" }}>
-      <div style={{ textAlign: "center", marginBottom: "1.5rem" }}>
-        <div style={{ display: "inline-flex", marginBottom: "0.65rem" }}>
-          <CiviqLogo size={42} />
-        </div>
-        <h1 className="civiq-h2" style={{ fontSize: "1.65rem" }}>
-          Create CIVIQ Account
-        </h1>
-        <p style={{ fontSize: "0.88rem", color: "var(--civiq-text-muted)", marginTop: "0.25rem" }}>
-          Register for a standard citizen account on CIVIQ.
-        </p>
-      </div>
+    <>
+      <h1 id="signup-heading" className="civiq-login-title">
+        Create <span>Account</span>
+      </h1>
+      <p className="civiq-login-subtitle" style={{ marginBottom: "1.15rem" }}>
+        Register to continue to CIVIQ
+      </p>
 
       {error && (
-        <div style={{ marginBottom: "1rem" }}>
+        <div style={{ marginBottom: "0.85rem" }}>
           <ErrorState
             compact
             title="Registration failed"
@@ -106,49 +102,48 @@ export default function SignupView() {
 
       {registeredUser && (
         <div
+          role="status"
           style={{
-            padding: "0.9rem 1rem",
+            padding: "0.75rem 0.85rem",
             borderRadius: 10,
             background: "var(--civiq-green-soft)",
             color: "#0e6606",
-            fontSize: "0.85rem",
+            fontSize: "0.82rem",
             fontWeight: 600,
-            marginBottom: "1rem",
+            marginBottom: "0.9rem",
             border: "1px solid #c2e2c0",
             display: "flex",
             flexDirection: "column",
-            gap: "0.55rem",
+            gap: "0.45rem",
           }}
         >
-          <div style={{ display: "flex", gap: "0.5rem", alignItems: "flex-start" }}>
-            <span style={{ marginTop: 2, flexShrink: 0 }}>
-              <CheckCircleIcon size={16} />
+          <div style={{ display: "flex", gap: "0.45rem", alignItems: "flex-start" }}>
+            <span style={{ marginTop: 1, flexShrink: 0 }}>
+              <CheckCircleIcon size={15} />
             </span>
             <span>
               Account created for {registeredUser.fullName} ({registeredUser.email}) with role{" "}
-              {registeredUser.role || "USER"}. Email verification is pending.
+              {registeredUser.role || "USER"}.
             </span>
           </div>
-          <Link href="/login?registered=1" className="btn-primary btn-sm" style={{ alignSelf: "flex-start" }}>
+          <Link href="/login?registered=1" style={{ color: "#9E0D16", fontWeight: 700, textDecoration: "none" }}>
             Continue to Login &rarr;
           </Link>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: "0.95rem" }}>
-        <div>
-          <label
-            htmlFor="signup-name"
-            style={{ display: "block", fontSize: "0.82rem", fontWeight: 700, color: "var(--civiq-navy)", marginBottom: "0.35rem" }}
-          >
-            Full Name
-          </label>
+      <form onSubmit={handleSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+        <div className="civiq-login-field">
+          <span className="civiq-login-field-icon">
+            <UserIcon size={17} />
+          </span>
           <input
             id="signup-name"
             type="text"
             autoComplete="name"
-            className="civiq-input"
-            placeholder="Aarav Sharma"
+            aria-label="Full Name"
+            className="civiq-login-input"
+            placeholder="Full Name"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             disabled={submitting}
@@ -156,19 +151,17 @@ export default function SignupView() {
           />
         </div>
 
-        <div>
-          <label
-            htmlFor="signup-email"
-            style={{ display: "block", fontSize: "0.82rem", fontWeight: 700, color: "var(--civiq-navy)", marginBottom: "0.35rem" }}
-          >
-            Email Address
-          </label>
+        <div className="civiq-login-field">
+          <span className="civiq-login-field-icon">
+            <MailOutlineIcon />
+          </span>
           <input
             id="signup-email"
             type="email"
             autoComplete="email"
-            className="civiq-input"
-            placeholder="citizen@civiq.in"
+            aria-label="Email address"
+            className="civiq-login-input"
+            placeholder="Email address"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             disabled={submitting}
@@ -176,82 +169,75 @@ export default function SignupView() {
           />
         </div>
 
-        <div>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "0.35rem" }}>
-            <label
-              htmlFor="signup-pass"
-              style={{ fontSize: "0.82rem", fontWeight: 700, color: "var(--civiq-navy)" }}
-            >
-              Password
-            </label>
-            <button
-              type="button"
-              onClick={() => setShowPassword((prev) => !prev)}
-              aria-label={showPassword ? "Hide password" : "Show password"}
-              style={{ background: "none", border: "none", fontSize: "0.78rem", fontWeight: 700, color: "var(--civiq-red)", cursor: "pointer" }}
-            >
-              {showPassword ? "Hide" : "Show"}
-            </button>
-          </div>
+        <div className="civiq-login-field">
+          <span className="civiq-login-field-icon">
+            <LockOutlineIcon />
+          </span>
           <input
             id="signup-pass"
             type={showPassword ? "text" : "password"}
             autoComplete="new-password"
-            className="civiq-input"
-            placeholder="8 to 72 UTF-8 bytes"
+            aria-label="Password"
+            className="civiq-login-input"
+            placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             disabled={submitting}
             required
           />
+          <button
+            type="button"
+            className="civiq-login-eye"
+            onClick={() => setShowPassword((prev) => !prev)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+          >
+            <EyeIcon hidden={!showPassword} />
+          </button>
         </div>
 
-        <div>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "0.35rem" }}>
-            <label
-              htmlFor="signup-confirm"
-              style={{ fontSize: "0.82rem", fontWeight: 700, color: "var(--civiq-navy)" }}
-            >
-              Confirm Password
-            </label>
-            <button
-              type="button"
-              onClick={() => setShowConfirm((prev) => !prev)}
-              aria-label={showConfirm ? "Hide confirm password" : "Show confirm password"}
-              style={{ background: "none", border: "none", fontSize: "0.78rem", fontWeight: 700, color: "var(--civiq-red)", cursor: "pointer" }}
-            >
-              {showConfirm ? "Hide" : "Show"}
-            </button>
-          </div>
+        <div className="civiq-login-field">
+          <span className="civiq-login-field-icon">
+            <LockOutlineIcon />
+          </span>
           <input
             id="signup-confirm"
             type={showConfirm ? "text" : "password"}
             autoComplete="new-password"
-            className="civiq-input"
-            placeholder="Re-enter your password"
+            aria-label="Confirm Password"
+            className="civiq-login-input"
+            placeholder="Confirm Password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             disabled={submitting}
             required
           />
+          <button
+            type="button"
+            className="civiq-login-eye"
+            onClick={() => setShowConfirm((prev) => !prev)}
+            aria-label={showConfirm ? "Hide confirm password" : "Show confirm password"}
+          >
+            <EyeIcon hidden={!showConfirm} />
+          </button>
         </div>
 
         <button
           type="submit"
-          className="btn-primary"
+          className="civiq-login-submit"
           disabled={submitting}
-          style={{ width: "100%", marginTop: "0.25rem", opacity: submitting ? 0.75 : 1 }}
+          style={{ marginTop: "0.35rem", opacity: submitting ? 0.78 : 1 }}
         >
-          {submitting ? "Creating account..." : "Create Account"}
+          <span>{submitting ? "Creating account..." : "Create Account"}</span>
+          {!submitting && <ArrowRightIcon size={17} />}
         </button>
       </form>
 
-      <div style={{ marginTop: "1.35rem", paddingTop: "1.1rem", borderTop: "1px solid var(--civiq-border)", textAlign: "center", fontSize: "0.88rem", color: "var(--civiq-text-muted)" }}>
+      <div style={{ marginTop: "1.15rem", textAlign: "center", fontSize: "0.86rem", color: "#2D2A27" }}>
         Already have an account?{" "}
-        <Link href="/login" style={{ color: "var(--civiq-red)", fontWeight: 700 }}>
-          Login
+        <Link href="/login" style={{ color: "#9E0D16", fontWeight: 700, textDecoration: "none" }}>
+          Log In
         </Link>
       </div>
-    </div>
+    </>
   );
 }

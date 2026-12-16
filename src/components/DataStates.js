@@ -179,6 +179,7 @@ export function EmptyState({
 export function VerificationBadge({ status, verifiedAt = null }) {
   if (!status) return null;
   const key = String(status).trim().toUpperCase();
+  if (key === "PENDING" || key === "UNDER_REVIEW" || key === "UNVERIFIED") return null;
   const cfg = STATUS_STYLE_MAP[key] || { badge: "civiq-badge-muted", label: String(status) };
   const dateSuffix =
     verifiedAt && !Number.isNaN(Date.parse(verifiedAt))

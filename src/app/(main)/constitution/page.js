@@ -1,64 +1,20 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { PageHeader, SectionHeading } from "@/components/UI";
-import { ArrowRightIcon, BookOpenIcon, ChevronDownIcon, ScalesIcon } from "@/components/Icons";
+import { SectionHeading } from "@/components/UI";
+import { ChevronDownIcon } from "@/components/Icons";
 import { CONSTITUTION_SECTIONS } from "@/data/constitutionData";
+import ConstitutionBookReader from "../constitution-book/ConstitutionBookReader";
 
 export default function ConstitutionPage() {
   const [expandedId, setExpandedId] = useState("preamble");
 
   return (
     <div>
-      <PageHeader
-        kicker="Constitutional Literacy"
-        title="The Constitution of India"
-        description="Understand the supreme law of the Republic of India — its historical making, Preamble, Fundamental Rights, Duties, Directive Principles, Amendments, and institutional pillars."
-        badge={
-          <span className="civiq-badge civiq-badge-gold">
-            Adopted 26 Nov 1949 &bull; Enforced 26 Jan 1950
-          </span>
-        }
-        actions={
-          <Link href="/constitution-book" className="btn-primary">
-            <BookOpenIcon size={17} />
-            <span>Read Constitution</span>
-            <ArrowRightIcon size={16} />
-          </Link>
-        }
-      />
+      {/* Interactive Hardcover Constitution Book placed directly at the start of Constitution & Rights */}
+      <ConstitutionBookReader embedded />
 
-      <div className="civiq-container" style={{ paddingTop: "2.25rem", paddingBottom: "4rem" }}>
-        {/* Highlight Banner for Book Reader */}
-        <div
-          className="civiq-card-cream"
-          style={{
-            marginBottom: "2.25rem",
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "1.25rem",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: "1rem", maxWidth: "680px" }}>
-            <div style={{ width: 52, height: 52, borderRadius: 14, background: "var(--civiq-red)", color: "#FFF", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-              <ScalesIcon size={26} />
-            </div>
-            <div>
-              <h2 className="civiq-h3">Interactive Digital Constitution Reader</h2>
-              <p style={{ fontSize: "0.9rem", color: "var(--civiq-text-muted)", marginTop: "0.2rem" }}>
-                Browse Parts, Articles, and Schedules side-by-side with original constitutional text, plain-language citizen explanations, bookmarks, and reading progress.
-              </p>
-            </div>
-          </div>
-          <Link href="/constitution-book" className="btn-primary">
-            <span>Read Constitution</span>
-            <ArrowRightIcon size={16} />
-          </Link>
-        </div>
-
+      <div id="pillars-and-provisions" className="civiq-container" style={{ paddingTop: "1.5rem", paddingBottom: "4rem" }}>
         {/* Quick Navigation Chips */}
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginBottom: "2rem" }}>
           {CONSTITUTION_SECTIONS.map((sec) => (

@@ -29,7 +29,6 @@ import {
 } from "@/services/dashboardService";
 import {
   fetchIndicators,
-  formatCivicDate,
   formatIndicatorValue,
 } from "@/services/indicatorService";
 
@@ -134,7 +133,6 @@ function DashboardContent() {
 
   const totalVerifiedIndicators = summary?.totalVerifiedIndicators ?? indicators.length ?? 0;
   const totalCategories = summary?.totalCategories ?? categories.length ?? 0;
-  const lastUpdatedLabel = formatCivicDate(overview?.lastUpdatedAt);
 
   const progressItems = useMemo(() => {
     return categories
@@ -159,18 +157,6 @@ function DashboardContent() {
           </>
         }
         description="Explore verified national development statistics, domain coverage, historical observation trends, and state-level data availability backed by transparent primary sources."
-        badge={
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-            <span className={`civiq-badge ${totalVerifiedIndicators > 0 ? "civiq-badge-green" : "civiq-badge-gold"}`}>
-              {totalVerifiedIndicators > 0
-                ? `${totalVerifiedIndicators} Verified National Indicator${totalVerifiedIndicators === 1 ? "" : "s"}`
-                : "Awaiting Verified Observations"}
-            </span>
-            {lastUpdatedLabel && (
-              <span className="civiq-badge civiq-badge-navy">Last Verified: {lastUpdatedLabel}</span>
-            )}
-          </div>
-        }
         actions={
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
             <Link href="/explore" className="btn-primary btn-sm">

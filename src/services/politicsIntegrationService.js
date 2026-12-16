@@ -32,11 +32,12 @@ export function fetchLokSabhaMpProfile(slug, options = {}) {
   });
 }
 
-export function fetchMaharashtraMlas(params = {}, options = {}) {
-  return apiGet("/politics/maharashtra/mlas", {
+export function fetchMlas(params = {}, options = {}) {
+  return apiGet("/politics/mlas", {
     ...options,
     auth: false,
     query: stripEmpty({
+      state: params.state,
       party: params.party,
       search: params.search,
       page: params.page,
@@ -45,8 +46,8 @@ export function fetchMaharashtraMlas(params = {}, options = {}) {
   });
 }
 
-export function fetchMaharashtraMlaProfile(slug, options = {}) {
-  return apiGet(`/politics/maharashtra/mlas/${encodeURIComponent(String(slug || "").trim())}`, {
+export function fetchMlaProfile(slug, options = {}) {
+  return apiGet(`/politics/mlas/${encodeURIComponent(String(slug || "").trim())}`, {
     ...options,
     auth: false,
   });

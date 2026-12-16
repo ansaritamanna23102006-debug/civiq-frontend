@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   EmptyState,
@@ -8,8 +8,10 @@ import {
   LoadingState,
   SourceAttribution,
 } from "@/components/DataStates";
-import { ArrowRightIcon, ShieldIcon, TrendUpIcon, WindIcon } from "@/components/Icons";
+import { ArrowRightIcon, MapPinIcon, SearchIcon, ShieldIcon, TrendUpIcon, WindIcon } from "@/components/Icons";
+import IndiaSvgMap from "@/components/IndiaSvgMap";
 import { PageHeader, SectionHeading, StatCard } from "@/components/UI";
+import { STATES_DATA } from "@/data/statesData";
 import { fetchIndicators, formatIndicatorValue } from "@/services/indicatorService";
 
 const CPCB_AQI_SCALE = [
@@ -36,6 +38,10 @@ export default function AQIMonitorPage() {
   const [error, setError] = useState(null);
   const [reloadTick, setReloadTick] = useState(0);
 
+  const [selectedId, setSelectedId] = useState("DL");
+  const [hoveredId, setHoveredId] = useState(null);
+  const [stateSearch, setStateSearch] = useState("");
+
   const loadEnvIndicators = useCallback(async (signal) => {
     setLoading(true);
     setError(null);
@@ -56,6 +62,32 @@ export default function AQIMonitorPage() {
     return () => controller.abort();
   }, [loadEnvIndicators, reloadTick]);
 
+  const selectedState = useMemo(
+    () => STATES_DATA.find((s) => s.id === selectedId) || STATES_DATA[0],
+    [selectedId]
+  );
+
+  const hoveredState = useMemo(
+    () => STATES_DATA.find((s) => s.id === hoveredId) || null,
+    [hoveredId]
+  );
+
+  const filteredStates = useMemo(() => {
+    const q = stateSearch.trim().toLowerCase();
+    if (!q) return STATES_DATA;
+    return STATES_DATA.filter(
+      (s) => s.name.toLowerCase().includes(q) || s.capital.toLowerCase().includes(q)
+    );
+  }, [stateSearch]);
+
+  const matchedStateIndicators = useMemo(() => {
+    const targetName = selectedState.name.replace(/\s*\([^)]*\)/g, "").toLowerCase();
+    return indicators.filter((ind) => {
+      const hay = `${ind.name || ""} ${ind.shortDescription || ""} ${ind.state || ""}`.toLowerCase();
+      return hay.includes(targetName) || hay.includes(selectedState.capital.toLowerCase());
+    });
+  }, [indicators, selectedState]);
+
   return (
     <div>
       <PageHeader
@@ -66,12 +98,7 @@ export default function AQIMonitorPage() {
             <span style={{ color: "var(--civiq-red)" }}>(AQI) Monitor</span>
           </>
         }
-        description="Official CPCB AQI classification benchmarks, monitored NAAQS pollutants, and verified environmental indicators from CIVIQ's backend."
-        badge={
-          <span className="civiq-badge civiq-badge-gold">
-            CPCB 6-Category Scale &bull; Source-Verified Readings Only
-          </span>
-        }
+        description="Official CPCB AQI classification benchmarks, monitored NAAQS pollutants, interactive state selector, and verified environmental indicators from CIVIQ's backend."
         actions={
           <Link href="/explore" className="btn-secondary btn-sm">
             Explore Environmental Indicators
@@ -110,6 +137,125 @@ export default function AQIMonitorPage() {
             meta="Integrity Rule"
             tone="green"
           />
+        </div>
+
+        {/* Interactive State & UT Air Quality Map */}
+        <div>
+          <SectionHeading
+            kicker="Regional AQI Explorer"
+            title="State & UT Air Quality Map"
+            description="Select any state or union territory to highlight it and inspect verified environmental readings alongside CPCB monitoring benchmarks."
+          />
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: "1.75rem", alignItems: "start" }}>
+            <div className="civiq-card" style={{ padding: "1.25rem", background: "linear-gradient(180deg, #FFFFFF 0%, #FFF9F1 100%)" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "0.75rem", gap: "0.5rem" }}>
+                <div>
+                  <h3 className="civiq-h3">Select State or UT</h3>
+                  <span style={{ fontSize: "0.78rem", color: "var(--civiq-text-muted)" }}>
+                    Selected region turns <strong style={{ color: "var(--civiq-red)" }}>Civic Red</strong>
+                  </span>
+                </div>
+                {hoveredState && (
+                  <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "var(--civiq-navy)" }}>
+                    {hoveredState.name}
+                  </span>
+                )}
+              </div>
+
+              <IndiaSvgMap
+                selectedId={selectedState.id}
+                hoveredId={hoveredId}
+                onSelect={setSelectedId}
+                onHover={setHoveredId}
+                maxHeight={540}
+                getFill={(_st, { isSelected, isHovered }) =>
+                  isSelected ? "#A80F19" : isHovered ? "#EAD5B5" : "#F5E7CE"
+                }
+                isDarkFill={(_fill, _st, { isSelected }) => isSelected}
+              />
+
+              <div style={{ marginTop: "0.9rem", paddingTop: "0.9rem", borderTop: "1px solid var(--civiq-border)" }}>
+                <div style={{ position: "relative", marginBottom: "0.55rem" }}>
+                  <span style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)", color: "var(--civiq-text-muted)" }}>
+                    <SearchIcon size={14} />
+                  </span>
+                  <input
+                    type="text"
+                    className="civiq-input"
+                    style={{ paddingLeft: "2rem", fontSize: "0.84rem" }}
+                    placeholder="Quick search state or capital..."
+                    aria-label="Quick search state or capital"
+                    value={stateSearch}
+                    onChange={(e) => setStateSearch(e.target.value)}
+                  />
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem", maxHeight: 96, overflowY: "auto" }}>
+                  {filteredStates.map((st) => (
+                    <button
+                      key={st.id}
+                      type="button"
+                      onClick={() => setSelectedId(st.id)}
+                      className={`civiq-badge ${st.id === selectedState.id ? "civiq-badge-red" : "civiq-badge-muted"}`}
+                      style={{ cursor: "pointer", fontSize: "0.73rem" }}
+                    >
+                      {st.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <aside className="civiq-card" style={{ borderTop: "4px solid var(--civiq-red)", display: "flex", flexDirection: "column", gap: "1rem" }}>
+              <div>
+                <div style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", fontSize: "0.76rem", fontWeight: 800, textTransform: "uppercase", color: "var(--civiq-red)", marginBottom: "0.25rem" }}>
+                  <MapPinIcon size={14} />
+                  <span>State Air Quality Profile</span>
+                </div>
+                <h3 className="civiq-h2" style={{ fontSize: "1.55rem" }}>{selectedState.name}</h3>
+                <p style={{ fontSize: "0.88rem", color: "var(--civiq-text-muted)", marginTop: "0.15rem" }}>
+                  Capital: <strong style={{ color: "var(--civiq-navy)" }}>{selectedState.capital}</strong> &bull; Est. Population:{" "}
+                  <strong style={{ color: "var(--civiq-navy)" }}>{selectedState.populationM}M</strong>
+                </p>
+              </div>
+
+              {matchedStateIndicators.length > 0 ? (
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
+                  {matchedStateIndicators.map((ind) => (
+                    <div key={ind._id || ind.slug} className="civiq-card-cream" style={{ padding: "0.85rem" }}>
+                      <div style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--civiq-navy)" }}>{ind.name}</div>
+                      <div style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--civiq-red)", marginTop: "0.2rem" }}>
+                        {formatIndicatorValue(ind.value, ind.unit)}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="civiq-card-cream" style={{ padding: "1rem", borderLeft: "3px solid var(--civiq-gold)" }}>
+                  <strong style={{ display: "block", fontSize: "0.88rem", color: "var(--civiq-charcoal)", marginBottom: "0.3rem" }}>
+                    No verified state AQI station telemetry published yet
+                  </strong>
+                  <p style={{ fontSize: "0.83rem", color: "var(--civiq-text-muted)", lineHeight: 1.55, margin: 0 }}>
+                    CIVIQ does not invent live AQI values for {selectedState.name}. Once verified CPCB monitoring observations for {selectedState.capital} or {selectedState.name} are recorded in the backend, they appear here automatically.
+                  </p>
+                </div>
+              )}
+
+              <div>
+                <div style={{ fontSize: "0.74rem", fontWeight: 800, textTransform: "uppercase", color: "var(--civiq-text-muted)", marginBottom: "0.5rem" }}>
+                  CPCB Monitored Benchmarks Applicable to {selectedState.name}
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "0.5rem" }}>
+                  {POLLUTANTS_REFERENCE.map((p) => (
+                    <div key={p.code} style={{ padding: "0.6rem 0.75rem", borderRadius: 8, border: "1px solid var(--civiq-border)", background: "var(--civiq-white)" }}>
+                      <strong style={{ fontSize: "0.84rem", color: "var(--civiq-red)" }}>{p.code}</strong>
+                      <div style={{ fontSize: "0.74rem", color: "var(--civiq-text-muted)", marginTop: "0.1rem" }}>{p.limit24h}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </aside>
+          </div>
         </div>
 
         {/* Verified Environmental / AQI Readings from Backend */}
@@ -216,35 +362,6 @@ export default function AQIMonitorPage() {
                 </p>
               </div>
             ))}
-          </div>
-        </div>
-
-        {/* Regulated Criteria Pollutants */}
-        <div>
-          <SectionHeading
-            kicker="CPCB NAAQS Thresholds"
-            title="Monitored Criteria Pollutants"
-            description="24-hour / 8-hour National Ambient Air Quality Standards used in CPCB index calculation."
-          />
-          <div className="civiq-table-wrap">
-            <table className="civiq-table">
-              <thead>
-                <tr>
-                  <th>Pollutant</th>
-                  <th>Description</th>
-                  <th>NAAQS Benchmark</th>
-                </tr>
-              </thead>
-              <tbody>
-                {POLLUTANTS_REFERENCE.map((p) => (
-                  <tr key={p.code}>
-                    <td><strong style={{ color: "var(--civiq-red)" }}>{p.code}</strong></td>
-                    <td>{p.name}</td>
-                    <td><strong>{p.limit24h}</strong></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           </div>
         </div>
       </div>
