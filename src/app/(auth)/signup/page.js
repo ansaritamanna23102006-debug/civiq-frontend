@@ -1,5 +1,5 @@
-import SignupView from "@/components/SignupView";
+import { redirect } from "next/navigation";
 
-export default function SignupPage() {
-  return <SignupView />;
+export default function SignupRedirectPage() {
+  redirect("/register");
 }

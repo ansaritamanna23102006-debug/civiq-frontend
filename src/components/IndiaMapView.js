@@ -24,38 +24,38 @@ function matchesPartyFilter(partyStr, filter) {
 }
 
 function getStateFill(state, metric, isSelected, matchesParty) {
-  if (isSelected) return "#B5121B";
-  if (!matchesParty) return "#E5DFD5";
+  if (isSelected) return "#A80F19";
+  if (!matchesParty) return "#E8DED2";
 
   if (metric === "gdp") {
-    if (state.gdpLakhCr >= 24) return "#970D16";
-    if (state.gdpLakhCr >= 14) return "#C94B3C";
-    if (state.gdpLakhCr >= 6) return "#E39B6D";
-    return "#F2D5B8";
+    if (state.gdpLakhCr >= 24) return "#8A0B14";
+    if (state.gdpLakhCr >= 14) return "#C5443C";
+    if (state.gdpLakhCr >= 6) return "#DF9665";
+    return "#F3D9C0";
   }
   if (metric === "population") {
-    if (state.populationM >= 100) return "#17233B";
-    if (state.populationM >= 60) return "#364C75";
-    if (state.populationM >= 25) return "#6D84AD";
-    return "#C2CEE2";
+    if (state.populationM >= 100) return "#171717";
+    if (state.populationM >= 60) return "#4A433D";
+    if (state.populationM >= 25) return "#8B7E72";
+    return "#D2C5B7";
   }
   if (metric === "literacy") {
-    if (state.literacy >= 88) return "#138808";
-    if (state.literacy >= 80) return "#4FA845";
-    if (state.literacy >= 75) return "#95C98E";
-    return "#D5E8D1";
+    if (state.literacy >= 88) return "#157F3D";
+    if (state.literacy >= 80) return "#4DA46A";
+    if (state.literacy >= 75) return "#95C9A5";
+    return "#D5EAD9";
   }
   if (metric === "healthcare") {
-    if (state.healthIndex >= 82) return "#1A5F7A";
-    if (state.healthIndex >= 76) return "#4A90A4";
-    if (state.healthIndex >= 70) return "#8CBEC9";
-    return "#CBE3E8";
+    if (state.healthIndex >= 82) return "#B06D0E";
+    if (state.healthIndex >= 76) return "#D69A24";
+    if (state.healthIndex >= 70) return "#E7BE6A";
+    return "#F6E2B3";
   }
   // development default
-  if (state.developmentScore >= 84) return "#17233B";
-  if (state.developmentScore >= 77) return "#D4A017";
-  if (state.developmentScore >= 71) return "#E5BF5B";
-  return "#F3E1AF";
+  if (state.developmentScore >= 84) return "#A80F19";
+  if (state.developmentScore >= 77) return "#D69A24";
+  if (state.developmentScore >= 71) return "#E6BC65";
+  return "#FBF1D9";
 }
 
 export default function IndiaMapView() {
@@ -147,9 +147,9 @@ export default function IndiaMapView() {
         </div>
 
         {/* Main Map + State Info Drawer */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: "1.75rem", alignItems: "start" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: "1.75rem", alignItems: "start" }}>
           {/* Interactive SVG Map Panel */}
-          <div className="civiq-card" style={{ position: "relative", padding: "1.25rem", background: "linear-gradient(180deg, #FFFDFC 0%, #F7F3ED 100%)" }}>
+          <div className="civiq-card" style={{ position: "relative", padding: "1.25rem", background: "linear-gradient(180deg, #FFFFFF 0%, #FFF9F1 100%)" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "0.75rem" }}>
               <div>
                 <h2 className="civiq-h3">Click Any State to Inspect</h2>
@@ -158,7 +158,7 @@ export default function IndiaMapView() {
                 </span>
               </div>
               {hoveredState && (
-                <span className="civiq-badge civiq-badge-navy">
+                <span className="civiq-badge civiq-badge-gold">
                   {hoveredState.name}
                 </span>
               )}
@@ -166,8 +166,8 @@ export default function IndiaMapView() {
 
             <svg viewBox="40 20 570 620" style={{ width: "100%", height: "auto", maxHeight: 580, display: "block" }} role="img" aria-label="Interactive Map of India">
               {/* Subtle ocean/compass frame */}
-              <circle cx="520" cy="540" r="36" fill="none" stroke="#E8E1D8" strokeDasharray="3 3" />
-              <text x="520" y="544" textAnchor="middle" fontSize="11" fontWeight="700" fill="#8C8275">
+              <circle cx="520" cy="540" r="36" fill="none" stroke="#E8DED2" strokeDasharray="3 3" />
+              <text x="520" y="544" textAnchor="middle" fontSize="11" fontWeight="700" fill="#71685F">
                 INDIA
               </text>
 
@@ -176,6 +176,9 @@ export default function IndiaMapView() {
                 const isHovered = st.id === hoveredId;
                 const pMatch = matchesPartyFilter(st.party, partyFilter);
                 const fill = getStateFill(st, metric, isSelected, pMatch);
+                const darkFill =
+                  isSelected ||
+                  ["#A80F19", "#8A0B14", "#171717", "#4A433D", "#157F3D", "#B06D0E"].includes(fill);
 
                 return (
                   <g
@@ -188,7 +191,7 @@ export default function IndiaMapView() {
                     <path
                       d={st.path}
                       fill={fill}
-                      stroke={isSelected ? "#17233B" : "#FFFDFC"}
+                      stroke={isSelected ? "#171717" : "#FFF9F1"}
                       strokeWidth={isSelected ? "2.6" : isHovered ? "2.2" : "1.4"}
                       opacity={isHovered && !isSelected ? 0.88 : 1}
                       style={{ transition: "fill 0.2s ease, stroke-width 0.15s ease" }}
@@ -199,7 +202,7 @@ export default function IndiaMapView() {
                       textAnchor="middle"
                       fontSize={st.r <= 10 ? "8" : "9.5"}
                       fontWeight="800"
-                      fill={isSelected || fill === "#17233B" || fill === "#970D16" || fill === "#138808" || fill === "#364C75" ? "#FFFFFF" : "#17233B"}
+                      fill={darkFill ? "#FFFFFF" : "#171717"}
                       pointerEvents="none"
                     >
                       {st.id}
@@ -293,9 +296,9 @@ export default function IndiaMapView() {
             {/* Healthcare, Education, Development Bars */}
             <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", marginBottom: "1.25rem" }}>
               {[
-                { label: "Healthcare Index", val: selectedState.healthIndex, color: "#138808" },
-                { label: "Education Index", val: selectedState.eduIndex, color: "#17233B" },
-                { label: "Composite Development Score", val: selectedState.developmentScore, color: "#B5121B" },
+                { label: "Healthcare Index", val: selectedState.healthIndex, color: "#157F3D" },
+                { label: "Education Index", val: selectedState.eduIndex, color: "#D69A24" },
+                { label: "Composite Development Score", val: selectedState.developmentScore, color: "#A80F19" },
               ].map((bar) => (
                 <div key={bar.label}>
                   <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.82rem", marginBottom: "0.25rem" }}>

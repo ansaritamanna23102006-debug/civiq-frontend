@@ -1,36 +1,38 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRightIcon } from "./Icons";
+import { SourceAttribution } from "./DataStates";
 
 export function PageHeader({ kicker, title, description, badge, actions }) {
   return (
     <section
       style={{
-        background: "linear-gradient(180deg, #FAF6F0 0%, #FFFDFC 100%)",
+        background: "var(--civiq-ivory)",
         borderBottom: "1px solid var(--civiq-border)",
-        padding: "2.75rem 0 2.25rem",
+        padding: "1.65rem 0 1.45rem",
       }}
     >
       <div className="civiq-container">
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "1.5rem" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "1.25rem" }}>
           <div style={{ maxWidth: "740px" }}>
             {kicker && (
-              <div className="civiq-kicker" style={{ marginBottom: "0.6rem" }}>
+              <div className="civiq-kicker" style={{ marginBottom: "0.45rem" }}>
                 <span style={{ width: 16, height: 2.5, background: "var(--civiq-red)", borderRadius: 99 }} />
-                {kicker}
+                <span>{kicker}</span>
+                <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--civiq-gold)" }} />
               </div>
             )}
-            <h1 className="civiq-h1" style={{ marginBottom: "0.75rem" }}>
+            <h1 className="civiq-h1" style={{ marginBottom: "0.55rem" }}>
               {title}
             </h1>
             {description && (
-              <p className="civiq-lead" style={{ maxWidth: "650px" }}>
+              <p className="civiq-lead" style={{ maxWidth: "660px", fontSize: "0.96rem" }}>
                 {description}
               </p>
             )}
-            {badge && <div style={{ marginTop: "0.95rem" }}>{badge}</div>}
+            {badge && <div style={{ marginTop: "0.85rem" }}>{badge}</div>}
           </div>
-          {actions && <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>{actions}</div>}
+          {actions && <div style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem" }}>{actions}</div>}
         </div>
       </div>
     </section>
@@ -69,9 +71,9 @@ export function SectionHeading({ kicker, title, description, actionHref, actionL
 export function StatCard({ icon, value, label, meta, tone = "red" }) {
   const toneColors = {
     red: { bg: "var(--civiq-red-soft)", fg: "var(--civiq-red)" },
-    gold: { bg: "var(--civiq-gold-soft)", fg: "#9C7105" },
-    navy: { bg: "var(--civiq-navy-soft)", fg: "var(--civiq-navy)" },
-    green: { bg: "var(--civiq-green-soft)", fg: "#0E6606" },
+    gold: { bg: "var(--civiq-gold-soft)", fg: "#9A6A0F" },
+    navy: { bg: "var(--civiq-cream)", fg: "var(--civiq-charcoal)" },
+    green: { bg: "var(--civiq-green-soft)", fg: "#116631" },
   };
   const c = toneColors[tone] || toneColors.red;
 
@@ -108,7 +110,18 @@ export function StatCard({ icon, value, label, meta, tone = "red" }) {
   );
 }
 
-export function ChartCard({ title, subtitle, source, controls, children }) {
+export function ChartCard({
+  title,
+  subtitle,
+  source,
+  sourceUrl = null,
+  verificationStatus = null,
+  verifiedAt = null,
+  sourceNote = undefined,
+  controls,
+  children,
+}) {
+  const hasRealAttribution = Boolean(sourceUrl || verificationStatus || sourceNote !== undefined);
   return (
     <div className="civiq-card" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", justifyContent: "space-between", gap: "0.75rem" }}>
@@ -123,12 +136,22 @@ export function ChartCard({ title, subtitle, source, controls, children }) {
         {controls && <div>{controls}</div>}
       </div>
       <div style={{ flex: 1 }}>{children}</div>
-      {source && (
+      {hasRealAttribution ? (
+        <div style={{ borderTop: "1px solid #F1ECE4", paddingTop: "0.65rem" }}>
+          <SourceAttribution
+            sourceName={source}
+            sourceUrl={sourceUrl}
+            verificationStatus={verificationStatus}
+            verifiedAt={verifiedAt}
+            note={sourceNote}
+          />
+        </div>
+      ) : source ? (
         <div style={{ borderTop: "1px solid #F1ECE4", paddingTop: "0.65rem", fontSize: "0.75rem", color: "var(--civiq-text-muted)", display: "flex", justifyContent: "space-between", gap: "0.5rem", flexWrap: "wrap" }}>
           <span>Source / Reference: {source}</span>
           <span style={{ color: "#8A6405", fontWeight: 600 }}>Illustrative UI Dataset</span>
         </div>
-      )}
+      ) : null}
     </div>
   );
 }

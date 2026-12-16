@@ -25,6 +25,7 @@ export default function ConstitutionBookPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [bookmarks, setBookmarks] = useState(["art-21"]);
   const [readIds, setReadIds] = useState([allArticles[0].id]);
+  const [fontScale, setFontScale] = useState(1);
 
   const currentIndex = allArticles.findIndex((a) => a.id === selectedId);
   const currentArticle = allArticles[currentIndex] || allArticles[0];
@@ -229,84 +230,150 @@ export default function ConstitutionBookPage() {
             )}
           </aside>
 
-          {/* Main Book Reading Panel */}
+          {/* Main Open-Book Reading Panel */}
           <article className="book-paper">
-            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "1rem", paddingBottom: "1.1rem", borderBottom: "1px solid var(--civiq-border)" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "1rem", paddingBottom: "1rem", borderBottom: "1px solid var(--civiq-border)" }}>
               <div>
-                <div style={{ fontSize: "0.78rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--civiq-red)" }}>
+                <div style={{ fontSize: "0.76rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--civiq-red)" }}>
                   {currentArticle.partLabel} &bull; {currentArticle.partTitle}
                 </div>
-                <h2 className="civiq-h2" style={{ marginTop: "0.25rem" }}>
+                <h2 className="civiq-h2" style={{ marginTop: "0.2rem" }}>
                   {currentArticle.number}: {currentArticle.title}
                 </h2>
               </div>
 
-              <button
-                type="button"
-                onClick={() => toggleBookmark(currentArticle.id)}
-                className="btn-secondary btn-sm"
-                style={{
-                  borderColor: bookmarks.includes(currentArticle.id) ? "var(--civiq-red)" : "var(--civiq-border)",
-                  color: bookmarks.includes(currentArticle.id) ? "var(--civiq-red)" : "var(--civiq-navy)",
-                }}
-              >
-                <BookmarkIcon size={16} filled={bookmarks.includes(currentArticle.id)} />
-                <span>{bookmarks.includes(currentArticle.id) ? "Bookmarked" : "Bookmark"}</span>
-              </button>
-            </div>
-
-            {/* Original Text */}
-            <div style={{ marginTop: "1.5rem" }}>
-              <div style={{ fontSize: "0.78rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--civiq-text-muted)", marginBottom: "0.6rem" }}>
-                Original Constitutional Text
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.45rem" }}>
+                <span className="civiq-badge civiq-badge-gold" style={{ fontSize: "0.74rem" }}>
+                  Page {currentIndex + 1} of {allArticles.length}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Decrease font size"
+                  className="btn-secondary btn-sm"
+                  disabled={fontScale <= 0.85}
+                  onClick={() => setFontScale((s) => Math.max(0.85, Number((s - 0.1).toFixed(2))))}
+                >
+                  A-
+                </button>
+                <button
+                  type="button"
+                  aria-label="Increase font size"
+                  className="btn-secondary btn-sm"
+                  disabled={fontScale >= 1.3}
+                  onClick={() => setFontScale((s) => Math.min(1.3, Number((s + 0.1).toFixed(2))))}
+                >
+                  A+
+                </button>
+                <button
+                  type="button"
+                  onClick={() => toggleBookmark(currentArticle.id)}
+                  className="btn-secondary btn-sm"
+                  style={{
+                    borderColor: bookmarks.includes(currentArticle.id) ? "var(--civiq-red)" : "var(--civiq-border)",
+                    color: bookmarks.includes(currentArticle.id) ? "var(--civiq-red)" : "var(--civiq-charcoal)",
+                  }}
+                >
+                  <BookmarkIcon size={16} filled={bookmarks.includes(currentArticle.id)} />
+                  <span>{bookmarks.includes(currentArticle.id) ? "Bookmarked" : "Bookmark"}</span>
+                </button>
               </div>
-              <div className="book-original-text">{currentArticle.originalText}</div>
             </div>
 
-            {/* Simplified Explanation Panel */}
+            {/* Warm Paper Ornamental Two-Page Reading Spread */}
             <div
+              className="grid-2"
               style={{
-                marginTop: "1.75rem",
-                padding: "1.35rem 1.5rem",
+                marginTop: "1.4rem",
+                gap: "1.35rem",
+                padding: "1.25rem",
                 borderRadius: "14px",
-                background: "var(--civiq-navy-soft)",
-                border: "1px solid #D3DCEB",
+                background: "var(--civiq-ivory)",
+                border: "2px double #DFC186",
               }}
             >
-              <div style={{ fontSize: "0.78rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--civiq-navy)", marginBottom: "0.5rem" }}>
-                Simplified Citizen Explanation
-              </div>
-              <p style={{ fontSize: "0.98rem", color: "#23304A", lineHeight: 1.7 }}>
-                {currentArticle.simplifiedExplanation}
-              </p>
-
-              {currentArticle.keyTakeaways?.length > 0 && (
-                <div style={{ marginTop: "1rem", display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-                  {currentArticle.keyTakeaways.map((kt) => (
-                    <span key={kt} className="civiq-badge" style={{ background: "#FFFFFF" }}>
-                      {kt}
-                    </span>
-                  ))}
+              {/* Left Folio: Original Text */}
+              <div
+                style={{
+                  background: "var(--civiq-white)",
+                  border: "1px solid var(--civiq-border)",
+                  borderRadius: "10px",
+                  padding: "1.35rem",
+                }}
+              >
+                <div style={{ fontSize: "0.74rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--civiq-red)", marginBottom: "0.55rem" }}>
+                  Original Constitutional Text
                 </div>
-              )}
+                <div
+                  className="book-original-text"
+                  style={{
+                    fontSize: `${(1.03 * fontScale).toFixed(2)}rem`,
+                    background: "var(--civiq-ivory)",
+                  }}
+                >
+                  {currentArticle.originalText}
+                </div>
+              </div>
+
+              {/* Right Folio: Citizen Meaning & Key Takeaways */}
+              <div
+                style={{
+                  background: "var(--civiq-white)",
+                  border: "1px solid var(--civiq-border)",
+                  borderRadius: "10px",
+                  padding: "1.35rem",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  gap: "1rem",
+                }}
+              >
+                <div>
+                  <div style={{ fontSize: "0.74rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", color: "#8A5D0B", marginBottom: "0.55rem" }}>
+                    Simplified Citizen Meaning
+                  </div>
+                  <p style={{ fontSize: `${(0.96 * fontScale).toFixed(2)}rem`, color: "var(--civiq-charcoal)", lineHeight: 1.72 }}>
+                    {currentArticle.simplifiedExplanation}
+                  </p>
+                </div>
+
+                {currentArticle.keyTakeaways?.length > 0 && (
+                  <div
+                    style={{
+                      padding: "0.9rem 1rem",
+                      borderRadius: "10px",
+                      background: "var(--civiq-gold-soft)",
+                      border: "1px solid #ECD39C",
+                    }}
+                  >
+                    <div style={{ fontSize: "0.72rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.05em", color: "#8A5D0B", marginBottom: "0.45rem" }}>
+                      Key Constitutional Safeguards
+                    </div>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
+                      {currentArticle.keyTakeaways.map((kt) => (
+                        <span key={kt} className="civiq-badge" style={{ background: "var(--civiq-white)", fontSize: "0.75rem" }}>
+                          {kt}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Previous & Next Navigation */}
-            <div style={{ marginTop: "2rem", paddingTop: "1.25rem", borderTop: "1px solid var(--civiq-border)", display: "flex", justifyContent: "space-between", gap: "1rem" }}>
+            <div style={{ marginTop: "1.5rem", paddingTop: "1.15rem", borderTop: "1px solid var(--civiq-border)", display: "flex", justifyContent: "space-between", gap: "1rem" }}>
               <button
                 type="button"
                 className="btn-secondary btn-sm"
                 disabled={currentIndex <= 0}
-                style={{ opacity: currentIndex <= 0 ? 0.45 : 1 }}
                 onClick={() => currentIndex > 0 && selectArticle(allArticles[currentIndex - 1].id)}
               >
-                ← Previous Article
+                &larr; Previous Article
               </button>
               <button
                 type="button"
                 className="btn-primary btn-sm"
                 disabled={currentIndex >= allArticles.length - 1}
-                style={{ opacity: currentIndex >= allArticles.length - 1 ? 0.45 : 1 }}
                 onClick={() => currentIndex < allArticles.length - 1 && selectArticle(allArticles[currentIndex + 1].id)}
               >
                 <span>Next Article</span>

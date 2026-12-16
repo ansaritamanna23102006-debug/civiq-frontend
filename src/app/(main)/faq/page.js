@@ -18,6 +18,13 @@ const FAQ_CATEGORIES = [
   "Website Usage",
 ];
 
+const TOPIC_CARDS = [
+  { category: "Indian Constitution", title: "Constitution & Law", desc: "Articles, Fundamental Rights, and basic structure." },
+  { category: "Indian Politics", title: "Elections & Parties", desc: "Party neutrality, parliament, and electoral roles." },
+  { category: "Rankings", title: "Economy & Rankings", desc: "Global indices, state comparisons, and metrics." },
+  { category: "Data Sources", title: "Data & Verification", desc: "Source attribution and how CIVIQ verifies records." },
+];
+
 export default function FAQPage() {
   const [category, setCategory] = useState("All");
   const [search, setSearch] = useState("");
@@ -39,9 +46,14 @@ export default function FAQPage() {
   return (
     <div>
       <PageHeader
-        kicker="Help & Methodology"
-        title="Frequently Asked Questions"
-        description="Answers on CIVIQ's non-partisan principles, data sources, constitutional modules, parliamentary structure, and platform navigation."
+        kicker="Support & Methodology"
+        title={
+          <>
+            Frequently Asked{" "}
+            <span style={{ color: "var(--civiq-red)" }}>Questions</span>
+          </>
+        }
+        description="Clear, verified answers on CIVIQ's non-partisan principles, data sources, constitutional modules, parliamentary structure, and verification standards."
         actions={
           <Link href="/assistant" className="btn-primary btn-sm">
             Ask CIVIQ Assistant
@@ -49,7 +61,37 @@ export default function FAQPage() {
         }
       />
 
-      <div className="civiq-container" style={{ paddingTop: "2rem", paddingBottom: "4rem", maxWidth: 960 }}>
+      <div className="civiq-container" style={{ paddingTop: "2rem", paddingBottom: "4rem", maxWidth: 1020 }}>
+        {/* Topic Category Quick Cards */}
+        <div className="stat-grid" style={{ marginBottom: "1.75rem" }}>
+          {TOPIC_CARDS.map((card) => {
+            const active = category === card.category;
+            return (
+              <button
+                key={card.category}
+                type="button"
+                onClick={() => setCategory(card.category)}
+                className="civiq-card civiq-card-hover"
+                style={{
+                  textAlign: "left",
+                  cursor: "pointer",
+                  borderColor: active ? "var(--civiq-red)" : "var(--civiq-border)",
+                  background: active ? "var(--civiq-red-soft)" : "var(--civiq-white)",
+                }}
+              >
+                <span className="civiq-badge civiq-badge-gold" style={{ fontSize: "0.7rem", marginBottom: "0.45rem" }}>
+                  {card.category}
+                </span>
+                <div style={{ fontWeight: 700, fontSize: "0.98rem", color: "var(--civiq-charcoal)", marginBottom: "0.25rem" }}>
+                  {card.title}
+                </div>
+                <p style={{ fontSize: "0.82rem", color: "var(--civiq-text-muted)", lineHeight: 1.45 }}>
+                  {card.desc}
+                </p>
+              </button>
+            );
+          })}
+        </div>
         {/* Search & Category Filter */}
         <div className="civiq-card" style={{ marginBottom: "1.75rem", padding: "1.25rem" }}>
           <div style={{ position: "relative", marginBottom: "1rem" }}>
@@ -66,14 +108,13 @@ export default function FAQPage() {
             />
           </div>
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
+          <div className="pill-tabs">
             {FAQ_CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`civiq-badge ${category === cat ? "civiq-badge-red" : "civiq-badge-muted"}`}
-                style={{ cursor: "pointer" }}
+                className={`pill-tab ${category === cat ? "pill-tab-active" : ""}`}
               >
                 {cat}
               </button>

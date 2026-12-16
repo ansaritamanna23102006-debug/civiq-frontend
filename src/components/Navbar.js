@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { CloseIcon, MenuIcon } from "./Icons";
+import { RoleGuard } from "./ProtectedRoute";
+import { useAuth } from "@/context/AuthContext";
 
 const NAV_LINKS = [
   { href: "/explore", label: "Explore" },
@@ -15,7 +17,26 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, isAuthenticated, isLoading, logout } = useAuth();
+
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const handleLogout = async () => {
+    setLoggingOut(true);
+    setMobileOpen(false);
+    await logout();
+    setLoggingOut(false);
+    router.replace("/login");
+  };
+
+  const showAuthed = mounted && !isLoading && isAuthenticated && Boolean(user);
 
   return (
     <header
@@ -23,9 +44,9 @@ export default function Navbar() {
         position: "sticky",
         top: 0,
         zIndex: 50,
-        backgroundColor: "#FFFAF3",
-        borderBottom: "1px solid #EADFCF",
-        color: "#17181D",
+        backgroundColor: "var(--civiq-ivory)",
+        borderBottom: "1px solid var(--civiq-border)",
+        color: "var(--civiq-charcoal)",
       }}
     >
       <div
@@ -91,23 +112,99 @@ export default function Navbar() {
         </nav>
 
         <div style={{ display: "flex", alignItems: "center", gap: "0.65rem" }}>
-          <Link
-            href="/login"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: "999px",
-              backgroundColor: "#C8102E",
-              color: "#FFFFFF",
-              fontSize: "0.85rem",
-              fontWeight: 600,
-              padding: "0.5rem 1.15rem",
-              whiteSpace: "nowrap",
-            }}
-          >
-            Login
-          </Link>
+          {showAuthed ? (
+            <>
+              <span
+                className="navbar-links"
+                style={{
+                  fontSize: "0.84rem",
+                  fontWeight: 600,
+                  color: "#17233B",
+                  alignItems: "center",
+                  gap: "0.4rem",
+                }}
+              >
+                <span>{user.fullName}</span>
+                <RoleGuard allowedRoles={["ADMIN"]}>
+                  <span
+                    className="civiq-badge civiq-badge-gold"
+                    style={{ fontSize: "0.68rem", padding: "0.12rem 0.45rem" }}
+                  >
+                    ADMIN
+                  </span>
+                </RoleGuard>
+              </span>
+
+              <Link
+                href="/profile"
+                style={{
+                  fontSize: "0.84rem",
+                  fontWeight: pathname === "/profile" ? 700 : 600,
+                  color: pathname === "/profile" ? "#C8102E" : "#17181D",
+                  padding: "0.4rem 0.65rem",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                Profile
+              </Link>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                disabled={loggingOut}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  borderRadius: "999px",
+                  backgroundColor: "#C8102E",
+                  color: "#FFFFFF",
+                  fontSize: "0.83rem",
+                  fontWeight: 600,
+                  padding: "0.46rem 1.05rem",
+                  border: "none",
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
+                  opacity: loggingOut ? 0.75 : 1,
+                }}
+              >
+                {loggingOut ? "..." : "Logout"}
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/register"
+                className="navbar-links"
+                style={{
+                  fontSize: "0.84rem",
+                  fontWeight: pathname === "/register" ? 700 : 600,
+                  color: pathname === "/register" ? "#C8102E" : "#5D6068",
+                  padding: "0.4rem 0.5rem",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                Register
+              </Link>
+              <Link
+                href="/login"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  borderRadius: "999px",
+                  backgroundColor: "#C8102E",
+                  color: "#FFFFFF",
+                  fontSize: "0.85rem",
+                  fontWeight: 600,
+                  padding: "0.5rem 1.15rem",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                Login
+              </Link>
+            </>
+          )}
 
           <button
             type="button"
@@ -147,6 +244,50 @@ export default function Navbar() {
               {item.label}
             </Link>
           ))}
+
+          <div style={{ borderTop: "1px solid #EADFCF", marginTop: "0.45rem", paddingTop: "0.6rem", display: "flex", flexDirection: "column", gap: "0.45rem" }}>
+            {showAuthed ? (
+              <>
+                <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "#17233B", padding: "0.2rem 0.25rem" }}>
+                  Signed in as {user.fullName}
+                  <RoleGuard allowedRoles={["ADMIN"]}> ({user.role})</RoleGuard>
+                </div>
+                <Link
+                  href="/profile"
+                  onClick={() => setMobileOpen(false)}
+                  style={{ padding: "0.4rem 0.25rem", fontSize: "0.92rem", fontWeight: pathname === "/profile" ? 700 : 600, color: pathname === "/profile" ? "#C8102E" : "#17181D" }}
+                >
+                  Profile
+                </Link>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  disabled={loggingOut}
+                  className="btn-primary btn-sm"
+                  style={{ alignSelf: "flex-start", marginTop: "0.2rem" }}
+                >
+                  {loggingOut ? "Signing out..." : "Logout"}
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  onClick={() => setMobileOpen(false)}
+                  style={{ padding: "0.4rem 0.25rem", fontSize: "0.92rem", fontWeight: 600, color: "#17181D" }}
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/register"
+                  onClick={() => setMobileOpen(false)}
+                  style={{ padding: "0.4rem 0.25rem", fontSize: "0.92rem", fontWeight: 600, color: "#C8102E" }}
+                >
+                  Register
+                </Link>
+              </>
+            )}
+          </div>
         </div>
       )}
     </header>

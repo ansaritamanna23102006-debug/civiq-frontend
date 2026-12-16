@@ -9,8 +9,8 @@ export function AreaLineChart({
   secondaryKey = null,
   primaryLabel = "Primary",
   secondaryLabel = "Secondary",
-  color = "#B5121B",
-  secondaryColor = "#D4A017",
+  color = "#A80F19",
+  secondaryColor = "#D69A24",
   unit = "",
   height = 240,
 }) {
@@ -83,8 +83,8 @@ export function AreaLineChart({
             y1={pad.top}
             x2={activePoint.x}
             y2={pad.top + plotH}
-            stroke="#17233B"
-            strokeOpacity="0.25"
+            stroke="#171717"
+            strokeOpacity="0.22"
             strokeDasharray="3 3"
           />
         )}
@@ -97,7 +97,7 @@ export function AreaLineChart({
               textAnchor="middle"
               fontSize="11"
               fontWeight={hoverIdx === i ? "700" : "500"}
-              fill={hoverIdx === i ? "#17233B" : "#686868"}
+              fill={hoverIdx === i ? "#171717" : "#71685F"}
             >
               {p.raw[xKey]}
             </text>
@@ -140,16 +140,16 @@ export function AreaLineChart({
             position: "absolute",
             top: 8,
             right: 12,
-            background: "#17233B",
+            background: "#171717",
             color: "#FFFFFF",
             padding: "0.45rem 0.75rem",
             borderRadius: "8px",
             fontSize: "0.78rem",
-            boxShadow: "0 6px 18px rgba(23,35,59,0.22)",
+            boxShadow: "0 6px 18px rgba(23,23,23,0.22)",
             pointerEvents: "none",
           }}
         >
-          <div style={{ fontWeight: 700, color: "#F3CE68" }}>{activePoint.raw[xKey]}</div>
+          <div style={{ fontWeight: 700, color: "#D69A24" }}>{activePoint.raw[xKey]}</div>
           <div>
             {primaryLabel}: <strong>{activePoint.raw[yKey]}{unit}</strong>
           </div>
@@ -169,8 +169,8 @@ export function VerticalBarChart({
   xKey = "label",
   yKey = "value",
   secondaryKey = null,
-  color = "#B5121B",
-  secondaryColor = "#17233B",
+  color = "#A80F19",
+  secondaryColor = "#D69A24",
   unit = "",
   height = 240,
 }) {
@@ -247,7 +247,7 @@ export function VerticalBarChart({
                 textAnchor="middle"
                 fontSize="10.5"
                 fontWeight={isHover ? "700" : "500"}
-                fill={isHover ? "#17233B" : "#686868"}
+                fill={isHover ? "#171717" : "#71685F"}
               >
                 {d[xKey]}
               </text>
@@ -262,7 +262,7 @@ export function VerticalBarChart({
             position: "absolute",
             top: 6,
             right: 12,
-            background: "#17233B",
+            background: "#171717",
             color: "#FFF",
             padding: "0.4rem 0.75rem",
             borderRadius: "8px",
@@ -270,7 +270,7 @@ export function VerticalBarChart({
             pointerEvents: "none",
           }}
         >
-          <span style={{ color: "#F3CE68", fontWeight: 700 }}>{data[hoverIdx][xKey]}: </span>
+          <span style={{ color: "#D69A24", fontWeight: 700 }}>{data[hoverIdx][xKey]}: </span>
           <strong>{data[hoverIdx][yKey]}{unit}</strong>
           {secondaryKey && (
             <span> / <strong>{data[hoverIdx][secondaryKey]}{unit}</strong></span>

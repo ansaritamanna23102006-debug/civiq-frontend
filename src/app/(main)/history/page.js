@@ -104,8 +104,8 @@ export default function HistoryPage() {
           </div>
         </div>
 
-        {/* Category Filter + Events */}
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "1rem", marginBottom: "1.5rem" }}>
+        {/* Category Filter Tabs */}
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "1rem", marginBottom: "1.5rem" }}>
           <SectionHeading
             kicker={activePeriod.range}
             title="Key Events, Laws & Reforms"
@@ -129,15 +129,43 @@ export default function HistoryPage() {
             No events under &ldquo;{categoryFilter}&rdquo; in {activePeriod.range}. Select &ldquo;All&rdquo; to see every milestone.
           </div>
         ) : (
-          <div className="grid-3" style={{ marginBottom: "2rem" }}>
+          <div
+            style={{
+              position: "relative",
+              paddingLeft: "1.75rem",
+              borderLeft: "2.5px solid var(--civiq-red)",
+              display: "flex",
+              flexDirection: "column",
+              gap: "1rem",
+              marginBottom: "2.25rem",
+            }}
+          >
             {filteredEvents.map((ev) => (
-              <div key={`${ev.year}-${ev.title}`} className="civiq-card civiq-card-hover">
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "0.65rem" }}>
-                  <strong style={{ fontSize: "1.05rem", color: "var(--civiq-red)" }}>{ev.year}</strong>
+              <div
+                key={`${ev.year}-${ev.title}`}
+                className="civiq-card civiq-card-hover"
+                style={{ position: "relative" }}
+              >
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    left: "-2.32rem",
+                    top: "1.5rem",
+                    width: 14,
+                    height: 14,
+                    borderRadius: "50%",
+                    background: "var(--civiq-red)",
+                    border: "3px solid var(--civiq-ivory)",
+                    boxShadow: "0 0 0 1.5px var(--civiq-red)",
+                  }}
+                />
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "0.5rem", marginBottom: "0.45rem" }}>
+                  <strong style={{ fontSize: "1rem", color: "var(--civiq-red)" }}>{ev.year}</strong>
                   <span className="civiq-badge civiq-badge-gold">{ev.category}</span>
                 </div>
-                <h3 className="civiq-h3" style={{ marginBottom: "0.45rem" }}>{ev.title}</h3>
-                <p style={{ fontSize: "0.88rem", color: "var(--civiq-text-muted)", lineHeight: 1.55 }}>{ev.desc}</p>
+                <h3 className="civiq-h3" style={{ marginBottom: "0.35rem" }}>{ev.title}</h3>
+                <p style={{ fontSize: "0.88rem", color: "var(--civiq-text-muted)", lineHeight: 1.58 }}>{ev.desc}</p>
               </div>
             ))}
           </div>

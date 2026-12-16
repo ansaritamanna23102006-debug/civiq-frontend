@@ -4,9 +4,10 @@ export default function Footer() {
   return (
     <footer
       style={{
-        backgroundColor: "#17140F",
-        color: "rgba(255, 255, 255, 0.85)",
-        padding: "3.25rem 0 1.75rem",
+        backgroundColor: "#171717",
+        color: "rgba(255, 249, 241, 0.86)",
+        borderTop: "3px solid var(--civiq-red)",
+        padding: "2.5rem 0 1.5rem",
       }}
     >
       <div
@@ -32,7 +33,7 @@ export default function Footer() {
                 width: 24,
                 height: 24,
                 borderRadius: 6,
-                backgroundColor: "#C8102E",
+                backgroundColor: "var(--civiq-red)",
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -50,7 +51,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 style={{ fontSize: "0.8rem", fontWeight: 600, color: "#E0A100", marginBottom: "0.75rem" }}>Quick links</h3>
+          <h3 style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--civiq-gold)", marginBottom: "0.75rem" }}>Quick links</h3>
           <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.45rem", fontSize: "0.86rem" }}>
             <li><Link href="/explore">Explore</Link></li>
             <li><Link href="/fact-check">Fact Check</Link></li>

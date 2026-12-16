@@ -1,17 +1,17 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useAuth } from "@/context/AuthContext";
 import "./landing.css";
 
 const CATEGORIES = [
   { title: "Politics", desc: "Elections and leaders", href: "/politics" },
-  { title: "Economy", desc: "Growth and prices", href: "/dashboard" },
+  { title: "Economy", desc: "Growth and prices", href: "/dashboard", protected: true },
   { title: "Governance", desc: "Laws and delivery", href: "/constitution" },
   { title: "Infrastructure", desc: "Public works", href: "/map" },
   { title: "Demographics", desc: "People and states", href: "/explore" },
-  { title: "Air quality", desc: "City and AQI", href: "/investigations" },
+  { title: "Air quality", desc: "City and AQI", href: "/aqi" },
 ];
 
 const CORE_PAGES = [
@@ -42,19 +42,10 @@ const CORE_PAGES = [
 ];
 
 export default function LandingPage() {
-  const [email, setEmail] = useState("");
-  const [newsletterMsg, setNewsletterMsg] = useState("");
+  const { isAuthenticated } = useAuth();
 
-  function handleNewsletterSubmit(e) {
-    e.preventDefault();
-    const value = email.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-      setNewsletterMsg("Please enter a valid email address (for example, name@example.org).");
-      return;
-    }
-    setNewsletterMsg(`Subscribed ${value} to the weekly CIVIQ sample digest.`);
-    setEmail("");
-  }
+  const resolveCategoryHref = (cat) =>
+    cat.protected && !isAuthenticated ? `/login?next=${encodeURIComponent(cat.href)}` : cat.href;
 
   return (
     <div className="civiq-landing">
@@ -92,9 +83,9 @@ export default function LandingPage() {
                 <Link href="/investigations">Investigations</Link>
               </nav>
 
-              <a href="#newsletter" className="l-btn l-btn-primary l-btn-sm">
-                Subscribe
-              </a>
+              <Link href={isAuthenticated ? "/profile" : "/login"} className="l-btn l-btn-primary l-btn-sm">
+                {isAuthenticated ? "Profile" : "Login"}
+              </Link>
             </div>
           </header>
 
@@ -105,7 +96,7 @@ export default function LandingPage() {
                 CIVIQ brings together verified information and public data on India&rsquo;s politics, economy and governance, so you can check a claim before you share it.
               </p>
               <div className="l-hero-actions">
-                <Link href="/login" className="l-btn l-btn-primary">
+                <Link href={isAuthenticated ? "/dashboard" : "/login"} className="l-btn l-btn-primary">
                   Explore now
                 </Link>
                 <a href="#how-it-works" className="l-btn l-btn-outline">
@@ -114,9 +105,9 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <div id="explore" className="l-category-row" aria-label="Civic data categories">
+            <div className="l-category-row" aria-label="Civic data categories">
               {CATEGORIES.map((cat) => (
-                <Link key={cat.title} href={cat.href} className="l-category-card">
+                <Link key={cat.title} href={resolveCategoryHref(cat)} className="l-category-card">
                   <strong>{cat.title}</strong>
                   <span>{cat.desc}</span>
                 </Link>
@@ -125,13 +116,13 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* 3. MINIMAL MULTI-PAGE DIRECTORY */}
+        {/* 3. MULTI-PAGE DIRECTORY */}
         <section className="l-section l-section-tint">
           <div className="landing-container">
             <div className="l-section-header-narrow">
               <h2>Focused tools for public verification.</h2>
               <p className="l-section-lead">
-                Open each dedicated tool below to verify claims, compare records, scan public figures, or read investigations.
+                Open each dedicated page below to verify claims, compare records, scan public figures, or read investigations.
               </p>
             </div>
 
@@ -162,7 +153,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* 4. HOW IT WORKS + NEWSLETTER */}
+        {/* 4. HOW IT WORKS + LOGIN BANNER */}
         <section id="how-it-works" className="l-section">
           <div className="landing-container">
             <div className="l-section-header-narrow">
@@ -190,34 +181,22 @@ export default function LandingPage() {
               </li>
             </ol>
 
-            <div id="newsletter" className="l-newsletter-banner">
+            <div className="l-newsletter-banner">
               <div className="l-newsletter-copy">
-                <h2>Get the facts in your inbox.</h2>
-                <p>A short weekly digest of new fact checks and investigations.</p>
+                <h2>Access verified civic data.</h2>
+                <p>Sign in with your CIVIQ account to open the dashboard and verification tools.</p>
               </div>
 
-              <form onSubmit={handleNewsletterSubmit} className="l-newsletter-form" noValidate>
-                <div className="l-newsletter-controls">
-                  <label htmlFor="newsletter-email" className="sr-only">
-                    Email address
-                  </label>
-                  <input
-                    id="newsletter-email"
-                    type="email"
-                    className="l-newsletter-input"
-                    placeholder="Enter your email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                  />
-                  <button type="submit" className="l-btn l-btn-dark">
-                    Subscribe
-                  </button>
-                </div>
-                <p className="l-newsletter-feedback" aria-live="polite">
-                  {newsletterMsg}
-                </p>
-              </form>
+              <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
+                <Link href={isAuthenticated ? "/dashboard" : "/login"} className="l-btn l-btn-dark">
+                  {isAuthenticated ? "Open Dashboard" : "Login"}
+                </Link>
+                {!isAuthenticated && (
+                  <Link href="/register" className="l-btn l-btn-outline" style={{ backgroundColor: "#FFFFFF", color: "#17181D" }}>
+                    Register
+                  </Link>
+                )}
+              </div>
             </div>
           </div>
         </section>
@@ -251,7 +230,7 @@ export default function LandingPage() {
             <ul>
               <li><Link href="/investigations">Reports</Link></li>
               <li><Link href="/sources">Methodology</Link></li>
-              <li><Link href="/login">Login</Link></li>
+              <li><Link href={isAuthenticated ? "/profile" : "/login"}>{isAuthenticated ? "Profile" : "Login"}</Link></li>
             </ul>
           </div>
         </div>

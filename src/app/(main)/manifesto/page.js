@@ -33,11 +33,24 @@ export default function ManifestoPage() {
   }, [partyFilter, yearFilter, categoryFilter, search]);
 
   const priorityComparison = [
-    { label: "BJP (NDA) — Infrastructure & Manufacturing Focus", value: 92, display: "92 / 100", color: "#17233B" },
-    { label: "INC (INDIA) — Employment & Welfare Guarantee Focus", value: 91, display: "91 / 100", color: "#B5121B" },
-    { label: "AAP — Public Schooling & Primary Clinics Focus", value: 90, display: "90 / 100", color: "#D4A017" },
-    { label: "DMK — Social Entitlements & STEM Grants Focus", value: 88, display: "88 / 100", color: "#138808" },
+    { label: "BJP (NDA) — Infrastructure & Manufacturing Focus", value: 92, display: "92 / 100", color: "#A80F19" },
+    { label: "INC (INDIA) — Employment & Welfare Guarantee Focus", value: 91, display: "91 / 100", color: "#D69A24" },
+    { label: "AAP — Public Schooling & Primary Clinics Focus", value: 90, display: "90 / 100", color: "#171717" },
+    { label: "DMK — Social Entitlements & STEM Grants Focus", value: 88, display: "88 / 100", color: "#157F3D" },
   ];
+
+  const issueMatrixRows = useMemo(() => {
+    const categories = Array.from(new Set(MANIFESTOS_DATA.map((m) => m.category))).slice(0, 5);
+    const matrixParties = ["BJP (NDA)", "INC (INDIA)", "AAP", "DMK"];
+    return categories.map((cat) => {
+      const cells = {};
+      for (const p of matrixParties) {
+        const found = MANIFESTOS_DATA.find((m) => m.category === cat && m.party === p);
+        cells[p] = found ? found.title : "—";
+      }
+      return { category: cat, cells };
+    });
+  }, []);
 
   return (
     <div>
@@ -157,12 +170,43 @@ export default function ManifestoPage() {
         )}
 
         {/* Compare Party Priorities */}
-        <div className="civiq-card">
+        <div className="civiq-card" style={{ marginBottom: "2rem" }}>
           <h3 className="civiq-h3" style={{ marginBottom: "0.35rem" }}>Compare Party Manifesto Emphasis (Illustrative)</h3>
           <p style={{ fontSize: "0.86rem", color: "var(--civiq-text-muted)", marginBottom: "1.25rem" }}>
             Relative emphasis score across flagship manifesto themes in 2024 national &amp; regional platforms.
           </p>
           <HorizontalProgressList items={priorityComparison} maxOverride={100} />
+        </div>
+
+        {/* Side-by-Side Issue Comparison Matrix */}
+        <SectionHeading
+          kicker="Neutral Policy Matrix"
+          title="Side-by-Side Issue Comparison Matrix"
+          description="Equal-weight comparison of stated manifesto proposals by policy category across major parties."
+        />
+        <div className="civiq-table-wrap">
+          <table className="civiq-table">
+            <thead>
+              <tr>
+                <th>Policy Category</th>
+                <th>BJP (NDA)</th>
+                <th>INC (INDIA)</th>
+                <th>AAP</th>
+                <th>DMK</th>
+              </tr>
+            </thead>
+            <tbody>
+              {issueMatrixRows.map((row) => (
+                <tr key={row.category}>
+                  <td><strong style={{ color: "var(--civiq-red)" }}>{row.category}</strong></td>
+                  <td>{row.cells["BJP (NDA)"]}</td>
+                  <td>{row.cells["INC (INDIA)"]}</td>
+                  <td>{row.cells["AAP"]}</td>
+                  <td>{row.cells["DMK"]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
 

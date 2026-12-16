@@ -4,9 +4,19 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { PageHeader, SectionHeading } from "@/components/UI";
 import { ArrowRightIcon, CloseIcon, ParliamentIcon, SearchIcon } from "@/components/Icons";
+import AffidavitDirectoryPanel from "@/components/politics/AffidavitDirectoryPanel";
+import MpladsTrackerPanel from "@/components/politics/MpladsTrackerPanel";
 import { ELECTION_HISTORY, POLITICAL_PARTIES } from "@/data/politicsData";
 
+const POLITICS_TABS = [
+  { id: "parties", label: "Parties & Parliament" },
+  { id: "lok-sabha-mps", label: "2024 Lok Sabha MPs" },
+  { id: "maharashtra-mlas", label: "Maharashtra MLAs" },
+  { id: "mplads", label: "MPLADS Fund & Works" },
+];
+
 export default function PoliticsPage() {
+  const [activeTab, setActiveTab] = useState("parties");
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState("All");
   const [selectedParty, setSelectedParty] = useState(null);
@@ -49,8 +59,32 @@ export default function PoliticsPage() {
         }
       />
 
-      <div className="civiq-container" style={{ paddingTop: "2.25rem", paddingBottom: "4rem" }}>
-        {/* Parliament & Alliances Summary */}
+      <div className="civiq-container" style={{ paddingTop: "1.75rem", paddingBottom: "4rem" }}>
+        {/* Four-Module Politics Navigation Tabs */}
+        <div className="civiq-tabs" role="tablist" aria-label="Political Intelligence Modules" style={{ marginBottom: "2rem" }}>
+          {POLITICS_TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab.id}
+              className={`civiq-tab ${activeTab === tab.id ? "active" : ""}`}
+              onClick={() => setActiveTab(tab.id)}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {activeTab === "lok-sabha-mps" && <AffidavitDirectoryPanel mode="mp" />}
+
+        {activeTab === "maharashtra-mlas" && <AffidavitDirectoryPanel mode="mla" />}
+
+        {activeTab === "mplads" && <MpladsTrackerPanel />}
+
+        {activeTab === "parties" && (
+          <>
+            {/* Parliament & Alliances Summary */}
         <div className="grid-3" style={{ marginBottom: "2.5rem" }}>
           <div className="civiq-card">
             <span className="civiq-badge civiq-badge-navy" style={{ marginBottom: "0.65rem" }}>Lok Sabha</span>
@@ -206,6 +240,8 @@ export default function PoliticsPage() {
             </tbody>
           </table>
         </div>
+          </>
+        )}
       </div>
 
       {/* Party Details Modal */}
