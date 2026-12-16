@@ -60,8 +60,12 @@ export default function ScannerPage() {
                   key={tag}
                   type="button"
                   onClick={() => {
+                    const trimmed = query.trim();
+                    if (!trimmed || TAGS.includes(trimmed)) {
+                      setQuery(tag);
+                    }
                     setActiveTag(tag);
-                    setResult({ name: query.trim() || "Sample Public Figure", tag });
+                    setResult({ name: !trimmed || TAGS.includes(trimmed) ? tag : trimmed, tag });
                   }}
                   className={`civiq-badge ${result && activeTag === tag ? "civiq-badge-red" : "civiq-badge-muted"}`}
                   style={{ cursor: "pointer" }}

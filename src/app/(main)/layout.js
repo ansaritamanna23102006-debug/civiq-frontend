@@ -1,10 +1,13 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import AppShell from "@/components/AppShell";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { useAuth } from "@/context/AuthContext";
+
+// Lazy-load the dashboard sidebar shell only when an authenticated session is active
+const AppShell = dynamic(() => import("@/components/AppShell"), { ssr: false });
 
 export default function MainLayout({ children }) {
   const { user, isAuthenticated, isLoading } = useAuth();

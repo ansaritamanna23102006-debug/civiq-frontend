@@ -60,7 +60,7 @@ export default function LandingPage() {
             src="/hero@2x.jpg"
             alt=""
             fill
-            quality={100}
+            quality={75}
             priority
             sizes="100vw"
             className="l-hero-bg"
