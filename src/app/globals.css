@@ -56,7 +56,7 @@ body {
   background-color: var(--civiq-offwhite);
   color: var(--civiq-text);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {
@@ -1519,7 +1519,7 @@ img {
   position: relative;
   min-height: 100vh;
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: radial-gradient(circle at 12% 88%, rgba(255, 210, 157, 0.48) 0%, rgba(255, 210, 157, 0) 54%),
     linear-gradient(125deg, #FFF6EC 0%, #FFFDF9 55%, #FFF2E3 100%);
   display: flex;
