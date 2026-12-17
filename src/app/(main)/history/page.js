@@ -1,193 +1,164 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import { PageHeader, SectionHeading } from "@/components/UI";
-import { HISTORY_PERIODS } from "@/data/historyData";
+import React from "react";
+import { OVERVIEW_CARDS } from "@/data/historyData";
+import { HISTORICAL_SOURCES, HISTORY_IMAGES } from "@/data/historyMedia";
+import HistoryTimelineSection from "@/components/history/HistoryTimelineSection";
+import {
+  GeographicalEvolutionSection,
+  PoliticalDemocracySection,
+} from "@/components/history/HistoryPoliticalAndMap";
+import {
+  EconomySection,
+  EducationAndPopulationSection,
+  HealthcareDefenceScienceInfraSection,
+  MajorNationalEventsSection,
+} from "@/components/history/HistoryDataSections";
+import { SourceReferenceSection } from "@/components/history/HistoryShared";
+import "./history.css";
 
-const EVENT_CATEGORIES = ["All", "Political", "Economic", "Laws & Reforms", "Scientific"];
+const HERO_COLLAGE = [
+  { key: "pm-nehru", label: "1947–64 • Early Republic" },
+  { key: "ev-republic-1950", label: "1950 • Constitution Adopted" },
+  { key: "ev-bhakra-dam", label: "1950s–60s • Major Infrastructure" },
+  { key: "ev-green-revolution", label: "1965–70s • Green Revolution" },
+  { key: "ev-chandrayaan-3", label: "2023 • Chandrayaan-3" },
+  { key: "ev-parliament-new", label: "2023 • New Parliament" },
+];
+
+const QUICK_JUMP_LINKS = [
+  { href: "#overview", label: "Overview" },
+  { href: "#india-through-decades", label: "9 Historical Eras" },
+  { href: "#political-history", label: "Democracy & PMs" },
+  { href: "#map-evolution", label: "Map Evolution" },
+  { href: "#economic-history", label: "Economy & GDP" },
+  { href: "#literacy-education", label: "Education" },
+  { href: "#population-journey", label: "Population" },
+  { href: "#healthcare-evolution", label: "Healthcare" },
+  { href: "#defence-journey", label: "Defence" },
+  { href: "#science-technology", label: "Science & Tech" },
+  { href: "#infrastructure-society", label: "Infra & Society" },
+  { href: "#events-archive", label: "Events Archive" },
+  { href: "#all-sources", label: "All Sources" },
+];
 
 export default function HistoryPage() {
-  const [selectedPeriodId, setSelectedPeriodId] = useState(HISTORY_PERIODS[0].id);
-  const [categoryFilter, setCategoryFilter] = useState("All");
-
-  const activePeriod = useMemo(
-    () => HISTORY_PERIODS.find((p) => p.id === selectedPeriodId) || HISTORY_PERIODS[0],
-    [selectedPeriodId]
-  );
-
-  const filteredEvents = useMemo(() => {
-    if (categoryFilter === "All") return activePeriod.events;
-    return activePeriod.events.filter((e) => e.category === categoryFilter);
-  }, [activePeriod, categoryFilter]);
-
   return (
-    <div>
-      <PageHeader
-        kicker="Historical Timeline (1947–2026)"
-        title="India's Journey Since Independence"
-        description="Explore nine transformative eras of independent India — tracing political milestones, Prime Ministers, economic shifts, constitutional laws, and scientific achievements."
-        badge={<span className="civiq-badge civiq-badge-gold">9 Eras &bull; 1947 to 2026</span>}
-      />
+    <div className="hist-root">
+      {/* Section 4: Editorial National Archive Hero */}
+      <section className="hist-hero">
+        <div className="civiq-container">
+          <div className="hist-hero-grid">
+            <div>
+              <div className="hist-hero-kicker">
+                <span className="bar" />
+                <span>The History of India &bull; National Archive</span>
+              </div>
+              <h1 className="hist-hero-title">THE JOURNEY OF INDIA</h1>
+              <div className="hist-hero-sub">
+                1947 &ndash; 2026 &bull; From Independence to a Modern Nation
+              </div>
+              <p className="hist-hero-desc">
+                Explore India&rsquo;s political transformation, geographical evolution, economic growth, social development, scientific achievements, and journey as the world&rsquo;s largest democracy.
+              </p>
 
-      <div className="civiq-container" style={{ paddingTop: "2.25rem", paddingBottom: "4rem" }}>
-        {/* Horizontal Interactive Era Selector */}
-        <div
-          className="civiq-card"
-          style={{
-            marginBottom: "2rem",
-            padding: "1rem",
-            overflowX: "auto",
-          }}
-        >
-          <div style={{ display: "flex", gap: "0.6rem", minWidth: "max-content" }}>
-            {HISTORY_PERIODS.map((p) => {
-              const active = p.id === activePeriod.id;
-              return (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => setSelectedPeriodId(p.id)}
-                  style={{
-                    padding: "0.65rem 1rem",
-                    borderRadius: "10px",
-                    border: active ? "1.5px solid var(--civiq-red)" : "1px solid var(--civiq-border)",
-                    background: active ? "var(--civiq-red-soft)" : "var(--civiq-offwhite)",
-                    color: active ? "var(--civiq-red-deep)" : "var(--civiq-navy)",
-                    textAlign: "left",
-                    cursor: "pointer",
-                    transition: "all 0.16s ease",
-                  }}
+              <div className="hist-hero-actions">
+                <a href="#india-through-decades" className="btn-primary">
+                  Explore Timeline &darr;
+                </a>
+                <a href="#economic-history" className="btn-secondary">
+                  Explore Historical Data &rarr;
+                </a>
+              </div>
+            </div>
+
+            {/* Verified Multi-Era Historical Collage */}
+            <div className="hist-collage" aria-label="Historical photographs across eras">
+              {HERO_COLLAGE.map((item) => {
+                const img = HISTORY_IMAGES[item.key];
+                if (!img) return null;
+                return (
+                  <div key={item.key} className="hist-collage-tile">
+                    <img src={img.src} alt={img.caption} />
+                    <div className="hist-collage-cap">{item.label}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Section 5: National Development Overview */}
+          <div id="overview" className="hist-overview-grid">
+            {OVERVIEW_CARDS.map((card) => (
+              <div key={card.id} className="hist-overview-card" data-tone={card.tone}>
+                <div>
+                  <div className="hist-overview-label">{card.label}</div>
+                  <div className="hist-overview-val">{card.value}</div>
+                  <p className="hist-overview-detail">{card.detail}</p>
+                </div>
+                <a
+                  href={card.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hist-source-link"
                 >
-                  <div style={{ fontSize: "0.86rem", fontWeight: 800 }}>{p.range}</div>
-                  <div style={{ fontSize: "0.74rem", color: "var(--civiq-text-muted)", fontWeight: 600 }}>{p.title}</div>
-                </button>
-              );
-            })}
+                  Source: {card.sourceName} &#8599;
+                </a>
+              </div>
+            ))}
           </div>
         </div>
+      </section>
 
-        {/* Selected Era Detail */}
-        <div className="grid-2" style={{ alignItems: "stretch", marginBottom: "2rem" }}>
-          <div className="civiq-card" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "1.25rem" }}>
+      {/* Sticky Archive Navigation */}
+      <div className="hist-subnav-wrap">
+        <div className="civiq-container">
+          <nav className="hist-subnav" aria-label="History archive sections">
+            {QUICK_JUMP_LINKS.map((lnk) => (
+              <a key={lnk.href} href={lnk.href}>
+                {lnk.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </div>
+
+      {/* Main Historical Archive Sections */}
+      <div className="civiq-container" style={{ paddingBottom: "3.5rem" }}>
+        <HistoryTimelineSection />
+        <PoliticalDemocracySection />
+        <GeographicalEvolutionSection />
+        <EconomySection />
+        <EducationAndPopulationSection />
+        <HealthcareDefenceScienceInfraSection />
+        <MajorNationalEventsSection />
+
+        {/* Section 19 Master Source Registry */}
+        <section id="all-sources" className="hist-section" style={{ borderBottom: "none" }}>
+          <div className="hist-sec-heading">
             <div>
-              <span className="civiq-badge civiq-badge-red" style={{ marginBottom: "0.7rem" }}>
-                {activePeriod.range}
-              </span>
-              <h2 className="civiq-h2" style={{ marginBottom: "0.75rem" }}>
-                {activePeriod.title}
-              </h2>
-              <p style={{ fontSize: "0.98rem", color: "var(--civiq-text-muted)", lineHeight: 1.7 }}>
-                {activePeriod.overview}
+              <div className="civiq-kicker">Section 19 &bull; Radical Citation Transparency</div>
+              <h2 className="civiq-h2">Authoritative Institutional Sources</h2>
+              <p className="civiq-lead" style={{ fontSize: "0.95rem", marginTop: "0.35rem" }}>
+                Every historical claim, portrait, and statistical series is linked to primary Indian government, statutory, Census, RBI, ISRO, or international archives.
               </p>
             </div>
-
-            <div>
-              <div style={{ fontSize: "0.76rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--civiq-navy)", marginBottom: "0.5rem" }}>
-                Prime Ministers in This Era
-              </div>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
-                {activePeriod.primeMinisters.map((pm) => (
-                  <span key={pm} className="civiq-badge civiq-badge-navy">
-                    {pm}
-                  </span>
-                ))}
-              </div>
-            </div>
           </div>
 
-          <div className="civiq-card" style={{ padding: 0, overflow: "hidden", minHeight: 270 }}>
-            <img
-              src={activePeriod.image}
-              alt={`${activePeriod.range} - ${activePeriod.title}`}
-              style={{ width: "100%", height: "100%", objectFit: "cover", maxHeight: 340 }}
-            />
-          </div>
-        </div>
-
-        {/* Category Filter Tabs */}
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "1rem", marginBottom: "1.5rem" }}>
-          <SectionHeading
-            kicker={activePeriod.range}
-            title="Key Events, Laws & Reforms"
+          <SourceReferenceSection
+            sourceIds={HISTORICAL_SOURCES.map((s) => s.id)}
+            title="Complete Source Directory"
           />
-          <div className="civiq-tabs">
-            {EVENT_CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                className={`civiq-tab ${categoryFilter === cat ? "active" : ""}`}
-                onClick={() => setCategoryFilter(cat)}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </div>
 
-        {filteredEvents.length === 0 ? (
-          <div className="civiq-card" style={{ textAlign: "center", color: "var(--civiq-text-muted)", marginBottom: "2rem" }}>
-            No events under &ldquo;{categoryFilter}&rdquo; in {activePeriod.range}. Select &ldquo;All&rdquo; to see every milestone.
-          </div>
-        ) : (
-          <div
-            style={{
-              position: "relative",
-              paddingLeft: "1.75rem",
-              borderLeft: "2.5px solid var(--civiq-red)",
-              display: "flex",
-              flexDirection: "column",
-              gap: "1rem",
-              marginBottom: "2.25rem",
-            }}
-          >
-            {filteredEvents.map((ev) => (
-              <div
-                key={`${ev.year}-${ev.title}`}
-                className="civiq-card civiq-card-hover"
-                style={{ position: "relative" }}
-              >
-                <span
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    left: "-2.32rem",
-                    top: "1.5rem",
-                    width: 14,
-                    height: 14,
-                    borderRadius: "50%",
-                    background: "var(--civiq-red)",
-                    border: "3px solid var(--civiq-ivory)",
-                    boxShadow: "0 0 0 1.5px var(--civiq-red)",
-                  }}
-                />
-                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "0.5rem", marginBottom: "0.45rem" }}>
-                  <strong style={{ fontSize: "1rem", color: "var(--civiq-red)" }}>{ev.year}</strong>
-                  <span className="civiq-badge civiq-badge-gold">{ev.category}</span>
-                </div>
-                <h3 className="civiq-h3" style={{ marginBottom: "0.35rem" }}>{ev.title}</h3>
-                <p style={{ fontSize: "0.88rem", color: "var(--civiq-text-muted)", lineHeight: 1.58 }}>{ev.desc}</p>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Economic & Scientific Pillars */}
-        <div className="grid-2">
-          <div className="civiq-card-cream">
-            <span className="civiq-badge civiq-badge-navy" style={{ marginBottom: "0.6rem" }}>Economic Developments</span>
-            <h3 className="civiq-h3" style={{ marginBottom: "0.4rem" }}>Economy &amp; Institutions ({activePeriod.range})</h3>
-            <p style={{ fontSize: "0.92rem", color: "var(--civiq-text)", lineHeight: 1.65 }}>
-              {activePeriod.economicDevelopments}
+          <div className="hist-closing">
+            <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(1.25rem, 2.2vw, 1.65rem)", margin: 0 }}>
+              Understand India&rsquo;s Past. Measure Its Progress. Explore Its Future.
+            </h2>
+            <p style={{ marginTop: "0.5rem", fontSize: "0.92rem", color: "#E8DED2" }}>
+              CIVIQ &ndash; Understand India. Decide Better. &bull; Facts. Not Opinions.
             </p>
           </div>
-          <div className="civiq-card-cream">
-            <span className="civiq-badge civiq-badge-green" style={{ marginBottom: "0.6rem" }}>Scientific Achievements</span>
-            <h3 className="civiq-h3" style={{ marginBottom: "0.4rem" }}>Science, Space &amp; Tech ({activePeriod.range})</h3>
-            <p style={{ fontSize: "0.92rem", color: "var(--civiq-text)", lineHeight: 1.65 }}>
-              {activePeriod.scientificAchievements}
-            </p>
-          </div>
-        </div>
+        </section>
       </div>
     </div>
   );

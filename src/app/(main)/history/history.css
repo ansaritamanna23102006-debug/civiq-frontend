@@ -1,0 +1,891 @@
+/* ==========================================================
+   CIVIQ — THE HISTORY OF INDIA (1947–2026) ARCHIVE STYLES
+   ========================================================== */
+
+.hist-root {
+  background: var(--civiq-ivory);
+  color: var(--civiq-charcoal);
+  overflow-x: hidden;
+}
+
+.hist-root section,
+.hist-root .civiq-card,
+.hist-root .civiq-card-cream,
+.hist-root .hist-chart-card {
+  min-width: 0;
+}
+
+/* Editorial National Archive Hero */
+.hist-hero {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(214, 154, 36, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 92% 88%, rgba(168, 15, 25, 0.08) 0%, transparent 42%),
+    #f7f3ed;
+  border-bottom: 1px solid var(--civiq-border);
+  padding: 2.5rem 0 2.75rem;
+}
+
+.hist-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.hist-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #8a5d0b;
+  margin-bottom: 0.65rem;
+}
+.hist-hero-kicker span.bar {
+  width: 24px;
+  height: 2.5px;
+  background: var(--civiq-red);
+  border-radius: 99px;
+}
+
+.hist-hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3.05rem);
+  line-height: 1.08;
+  font-weight: 800;
+  color: var(--civiq-charcoal);
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.hist-hero-sub {
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+  font-weight: 700;
+  color: var(--civiq-red);
+  margin-top: 0.55rem;
+}
+
+.hist-hero-desc {
+  margin-top: 0.85rem;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: var(--civiq-text-muted);
+  max-width: 58ch;
+}
+
+.hist-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+}
+
+/* Photographic Archival Collage */
+.hist-collage {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.hist-collage-tile {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid #e6dac8;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+.hist-collage-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.hist-collage-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.35rem 0.5rem;
+  background: linear-gradient(to top, rgba(23, 23, 23, 0.86), rgba(23, 23, 23, 0.05));
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Overview Metrics Band */
+.hist-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.hist-overview-card {
+  background: var(--civiq-white);
+  border: 1px solid var(--civiq-border);
+  border-top: 3px solid var(--civiq-red);
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+  box-shadow: var(--shadow-sm);
+}
+.hist-overview-card[data-tone="gold"] { border-top-color: var(--civiq-gold); }
+.hist-overview-card[data-tone="navy"] { border-top-color: #17233b; }
+.hist-overview-card[data-tone="green"] { border-top-color: var(--civiq-green); }
+
+.hist-overview-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--civiq-text-muted);
+}
+.hist-overview-val {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--civiq-charcoal);
+}
+.hist-overview-detail {
+  font-size: 0.82rem;
+  color: var(--civiq-text-muted);
+  line-height: 1.5;
+}
+
+/* Sticky Archive Section Jump Bar */
+.hist-subnav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: rgba(255, 249, 241, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--civiq-border);
+}
+.hist-subnav {
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding: 0.65rem 0;
+  scrollbar-width: thin;
+}
+.hist-subnav a {
+  flex-shrink: 0;
+  padding: 0.38rem 0.78rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--civiq-charcoal);
+  background: var(--civiq-white);
+  border: 1px solid var(--civiq-border);
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.hist-subnav a:hover {
+  border-color: var(--civiq-red);
+  color: var(--civiq-red);
+  background: var(--civiq-red-soft);
+}
+
+/* Section Layout & Common Blocks */
+.hist-section {
+  padding: 2.5rem 0 1.25rem;
+  border-bottom: 1px solid #ede4d8;
+}
+.hist-sec-heading {
+  margin-bottom: 1.25rem;
+}
+
+.hist-era-selector {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+}
+.hist-era-pill {
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--civiq-border);
+  background: var(--civiq-white);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.hist-era-pill:hover {
+  border-color: var(--civiq-gold);
+  background: #fffcf6;
+}
+.hist-era-pill.active {
+  border-color: var(--civiq-red);
+  background: var(--civiq-red-soft);
+}
+.hist-era-num {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #8a5d0b;
+}
+.hist-era-range {
+  font-size: 0.92rem;
+  color: var(--civiq-red-deep);
+}
+.hist-era-short {
+  font-size: 0.74rem;
+  color: var(--civiq-text-muted);
+  line-height: 1.3;
+}
+
+.hist-era-dossier {
+  background: var(--civiq-white);
+  border: 1px solid var(--civiq-border);
+  border-radius: 14px;
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.hist-era-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.hist-era-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.hist-era-overview {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--civiq-charcoal);
+}
+.hist-mini-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--civiq-text-muted);
+  margin-bottom: 0.4rem;
+}
+.hist-era-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.hist-era-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #f0e8dc;
+}
+
+.hist-aspect-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.hist-aspect-card {
+  background: #fffcf7;
+  border: 1px solid var(--civiq-border);
+  border-radius: 10px;
+  padding: 0.95rem 1.05rem;
+}
+.hist-aspect-card h4 {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--civiq-charcoal);
+  margin: 0 0 0.35rem;
+}
+.hist-aspect-card p {
+  font-size: 0.86rem;
+  color: var(--civiq-text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.hist-bullet-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--civiq-charcoal);
+}
+
+/* Archival Photograph Cards & Neutral Placeholders */
+.hist-photo-card {
+  background: #ffffff;
+  border: 1px solid var(--civiq-border);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+.hist-photo-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #f5efe6;
+  overflow: hidden;
+}
+.hist-photo-card.is-compact .hist-photo-frame {
+  aspect-ratio: 16 / 10;
+}
+.hist-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+.hist-photo-caption {
+  padding: 0.65rem 0.78rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.hist-photo-desc {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--civiq-charcoal);
+  line-height: 1.4;
+  margin: 0;
+}
+.hist-photo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  font-size: 0.71rem;
+  color: var(--civiq-text-muted);
+}
+.hist-photo-link {
+  color: var(--civiq-red);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.hist-photo-placeholder {
+  min-height: 170px;
+  padding: 1.25rem;
+  background: #fbf6ee;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.35rem;
+}
+.hist-photo-ph-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8a5d0b;
+}
+.hist-photo-ph-title {
+  font-size: 0.92rem;
+  color: var(--civiq-charcoal);
+}
+.hist-photo-ph-sub {
+  font-size: 0.76rem;
+  color: var(--civiq-text-muted);
+  max-width: 28ch;
+}
+
+.hist-photo-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+/* Political Eras & PM Directory */
+.hist-pol-eras {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 1.15rem;
+}
+.hist-pol-era-btn {
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--civiq-border);
+  background: var(--civiq-white);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+.hist-pol-era-btn strong {
+  font-size: 0.84rem;
+  color: var(--civiq-red);
+}
+.hist-pol-era-btn span {
+  font-size: 0.74rem;
+  color: var(--civiq-text-muted);
+  line-height: 1.3;
+}
+.hist-pol-era-btn.active {
+  border-color: var(--civiq-red);
+  background: var(--civiq-red-soft);
+}
+
+.hist-pm-layout {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+.hist-pm-strip {
+  max-height: 455px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-right: 0.25rem;
+}
+.hist-pm-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--civiq-border);
+  background: var(--civiq-white);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.hist-pm-item.active {
+  border-color: var(--civiq-red);
+  background: var(--civiq-red-soft);
+}
+.hist-pm-order {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #8a5d0b;
+}
+.hist-pm-name {
+  font-size: 0.94rem;
+  color: var(--civiq-charcoal);
+}
+.hist-pm-tenure {
+  font-size: 0.74rem;
+  color: var(--civiq-text-muted);
+}
+.hist-pm-party {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #17233b;
+}
+
+.hist-pm-detail-grid {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* Geographical Map Evolution */
+.hist-map-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.1rem;
+}
+.hist-year-chip {
+  padding: 0.42rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid var(--civiq-border);
+  background: var(--civiq-white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--civiq-charcoal);
+  cursor: pointer;
+}
+.hist-year-chip.active {
+  background: var(--civiq-red);
+  border-color: var(--civiq-red);
+  color: #ffffff;
+}
+
+.hist-map-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.hist-map-disclaimer {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: #fbf1d9;
+  border: 1px solid #e7d19b;
+  color: var(--civiq-charcoal);
+  margin-bottom: 0.75rem;
+}
+.hist-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.65rem;
+  font-size: 0.76rem;
+  color: var(--civiq-text-muted);
+}
+.hist-map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.hist-map-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.hist-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  padding: 0.75rem;
+  border-radius: 10px;
+  background: #fbf6ee;
+  border: 1px solid var(--civiq-border);
+}
+
+.hist-formation-scroll {
+  max-height: 255px;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+.hist-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+.hist-table th,
+.hist-table td {
+  padding: 0.48rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid #f0e8dc;
+}
+.hist-table th {
+  font-weight: 800;
+  color: #17233b;
+  background: #fbf6ee;
+  position: sticky;
+  top: 0;
+}
+
+/* Interactive SVG Charts */
+.hist-chart-card {
+  background: var(--civiq-white);
+  border: 1px solid var(--civiq-border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+.hist-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.hist-chart-desc {
+  font-size: 0.86rem;
+  color: var(--civiq-text-muted);
+  margin-top: 0.25rem;
+}
+.hist-chart-unit {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  background: var(--civiq-gold-soft);
+  color: #8a5d0b;
+}
+
+.hist-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+}
+.hist-legend-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 9999px;
+  border: 1px solid var(--civiq-border);
+  background: var(--civiq-white);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hist-legend-btn.is-muted {
+  opacity: 0.45;
+}
+.hist-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.hist-chart-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  background: #fbf6ee;
+  border: 1px solid #eadec9;
+  font-size: 0.8rem;
+  margin-bottom: 0.75rem;
+}
+.hist-readout-year {
+  font-weight: 800;
+  color: var(--civiq-red);
+}
+.hist-readout-vals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+.hist-readout-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.hist-readout-item i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.hist-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.hist-svg {
+  width: 100%;
+  min-width: 460px;
+  height: auto;
+  display: block;
+}
+.hist-chart-method {
+  margin-top: 0.65rem;
+  font-size: 0.78rem;
+  color: var(--civiq-text-muted);
+}
+
+/* Grids for Economy, Milestones, Timeline & Searchable Events */
+.hist-eco-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 1rem;
+  align-items: start;
+}
+.hist-milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+.hist-timeline-rail {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.85rem;
+}
+.hist-rail-item {
+  border-left: 3.5px solid var(--civiq-red);
+  padding: 0.9rem 1rem;
+}
+
+.hist-filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.hist-events-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.hist-event-card {
+  padding: 0.95rem;
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.hist-event-sig {
+  margin-top: 0.55rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  background: #fbf1d9;
+  font-size: 0.78rem;
+  color: var(--civiq-charcoal);
+}
+
+/* Traceable Sources & References Component */
+.hist-source-panel {
+  margin-top: 1.1rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed #dfd4c3;
+}
+.hist-source-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+.hist-source-kicker {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #17233b;
+}
+.hist-source-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--civiq-text-muted);
+}
+.hist-source-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.65rem;
+}
+.hist-source-card {
+  background: #fffcf7;
+  border: 1px solid var(--civiq-border);
+  border-radius: 9px;
+  padding: 0.65rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.hist-source-inst {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--civiq-red);
+}
+.hist-source-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--civiq-charcoal);
+  line-height: 1.35;
+}
+.hist-source-year {
+  font-size: 0.7rem;
+  color: var(--civiq-text-muted);
+}
+.hist-source-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+}
+.hist-source-toggle {
+  border: 1px solid var(--civiq-border);
+  background: var(--civiq-white);
+  border-radius: 6px;
+  padding: 0.22rem 0.5rem;
+  font-size: 0.71rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hist-source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: #17233b;
+  text-decoration: underline;
+}
+.hist-source-explain {
+  margin: 0.2rem 0 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--civiq-text-muted);
+}
+
+/* Closing Banner */
+.hist-closing {
+  margin: 2.25rem 0 0.5rem;
+  padding: 1.65rem 1.5rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #17233b 0%, #243354 100%);
+  color: #ffffff;
+  text-align: center;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .hist-hero-grid,
+  .hist-era-top-grid,
+  .hist-pm-layout,
+  .hist-map-grid,
+  .hist-eco-grid,
+  .hist-events-grid {
+    grid-template-columns: 1fr;
+  }
+  .hist-overview-grid,
+  .hist-milestone-grid,
+  .hist-photo-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hist-pm-strip {
+    max-height: 240px;
+  }
+}
+
+@media (max-width: 720px) {
+  .hist-collage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hist-overview-grid,
+  .hist-milestone-grid,
+  .hist-photo-grid-4,
+  .hist-aspect-grid,
+  .hist-pm-detail-grid,
+  .hist-event-card {
+    grid-template-columns: 1fr;
+  }
+  .hist-svg {
+    min-width: 0;
+  }
+  .hist-source-grid,
+  .hist-timeline-rail,
+  .hist-era-selector,
+  .hist-pol-eras {
+    grid-template-columns: 1fr;
+  }
+}
