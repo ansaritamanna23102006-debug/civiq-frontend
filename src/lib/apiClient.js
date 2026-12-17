@@ -35,7 +35,16 @@ export function setUnauthorizedHandler(handler) {
 export function getApiBaseUrl() {
   const configured = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
   if (configured) {
-    return configured.replace(/\/+$/, "");
+    const clean = configured.replace(/\/+$/, "");
+    try {
+      const parsed = new URL(clean);
+      if (!parsed.pathname || parsed.pathname === "/") {
+        return `${clean}/api/v1`;
+      }
+    } catch {
+      // Keep non-URL/relative base values unchanged
+    }
+    return clean;
   }
   if (process.env.NODE_ENV !== "production") {
     return "http://localhost:5000/api/v1";
