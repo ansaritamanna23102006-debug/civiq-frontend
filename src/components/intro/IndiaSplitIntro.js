@@ -267,6 +267,11 @@ export default function IndiaSplitIntro() {
       </div>
 
       <div ref={captionRef} className="isplit-caption" style={{ opacity: 0 }}>
+        <img
+          src="/images/civiq-logo.png"
+          alt="CIVIQ — Understand India. Decide Better."
+          style={{ height: 46, width: "auto", objectFit: "contain", margin: "0 auto 0.5rem", display: "block" }}
+        />
         <div className="isplit-kicker">DISCOVER INDIA</div>
         <p className="isplit-tagline">One Nation. Countless Stories.</p>
       </div>

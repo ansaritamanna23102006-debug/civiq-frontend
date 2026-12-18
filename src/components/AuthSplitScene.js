@@ -89,15 +89,12 @@ export default function AuthSplitScene({ children, headingId = "auth-heading" })
       </svg>
 
       <div className="civiq-login-foreground">
-        <Link href="/" className="civiq-login-brand" aria-label="CIVIQ Home">
-          <CiviqOctagonMark size={34} />
-          <span className="civiq-login-brand-word">CIVIQ</span>
-          <span className="civiq-login-brand-sep" aria-hidden="true" />
-          <span className="civiq-login-brand-tag">
-            India&apos;s Civic
-            <br />
-            Intelligence Platform
-          </span>
+        <Link href="/" className="civiq-login-brand" aria-label="CIVIQ Home" style={{ background: "#FFFFFF", padding: "0.35rem 0.75rem", borderRadius: 10, boxShadow: "0 2px 8px rgba(0,0,0,0.06)" }}>
+          <img
+            src="/images/civiq-logo.png"
+            alt="CIVIQ — Understand India. Decide Better."
+            style={{ height: 48, width: "auto", objectFit: "contain", display: "block" }}
+          />
         </Link>
 
         <main className="civiq-login-stage">

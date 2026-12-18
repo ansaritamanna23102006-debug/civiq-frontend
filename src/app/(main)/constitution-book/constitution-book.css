@@ -605,38 +605,38 @@
   left: 0;
   width: 33.3334%;
   transform-origin: left center;
-  animation: cbookSegNext1 0.64s cubic-bezier(0.24, 0.78, 0.32, 1) forwards;
+  animation: cbookSegNext1 0.78s cubic-bezier(0.42, 0.0, 0.24, 1) forwards;
 }
 .cbook-seg-next-2 {
   left: 100%;
   width: 100%;
   transform-origin: left center;
-  animation: cbookSegNext2 0.64s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+  animation: cbookSegNext2 0.78s ease-in-out forwards;
 }
 .cbook-seg-next-3 {
   left: 100%;
   width: 100%;
   transform-origin: left center;
-  animation: cbookSegNext3 0.64s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+  animation: cbookSegNext3 0.78s ease-in-out forwards;
 }
 
 .cbook-seg-prev-1 {
   right: 0;
   width: 33.3334%;
   transform-origin: right center;
-  animation: cbookSegPrev1 0.64s cubic-bezier(0.24, 0.78, 0.32, 1) forwards;
+  animation: cbookSegPrev1 0.78s cubic-bezier(0.42, 0.0, 0.24, 1) forwards;
 }
 .cbook-seg-prev-2 {
   right: 100%;
   width: 100%;
   transform-origin: right center;
-  animation: cbookSegPrev2 0.64s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+  animation: cbookSegPrev2 0.78s ease-in-out forwards;
 }
 .cbook-seg-prev-3 {
   right: 100%;
   width: 100%;
   transform-origin: right center;
-  animation: cbookSegPrev3 0.64s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+  animation: cbookSegPrev3 0.78s ease-in-out forwards;
 }
 
 .cbook-seg-face {
@@ -685,19 +685,19 @@
   z-index: 6;
 }
 
-.cbook-seg-next-1 .is-front::after { animation: cbookSheenInner 0.64s ease-in-out forwards; }
-.cbook-seg-next-2 .is-front::after { animation: cbookSheenMid 0.64s ease-in-out forwards; }
-.cbook-seg-next-3 .is-front::after { animation: cbookSheenOuter 0.64s ease-in-out forwards; }
-.cbook-seg-next-1 .is-back-next::after { animation: cbookSheenBackInner 0.64s ease-in-out forwards; }
-.cbook-seg-next-2 .is-back-next::after { animation: cbookSheenBackMid 0.64s ease-in-out forwards; }
-.cbook-seg-next-3 .is-back-next::after { animation: cbookSheenBackOuter 0.64s ease-in-out forwards; }
+.cbook-seg-next-1 .is-front::after { animation: cbookSheenInner 0.78s ease-in-out forwards; }
+.cbook-seg-next-2 .is-front::after { animation: cbookSheenMid 0.78s ease-in-out forwards; }
+.cbook-seg-next-3 .is-front::after { animation: cbookSheenOuter 0.78s ease-in-out forwards; }
+.cbook-seg-next-1 .is-back-next::after { animation: cbookSheenBackInner 0.78s ease-in-out forwards; }
+.cbook-seg-next-2 .is-back-next::after { animation: cbookSheenBackMid 0.78s ease-in-out forwards; }
+.cbook-seg-next-3 .is-back-next::after { animation: cbookSheenBackOuter 0.78s ease-in-out forwards; }
 
-.cbook-seg-prev-1 .is-front::after { animation: cbookSheenInner 0.64s ease-in-out forwards; }
-.cbook-seg-prev-2 .is-front::after { animation: cbookSheenMid 0.64s ease-in-out forwards; }
-.cbook-seg-prev-3 .is-front::after { animation: cbookSheenOuter 0.64s ease-in-out forwards; }
-.cbook-seg-prev-1 .is-back-prev::after { animation: cbookSheenBackInner 0.64s ease-in-out forwards; }
-.cbook-seg-prev-2 .is-back-prev::after { animation: cbookSheenBackMid 0.64s ease-in-out forwards; }
-.cbook-seg-prev-3 .is-back-prev::after { animation: cbookSheenBackOuter 0.64s ease-in-out forwards; }
+.cbook-seg-prev-1 .is-front::after { animation: cbookSheenInner 0.78s ease-in-out forwards; }
+.cbook-seg-prev-2 .is-front::after { animation: cbookSheenMid 0.78s ease-in-out forwards; }
+.cbook-seg-prev-3 .is-front::after { animation: cbookSheenOuter 0.78s ease-in-out forwards; }
+.cbook-seg-prev-1 .is-back-prev::after { animation: cbookSheenBackInner 0.78s ease-in-out forwards; }
+.cbook-seg-prev-2 .is-back-prev::after { animation: cbookSheenBackMid 0.78s ease-in-out forwards; }
+.cbook-seg-prev-3 .is-back-prev::after { animation: cbookSheenBackOuter 0.78s ease-in-out forwards; }
 
 /* Subtle moving soft shadow cast onto underlying page beneath the turning sheet */
 .cbook-cast-shadow {
@@ -710,11 +710,11 @@
 }
 .cbook-cast-shadow-next {
   left: 50%;
-  animation: cbookCastShadowNext 0.64s cubic-bezier(0.24, 0.78, 0.32, 1) forwards;
+  animation: cbookCastShadowNext 0.78s cubic-bezier(0.42, 0.0, 0.24, 1) forwards;
 }
 .cbook-cast-shadow-prev {
   left: 0;
-  animation: cbookCastShadowPrev 0.64s cubic-bezier(0.24, 0.78, 0.32, 1) forwards;
+  animation: cbookCastShadowPrev 0.78s cubic-bezier(0.42, 0.0, 0.24, 1) forwards;
 }
 
 /* Single continuous curve on spine sweep + smooth sine wave curl on outer strips */
@@ -1037,10 +1037,10 @@
     transform-origin: left center;
   }
   .cbook-leaf-next-mobile {
-    animation: cbookTurnNextMobile 0.48s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+    animation: cbookTurnNextMobile 0.62s cubic-bezier(0.42, 0.0, 0.24, 1) forwards;
   }
   .cbook-leaf-prev-mobile {
-    animation: cbookTurnPrevMobile 0.48s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+    animation: cbookTurnPrevMobile 0.62s cubic-bezier(0.42, 0.0, 0.24, 1) forwards;
   }
   .cbook-cast-shadow {
     left: 0;

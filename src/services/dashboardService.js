@@ -31,3 +31,7 @@ export function fetchDashboardStates(options = {}) {
 export function fetchDashboardMacro(options = {}) {
   return apiGet("/dashboard/macro", { ...options, auth: false });
 }
+
+export function fetchLiveMacro(options = {}) {
+  return apiGet("/dashboard/live-macro", { ...options, auth: false });
+}

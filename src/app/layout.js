@@ -1,5 +1,6 @@
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
+import { LanguageProvider } from "@/context/LanguageContext";
 import CivicSenseWidget from "@/components/civicSense/CivicSenseWidget";
 
 export const metadata = {
@@ -20,10 +21,12 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body suppressHydrationWarning>
-        <AuthProvider>
-          {children}
-          <CivicSenseWidget />
-        </AuthProvider>
+        <LanguageProvider>
+          <AuthProvider>
+            {children}
+            <CivicSenseWidget />
+          </AuthProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

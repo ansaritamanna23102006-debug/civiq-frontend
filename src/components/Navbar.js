@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { CloseIcon, MenuIcon } from "./Icons";
 import { RoleGuard } from "./ProtectedRoute";
 import { useAuth } from "@/context/AuthContext";
+import LanguageSelector from "./LanguageSelector";
 
 const NAV_LINKS = [
   { href: "/fact-check", label: "Fact Check" },
@@ -72,23 +73,11 @@ export default function Navbar() {
           }}
           aria-label="CIVIQ home"
         >
-          <span
-            aria-hidden="true"
-            style={{
-              width: 24,
-              height: 24,
-              borderRadius: 6,
-              backgroundColor: "#D7141E",
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <span style={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: "#FFFFFF" }} />
-          </span>
-          <span style={{ fontFamily: '"Poppins", "Inter", sans-serif', fontSize: "1.05rem", letterSpacing: "0.02em" }}>
-            CIVIQ
-          </span>
+          <img
+            src="/images/civiq-logo.png"
+            alt="CIVIQ — Understand India. Decide Better."
+            style={{ height: 42, width: "auto", objectFit: "contain", display: "block" }}
+          />
         </Link>
 
         <nav className="navbar-links" aria-label="Primary navigation" style={{ gap: "1.5rem" }}>
@@ -111,6 +100,7 @@ export default function Navbar() {
         </nav>
 
         <div style={{ display: "flex", alignItems: "center", gap: "0.65rem" }}>
+          <LanguageSelector compact id="navbar-lang-select" />
           {showAuthed ? (
             <>
               <span

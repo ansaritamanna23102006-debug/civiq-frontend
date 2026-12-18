@@ -1,9 +1,10 @@
 "use client";
 
 import React from "react";
-import { EXTRA_UT_PATHS, STATES_DATA } from "@/data/statesData";
+import { STATES_DATA } from "@/data/statesData";
 
 export default function IndiaSvgMap({
+  states = STATES_DATA,
   selectedId,
   hoveredId,
   onSelect,
@@ -18,7 +19,7 @@ export default function IndiaSvgMap({
       viewBox="-10 -10 632 716"
       style={{ width: "100%", height: "auto", maxHeight, display: "block" }}
       role="img"
-      aria-label="Interactive Map of India"
+      aria-label="Interactive Map of India covering 28 States and 8 Union Territories"
     >
       {/* Subtle compass watermark in open Arabian Sea */}
       <circle cx="54" cy="518" r="32" fill="none" stroke="#E8DED2" strokeDasharray="3 3" />
@@ -34,25 +35,12 @@ export default function IndiaSvgMap({
         INDIA
       </text>
 
-      {/* Island & coastal Union Territory silhouettes */}
-      {EXTRA_UT_PATHS.map((ut) => (
-        <path
-          key={ut.id}
-          d={ut.path}
-          fill="#EFE7DA"
-          stroke="#FFF9F1"
-          strokeWidth="1.05"
-          strokeLinejoin="round"
-        >
-          <title>{`${ut.name} (Union Territory)`}</title>
-        </path>
-      ))}
-
-      {STATES_DATA.map((st) => {
+      {states.map((st) => {
         const isSelected = st.id === selectedId;
         const isHovered = st.id === hoveredId;
         const fill = getFill(st, { isSelected, isHovered });
         const darkText = !(isDarkFill ? isDarkFill(fill, st, { isSelected }) : isSelected);
+        const isSmallUt = st.r <= 6 && st.jurisdictionType === "UNION_TERRITORY";
 
         return (
           <g
@@ -66,7 +54,9 @@ export default function IndiaSvgMap({
             onMouseEnter={() => onHover?.(st.id)}
             onMouseLeave={() => onHover?.(null)}
           >
-            <title>{`${st.name}${st.party ? ` (${st.party})` : ""}`}</title>
+            <title>
+              {`${st.name}${st.party ? ` (${st.party})` : " (UT Administration)"}`}
+            </title>
             <path
               d={st.path}
               fill={fill}
@@ -75,16 +65,31 @@ export default function IndiaSvgMap({
               strokeLinejoin="round"
               style={{ transition: "fill 0.2s ease, stroke-width 0.15s ease" }}
             />
-            {st.r >= 8 && (
+            {isSmallUt && (
+              <circle
+                cx={st.x}
+                cy={st.y}
+                r={isSelected ? 7.5 : 6.2}
+                fill={isSelected ? "#A80F19" : isHovered ? "#D69A24" : "rgba(168, 15, 25, 0.16)"}
+                stroke={isSelected ? "#171717" : "#A80F19"}
+                strokeWidth="1.2"
+              />
+            )}
+            {(st.r >= 8 || isSmallUt || st.id === "AN" || st.id === "LD") && (
               <text
-                x={st.x}
+                x={st.x + (isSmallUt ? 12 : 0)}
                 y={st.y}
-                textAnchor="middle"
+                textAnchor={isSmallUt ? "start" : "middle"}
                 dominantBaseline="central"
-                fontSize={st.r <= 10 ? "8" : "9.5"}
+                fontSize={isSmallUt ? "7.5" : st.r <= 10 ? "8" : "9.5"}
                 fontWeight="800"
-                fill={darkText ? "#171717" : "#FFFFFF"}
+                fill={isSmallUt ? "#171717" : darkText ? "#171717" : "#FFFFFF"}
                 pointerEvents="none"
+                style={
+                  isSmallUt
+                    ? { paintOrder: "stroke", stroke: "#FFF9F1", strokeWidth: 2.5 }
+                    : undefined
+                }
               >
                 {st.id}
               </text>

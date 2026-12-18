@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
+import LanguageSelector from "./LanguageSelector";
 import "./landing.css";
 
 const CATEGORIES = [
@@ -68,11 +69,12 @@ export default function LandingPage() {
 
           <header className="l-header">
             <div className="landing-container l-nav-inner">
-              <Link href="/" className="l-brand" aria-label="CIVIQ home">
-                <span className="l-brand-mark" aria-hidden="true">
-                  <span className="l-brand-dot" />
-                </span>
-                <span className="l-brand-name">CIVIQ</span>
+              <Link href="/" className="l-brand" aria-label="CIVIQ home" style={{ background: "#FFFFFF", padding: "0.32rem 0.72rem", borderRadius: 10, boxShadow: "0 2px 10px rgba(0,0,0,0.08)" }}>
+                <img
+                  src="/images/civiq-logo.png"
+                  alt="CIVIQ — Understand India. Decide Better."
+                  style={{ height: 42, width: "auto", objectFit: "contain", display: "block" }}
+                />
               </Link>
 
               <nav className="l-nav-links" aria-label="Primary navigation">
@@ -82,9 +84,12 @@ export default function LandingPage() {
                 <Link href="/investigations">Investigations</Link>
               </nav>
 
-              <Link href={isAuthenticated ? "/profile" : "/login"} className="l-btn l-btn-primary l-btn-sm">
-                {isAuthenticated ? "Profile" : "Login"}
-              </Link>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                <LanguageSelector compact id="landing-lang-select" />
+                <Link href={isAuthenticated ? "/profile" : "/login"} className="l-btn l-btn-primary l-btn-sm">
+                  {isAuthenticated ? "Profile" : "Login"}
+                </Link>
+              </div>
             </div>
           </header>
 

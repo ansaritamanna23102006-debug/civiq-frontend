@@ -22,6 +22,8 @@ import {
 } from "./Icons";
 import { RoleGuard } from "./ProtectedRoute";
 import { useAuth } from "@/context/AuthContext";
+import { useLanguage } from "@/context/LanguageContext";
+import LanguageSelector from "./LanguageSelector";
 import Footer from "./Footer";
 
 const SIDEBAR_GROUPS = [
@@ -111,68 +113,33 @@ function SidebarBody({
   user,
   loggingOut,
   onLogout,
+  t,
 }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
       {/* Brand Lockup */}
       <div
         style={{
-          padding: "1rem 1rem 0.9rem",
+          padding: "0.75rem 0.9rem",
           borderBottom: "1px solid var(--civiq-border)",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
           gap: "0.5rem",
+          background: "#FFFFFF",
         }}
       >
         <Link
           href="/"
           onClick={onNavigate}
-          style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}
+          aria-label="CIVIQ home"
+          style={{ display: "flex", alignItems: "center", minWidth: 0, flex: 1 }}
         >
-          <span
-            aria-hidden="true"
-            style={{
-              width: 32,
-              height: 32,
-              borderRadius: "9px",
-              background: "var(--civiq-red)",
-              color: "var(--civiq-white)",
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontWeight: 800,
-              fontSize: "0.9rem",
-              boxShadow: "0 2px 6px rgba(215, 20, 30, 0.25)",
-              flexShrink: 0,
-            }}
-          >
-            <span
-              style={{
-                width: 12,
-                height: 12,
-                borderRadius: "50%",
-                border: "2.5px solid var(--civiq-gold)",
-                background: "var(--civiq-white)",
-              }}
-            />
-          </span>
-          <div style={{ lineHeight: 1.1 }}>
-            <div
-              style={{
-                fontFamily: "var(--font-serif)",
-                fontSize: "1.12rem",
-                fontWeight: 700,
-                color: "var(--civiq-charcoal)",
-                letterSpacing: "0.01em",
-              }}
-            >
-              CIVIQ
-            </div>
-            <div style={{ fontSize: "0.66rem", fontWeight: 600, color: "var(--civiq-text-muted)" }}>
-              Understand India. Decide Better.
-            </div>
-          </div>
+          <img
+            src="/images/civiq-logo.png"
+            alt="CIVIQ — Understand India. Decide Better."
+            style={{ width: "100%", maxWidth: 210, height: "auto", maxHeight: 54, objectFit: "contain", objectPosition: "left center", display: "block" }}
+          />
         </Link>
 
         {onCloseDrawer && (
@@ -217,7 +184,7 @@ function SidebarBody({
                       <Icon size={16} />
                     </span>
                     <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                      {item.label}
+                      {t(item.label)}
                     </span>
                   </Link>
                 );
@@ -257,7 +224,7 @@ function SidebarBody({
                 className={`btn-secondary btn-sm civiq-sidebar-profile-btn ${isNavActive(pathname, ["/profile"]) ? "active" : ""}`}
               >
                 <UserIcon size={14} />
-                <span>Profile</span>
+                <span>{t("Profile")}</span>
               </Link>
               <button
                 type="button"
@@ -265,17 +232,17 @@ function SidebarBody({
                 disabled={loggingOut}
                 className="btn-primary btn-sm civiq-sidebar-logout-btn"
               >
-                {loggingOut ? "..." : "Logout"}
+                {loggingOut ? "..." : t("Logout")}
               </button>
             </div>
           </>
         ) : (
           <div className="civiq-sidebar-account-actions">
             <Link href="/login" onClick={onNavigate} className="btn-secondary btn-sm" style={{ flex: 1 }}>
-              Login
+              {t("Login")}
             </Link>
             <Link href="/register" onClick={onNavigate} className="btn-primary btn-sm" style={{ flex: 1 }}>
-              Register
+              {t("Register")}
             </Link>
           </div>
         )}
@@ -288,6 +255,7 @@ export default function AppShell({ children }) {
   const pathname = usePathname() || "/";
   const router = useRouter();
   const { user, isAuthenticated, isLoading, logout } = useAuth();
+  const { t } = useLanguage();
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -321,6 +289,7 @@ export default function AppShell({ children }) {
           user={user}
           loggingOut={loggingOut}
           onLogout={handleLogout}
+          t={t}
         />
       </aside>
 
@@ -341,6 +310,7 @@ export default function AppShell({ children }) {
               onLogout={handleLogout}
               onNavigate={() => setDrawerOpen(false)}
               onCloseDrawer={() => setDrawerOpen(false)}
+              t={t}
             />
           </div>
         </div>
@@ -357,6 +327,14 @@ export default function AppShell({ children }) {
             >
               <MenuIcon size={18} />
             </button>
+
+            <Link href="/" className="civiq-topbar-logo" aria-label="CIVIQ home">
+              <img
+                src="/images/civiq-logo.png"
+                alt="CIVIQ — Understand India. Decide Better."
+                style={{ height: 34, width: "auto", objectFit: "contain", display: "block" }}
+              />
+            </Link>
 
             <nav aria-label="Breadcrumb" style={{ display: "flex", alignItems: "center", gap: "0.45rem", fontSize: "0.84rem", minWidth: 0 }}>
               <span style={{ color: "var(--civiq-text-muted)", fontWeight: 600, whiteSpace: "nowrap" }}>
@@ -377,14 +355,15 @@ export default function AppShell({ children }) {
             </nav>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexShrink: 0 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", flexShrink: 0 }}>
+            <LanguageSelector compact id="topbar-lang-select" />
             <Link
               href="/sources"
               className="civiq-topbar-pill"
               title="View official CIVIQ data sources & methodology"
             >
               <BellIcon size={15} />
-              <span className="civiq-topbar-pill-text">Verified Sources</span>
+              <span className="civiq-topbar-pill-text">{t("Verified Sources")}</span>
             </Link>
           </div>
         </header>

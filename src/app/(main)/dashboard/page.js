@@ -18,6 +18,7 @@ import {
 } from "@/components/Icons";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { useAuth } from "@/context/AuthContext";
+import { useLanguage } from "@/context/LanguageContext";
 import { PROMISES_DATA } from "@/data/accountabilityData";
 import {
   ECONOMIC_CHARTS,
@@ -31,8 +32,8 @@ import {
   fetchDashboardOverview,
   fetchDashboardRecentUpdates,
   fetchDashboardSummary,
-  fetchDashboardMacro,
   fetchDashboardTrends,
+  fetchLiveMacro,
 } from "@/services/dashboardService";
 import {
   fetchEconomyOverview,
@@ -58,12 +59,6 @@ const CHART_SERIES_RENEWABLES =
 function getLastVal(series, fallback = null) {
   if (!Array.isArray(series) || !series.length) return fallback;
   return series[series.length - 1];
-}
-
-// IMF {year, value} points -> chart {label, value}; null when the feed is unavailable.
-function imfSeries(points, scale = 1) {
-  if (!Array.isArray(points) || !points.length) return null;
-  return points.map((p) => ({ label: String(p.year), value: Math.round((p.value / scale) * 100) / 100 }));
 }
 
 function findLiveIndicator(pool = [], patterns = []) {
@@ -213,6 +208,7 @@ function SectorDonutVisual({ segments = [], centerHeadline = "", centerSub = "" 
 
 function DashboardContent() {
   const { user } = useAuth();
+  const { t } = useLanguage();
   const [gdpRange, setGdpRange] = useState("last5");
   const [reloadTick, setReloadTick] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -228,7 +224,7 @@ function DashboardContent() {
     aqiOverview: null,
     rulingParty: null,
     mapOverview: null,
-    macro: null,
+    liveMacro: null,
   });
 
   const loadDashboard = useCallback(async (signal) => {
@@ -245,7 +241,7 @@ function DashboardContent() {
         fetchAqiOverview({ signal }),
         fetchRulingPartyOverview({ signal }),
         fetchMapOverview({ signal }),
-        fetchDashboardMacro({ signal }),
+        fetchLiveMacro({ signal }),
       ]);
 
       if (signal?.aborted) return;
@@ -270,7 +266,7 @@ function DashboardContent() {
         aqiOverview: pickVal(6) || null,
         rulingParty: pickVal(7) || null,
         mapOverview: pickVal(8) || null,
-        macro: pickVal(9) || null,
+        liveMacro: pickVal(9) || null,
       });
     } catch (err) {
       if (signal?.aborted || err?.name === "AbortError" || err?.code === "ABORTED") return;
@@ -304,30 +300,27 @@ function DashboardContent() {
   }, [payload.overview, payload.economy]);
 
   const kpiCards = useMemo(() => {
-    // IMF WEO (2025/2026) wins over the DB indicators, which may hold older years.
-    const imf = payload.macro?.series;
-    const gdpSeries = imfSeries(imf?.gdp) || CHART_SERIES_NOMINAL_GDP;
-    const growthSeries = imfSeries(imf?.realGrowth) || CHART_SERIES_REAL_GROWTH;
-    const infSeries = imfSeries(imf?.inflation) || CHART_SERIES_CPI;
-    const popSeries = imfSeries(imf?.population, 10) || CHART_SERIES_POPULATION; // million -> crore
-    const econSource = imf?.gdp?.length ? "IMF WEO" : "World Bank WDI";
-    const popSource = imf?.population?.length ? "IMF WEO estimate" : "Census";
-
-    const liveGdp = imf?.gdp?.length ? null : findLiveIndicator(liveIndicatorPool, ["nominal gdp", "gdp"]);
-    const livePop = imf?.population?.length ? null : findLiveIndicator(liveIndicatorPool, ["population"]);
+    const liveGdp = findLiveIndicator(liveIndicatorPool, ["nominal gdp", "gdp"]);
+    const livePop = findLiveIndicator(liveIndicatorPool, ["population"]);
     const liveLit = findLiveIndicator(liveIndicatorPool, ["literacy"]);
-    const liveInf = imf?.inflation?.length ? null : findLiveIndicator(liveIndicatorPool, ["inflation", "cpi"]);
+    const liveInf = findLiveIndicator(liveIndicatorPool, ["inflation", "cpi"]);
 
-    const refGdpLast = getLastVal(gdpSeries, { label: "2024", value: 3760 });
-    const refGdpPrev = gdpSeries[gdpSeries.length - 2] || { label: "2023", value: 3550 };
+    const wb = payload.liveMacro?.kpis;
+    const wbGdp = wb?.gdp;
+    const wbPop = wb?.population;
+    const wbLit = wb?.literacy;
+    const wbInf = wb?.inflation;
+
+    const refGdpLast = getLastVal(CHART_SERIES_NOMINAL_GDP, { label: "2024", value: 3760 });
+    const refGdpPrev = CHART_SERIES_NOMINAL_GDP[CHART_SERIES_NOMINAL_GDP.length - 2] || { label: "2023", value: 3550 };
     const gdpYoY =
       refGdpPrev?.value
         ? (((refGdpLast.value - refGdpPrev.value) / refGdpPrev.value) * 100).toFixed(1)
         : null;
-    const realGrowthLast = getLastVal(growthSeries, { label: "2024", value: 7.1 });
+    const realGrowthLast = getLastVal(CHART_SERIES_REAL_GROWTH, { label: "2024", value: 7.1 });
 
-    const refPopLast = getLastVal(popSeries, { label: "2011", value: 121.09 });
-    const refPopPrev = popSeries[popSeries.length - 2] || { label: "2001", value: 102.87 };
+    const refPopLast = getLastVal(CHART_SERIES_POPULATION, { label: "2011", value: 121.09 });
+    const refPopPrev = CHART_SERIES_POPULATION[CHART_SERIES_POPULATION.length - 2] || { label: "2001", value: 102.87 };
     const popDecadal =
       refPopPrev?.value
         ? (((refPopLast.value - refPopPrev.value) / refPopPrev.value) * 100).toFixed(1)
@@ -337,86 +330,113 @@ function DashboardContent() {
     const refLitPrev = CHART_SERIES_LITERACY[CHART_SERIES_LITERACY.length - 2] || { label: "2001", value: 64.83 };
     const litDiff = (refLitLast.value - refLitPrev.value).toFixed(2);
 
-    const refInfLast = getLastVal(infSeries, { label: "2024", value: 5.0 });
-    const refInfPrev = infSeries[infSeries.length - 2] || { label: "2023", value: 5.6 };
+    const refInfLast = getLastVal(CHART_SERIES_CPI, { label: "2024", value: 5.0 });
+    const refInfPrev = CHART_SERIES_CPI[CHART_SERIES_CPI.length - 2] || { label: "2023", value: 5.6 };
     const infDiff = (refInfLast.value - refInfPrev.value).toFixed(1);
 
     return [
       {
         key: "gdp",
-        label: "India's GDP (Nominal)",
+        label: t("India's GDP (Nominal)"),
         icon: TrendUpIcon,
         tone: "red",
         value: liveGdp
           ? formatIndicatorValue(liveGdp.value, liveGdp.unit)
-          : `$${Number(refGdpLast.value).toLocaleString("en-IN")} Bn`,
+          : wbGdp
+            ? `$${Number(wbGdp.valueUsdBn).toLocaleString("en-IN")} Bn`
+            : `$${Number(refGdpLast.value).toLocaleString("en-IN")} Bn`,
         period: liveGdp
           ? `(${liveGdp.periodLabel || liveGdp.reportingYear || "Reported"}, ${liveGdp.sourceName || "Verified DB"})`
-          : `(${refGdpLast.label}, ${econSource})`,
+          : wbGdp
+            ? `(${wbGdp.year}, World Bank Live API)`
+            : `(${refGdpLast.label}, World Bank Benchmark)`,
         deltaText: liveGdp
           ? formatLiveDelta(liveGdp).text
-          : `▲ +${gdpYoY}% vs ${refGdpPrev.label} • Real ${realGrowthLast.value}%`,
-        deltaTone: liveGdp ? formatLiveDelta(liveGdp).tone : "positive",
+          : wbGdp
+            ? `${wbGdp.yoyPct >= 0 ? "▲ +" : "▼ "}${wbGdp.yoyPct}% YoY • Real ${wbGdp.realGrowthPct ?? "—"}%`
+            : `▲ +${gdpYoY}% vs ${refGdpPrev.label} • Real ${realGrowthLast.value}%`,
+        deltaTone: liveGdp ? formatLiveDelta(liveGdp).tone : wbGdp?.yoyPct >= 0 ? "positive" : "alert",
       },
       {
         key: "population",
-        label: "Population",
+        label: t("Population"),
         icon: UsersIcon,
         tone: "gold",
         value: livePop
           ? formatIndicatorValue(livePop.value, livePop.unit)
-          : `${refPopLast.value} Crore`,
+          : wbPop
+            ? `${wbPop.valueCrore} Crore`
+            : `${refPopLast.value} Crore`,
         period: livePop
           ? `(${livePop.periodLabel || livePop.reportingYear || "Reported"}, ${livePop.sourceName || "Verified DB"})`
-          : `(${refPopLast.label}, ${popSource})`,
+          : wbPop
+            ? `(${wbPop.year}, World Bank / UN Live)`
+            : `(Census ${refPopLast.label}, RGI)`,
         deltaText: livePop
           ? formatLiveDelta(livePop).text
-          : `▲ +${popDecadal}% vs ${refPopPrev.label}`,
+          : wbPop
+            ? `${wbPop.yoyPct >= 0 ? "▲ +" : "▼ "}${wbPop.yoyPct}% vs ${wbPop.year - 1}`
+            : `▲ +${popDecadal}% vs ${refPopPrev.label} Census`,
         deltaTone: livePop ? formatLiveDelta(livePop).tone : "positive",
       },
       {
         key: "literacy",
-        label: "Literacy Rate",
+        label: t("Literacy Rate"),
         icon: BookOpenIcon,
         tone: "gold",
         value: liveLit
           ? formatIndicatorValue(liveLit.value, liveLit.unit)
-          : `${refLitLast.value}%`,
+          : wbLit
+            ? `${wbLit.valuePct}%`
+            : `${refLitLast.value}%`,
         period: liveLit
           ? `(${liveLit.periodLabel || liveLit.reportingYear || "Reported"}, ${liveLit.sourceName || "Verified DB"})`
-          : `(Census ${refLitLast.label}, Age 7+)`,
+          : wbLit
+            ? `(${wbLit.year}, World Bank Live API)`
+            : `(Census ${refLitLast.label}, Age 7+)`,
         deltaText: liveLit
           ? formatLiveDelta(liveLit).text
-          : `▲ +${litDiff} pp vs ${refLitPrev.label}`,
-        deltaTone: liveLit ? formatLiveDelta(liveLit).tone : "positive",
+          : wbLit && wbLit.diffPp !== null
+            ? `${wbLit.diffPp >= 0 ? "▲ +" : "▼ "}${wbLit.diffPp} pp vs ${wbLit.prevYear}`
+            : `▲ +${litDiff} pp vs ${refLitPrev.label}`,
+        deltaTone: liveLit ? formatLiveDelta(liveLit).tone : wbLit?.diffPp >= 0 ? "positive" : "neutral",
       },
       {
         key: "inflation",
-        label: "Inflation (CPI)",
+        label: t("Inflation (CPI)"),
         icon: AwardIcon,
         tone: "red",
         value: liveInf
           ? formatIndicatorValue(liveInf.value, liveInf.unit)
-          : `${Number(refInfLast.value).toFixed(1)}%`,
+          : wbInf
+            ? `${Number(wbInf.valuePct).toFixed(2)}%`
+            : `${Number(refInfLast.value).toFixed(1)}%`,
         period: liveInf
           ? `(${liveInf.periodLabel || liveInf.reportingYear || "Reported"}, ${liveInf.sourceName || "Verified DB"})`
-          : `(${refInfLast.label}, ${econSource})`,
+          : wbInf
+            ? `(${wbInf.year}, World Bank Live API)`
+            : `(${refInfLast.label}, World Bank Benchmark)`,
         deltaText: liveInf
           ? formatLiveDelta(liveInf).text
-          : `${Number(infDiff) > 0 ? `▲ +${infDiff}` : `▼ ${infDiff}`} pp vs ${refInfPrev.label}`,
+          : wbInf && wbInf.diffPp !== null
+            ? `${wbInf.diffPp > 0 ? `▲ +${wbInf.diffPp}` : `▼ ${wbInf.diffPp}`} pp vs ${wbInf.prevYear}`
+            : `${Number(infDiff) > 0 ? `▲ +${infDiff}` : `▼ ${infDiff}`} pp vs ${refInfPrev.label}`,
         deltaTone: liveInf
           ? formatLiveDelta(liveInf).tone
-          : Number(infDiff) <= 0
-            ? "positive"
-            : "alert",
+          : wbInf
+            ? wbInf.diffPp <= 0
+              ? "positive"
+              : "alert"
+            : Number(infDiff) <= 0
+              ? "positive"
+              : "alert",
       },
     ];
-  }, [liveIndicatorPool, payload.macro]);
+  }, [liveIndicatorPool, payload.liveMacro, t]);
 
   const gdpTrendModel = useMemo(() => {
-    const imfGdp = imfSeries(payload.macro?.series?.gdp);
-    const dbGdpTrend = imfGdp ? null : payload.trends.find((t) =>
-      String(t?.indicator?.name || "").toLowerCase().includes("gdp")
+    const dbGdpTrend = payload.trends.find((tItem) =>
+      String(tItem?.indicator?.name || "").toLowerCase().includes("gdp")
     );
 
     if (dbGdpTrend && Array.isArray(dbGdpTrend.observations) && dbGdpTrend.observations.length > 0) {
@@ -435,7 +455,25 @@ function DashboardContent() {
       };
     }
 
-    const base = imfGdp || CHART_SERIES_NOMINAL_GDP;
+    const wbSeries = Array.isArray(payload.liveMacro?.gdpTrendUsdBn) && payload.liveMacro.gdpTrendUsdBn.length >= 5
+      ? payload.liveMacro.gdpTrendUsdBn
+      : null;
+
+    if (wbSeries) {
+      const filtered =
+        gdpRange === "last5" ? wbSeries.slice(-5) : gdpRange === "post1991" ? wbSeries.slice(-10) : wbSeries;
+      const latest = wbSeries[wbSeries.length - 1];
+      const prev = wbSeries[wbSeries.length - 2];
+      const yoy = prev?.value ? (((latest.value - prev.value) / prev.value) * 100).toFixed(1) : "—";
+      return {
+        headline: `$${Number(latest.value).toLocaleString("en-IN")} Bn`,
+        subtext: `+${yoy}% (YoY ${prev.label}→${latest.label}) • World Bank Live API`,
+        unit: " USD Bn",
+        data: filtered,
+      };
+    }
+
+    const base = CHART_SERIES_NOMINAL_GDP;
     const filtered =
       gdpRange === "last5"
         ? base.slice(-5)
@@ -449,13 +487,27 @@ function DashboardContent() {
 
     return {
       headline: `$${Number(latest.value).toLocaleString("en-IN")} Bn`,
-      subtext: `+${yoy}% (YoY ${prev.label}→${latest.label}) • ${imfGdp ? "IMF WEO" : "World Bank WDI"}`,
+      subtext: `+${yoy}% (YoY ${prev.label}→${latest.label}) • World Bank Benchmark`,
       unit: " USD Bn",
       data: filtered,
     };
-  }, [payload.trends, payload.macro, gdpRange]);
+  }, [payload.trends, payload.liveMacro, gdpRange]);
 
   const sectorModel = useMemo(() => {
+    const wbSec = payload.liveMacro?.sectors;
+    if (wbSec && wbSec.servicesPct > 0) {
+      return {
+        centerHeadline: gdpTrendModel.headline,
+        centerSub: `(${wbSec.year}, Live GDP Share)`,
+        sourceLabel: `World Bank Live (% of GDP, ${wbSec.year})`,
+        segments: [
+          { label: t("Services"), value: wbSec.servicesPct, color: "#A80F19", textColor: "#FFFFFF" },
+          { label: t("Industry"), value: wbSec.industryPct, color: "#D69A24", textColor: "#FFFFFF" },
+          { label: t("Agriculture"), value: wbSec.agriculturePct, color: "#DFD5C7", textColor: "#171717" },
+        ],
+      };
+    }
+
     const sSeries = CHART_SERIES_SECTORS?.series || [];
     const latestIdx = (sSeries[0]?.data?.length || 1) - 1;
     const agLast = sSeries[0]?.data?.[latestIdx]?.value ?? 17.8;
@@ -466,13 +518,14 @@ function DashboardContent() {
     return {
       centerHeadline: gdpTrendModel.headline,
       centerSub: `(FY ${labelPeriod})`,
+      sourceLabel: "MoSPI National Accounts (GVA Share)",
       segments: [
-        { label: "Services", value: srvLast, color: "#D7141E", textColor: "#FFFFFF" },
-        { label: "Industry", value: indLast, color: "#E0A526", textColor: "#FFFFFF" },
-        { label: "Agriculture", value: agLast, color: "#DFD5C7", textColor: "#171717" },
+        { label: t("Services"), value: srvLast, color: "#A80F19", textColor: "#FFFFFF" },
+        { label: t("Industry"), value: indLast, color: "#D69A24", textColor: "#FFFFFF" },
+        { label: t("Agriculture"), value: agLast, color: "#DFD5C7", textColor: "#171717" },
       ],
     };
-  }, [gdpTrendModel.headline]);
+  }, [payload.liveMacro, gdpTrendModel.headline, t]);
 
   const goalItems = useMemo(() => {
     const reLatest = getLastVal(CHART_SERIES_RENEWABLES, { label: "2024", value: 203.1 });
@@ -615,11 +668,13 @@ function DashboardContent() {
             <section className="civiq-dash-hero" aria-label="Dashboard overview hero">
               <div className="civiq-dash-hero-copy">
                 <div className="civiq-dash-greeting">
-                  Welcome back{firstName ? `, ${firstName}` : ","}
+                  <span style={{ width: 16, height: 2.5, background: "var(--civiq-red)", borderRadius: 99 }} />
+                  <span>{t("Welcome back")}{firstName ? `, ${firstName}` : ""}</span>
+                  <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--civiq-gold)" }} />
                 </div>
-                <h1 className="civiq-dash-title">National Civic Intelligence Dashboard</h1>
+                <h1 className="civiq-dash-title">{t("National Civic Intelligence Dashboard")}</h1>
                 <p className="civiq-dash-subtitle">
-                  Explore India&apos;s development, governance, economy and public life through verified data.
+                  {t("Explore India's development, governance, economy and public life through verified data.")}
                 </p>
               </div>
               <div className="civiq-dash-hero-art" aria-hidden="true">
@@ -664,7 +719,7 @@ function DashboardContent() {
                 <div className="civiq-dash-panel-header">
                   <div className="civiq-dash-panel-title-wrap">
                     <span className="civiq-dash-panel-marker" aria-hidden="true" />
-                    <h2 className="civiq-dash-panel-title">India&apos;s GDP Trend (Nominal)</h2>
+                    <h2 className="civiq-dash-panel-title">{t("India's GDP Trend (Nominal)")}</h2>
                   </div>
 
                   <select
@@ -701,7 +756,7 @@ function DashboardContent() {
                 <div className="civiq-dash-panel-header">
                   <div className="civiq-dash-panel-title-wrap">
                     <span className="civiq-dash-panel-marker" aria-hidden="true" />
-                    <h2 className="civiq-dash-panel-title">Sector-wise GDP Contribution</h2>
+                    <h2 className="civiq-dash-panel-title">{t("Sector-wise GDP Contribution")}</h2>
                   </div>
                 </div>
 
@@ -713,10 +768,10 @@ function DashboardContent() {
 
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", marginTop: "auto" }}>
                   <span style={{ fontSize: "0.73rem", color: "var(--civiq-text-muted)" }}>
-                    MoSPI National Accounts (GVA Share)
+                    {sectorModel.sourceLabel}
                   </span>
                   <Link href="/history#economic-history" className="civiq-dash-link">
-                    <span>View Full Breakdown</span>
+                    <span>{t("View Full Breakdown")}</span>
                     <ArrowRightIcon size={13} />
                   </Link>
                 </div>
@@ -730,10 +785,10 @@ function DashboardContent() {
                 <div className="civiq-dash-panel-header">
                   <div className="civiq-dash-panel-title-wrap">
                     <span className="civiq-dash-panel-marker" aria-hidden="true" />
-                    <h2 className="civiq-dash-panel-title">National Development Goals</h2>
+                    <h2 className="civiq-dash-panel-title">{t("National Development Goals")}</h2>
                   </div>
                   <Link href="/promises" className="civiq-dash-link">
-                    <span>View All</span>
+                    <span>{t("View All")}</span>
                     <ArrowRightIcon size={13} />
                   </Link>
                 </div>
@@ -761,7 +816,7 @@ function DashboardContent() {
                           </div>
 
                           <div style={{ textAlign: "right", flexShrink: 0 }}>
-                            <div style={{ fontFamily: "var(--font-serif)", fontSize: "0.96rem", fontWeight: 700, color: "var(--civiq-red)", lineHeight: 1.1 }}>
+                            <div style={{ fontFamily: "var(--font-sans)", fontSize: "0.96rem", fontWeight: 800, color: "var(--civiq-red)", lineHeight: 1.1 }}>
                               {goal.pct}%
                             </div>
                             <div style={{ fontSize: "0.66rem", fontWeight: 600, color: "var(--civiq-text-muted)" }}>
@@ -784,10 +839,10 @@ function DashboardContent() {
                 <div className="civiq-dash-panel-header">
                   <div className="civiq-dash-panel-title-wrap">
                     <span className="civiq-dash-panel-marker" aria-hidden="true" />
-                    <h2 className="civiq-dash-panel-title">Civic Highlights</h2>
+                    <h2 className="civiq-dash-panel-title">{t("Civic Highlights")}</h2>
                   </div>
                   <Link href="/politics" className="civiq-dash-link">
-                    <span>View All</span>
+                    <span>{t("View All")}</span>
                     <ArrowRightIcon size={13} />
                   </Link>
                 </div>
@@ -819,7 +874,7 @@ function DashboardContent() {
                 <div className="civiq-dash-panel-header">
                   <div className="civiq-dash-panel-title-wrap">
                     <span className="civiq-dash-panel-marker" aria-hidden="true" />
-                    <h2 className="civiq-dash-panel-title">Quick Access</h2>
+                    <h2 className="civiq-dash-panel-title">{t("Quick Access")}</h2>
                   </div>
                 </div>
 
@@ -829,7 +884,7 @@ function DashboardContent() {
                       <span className="civiq-dash-quick-icon" aria-hidden="true">
                         <MapPinIcon size={16} />
                       </span>
-                      <span>Explore India Map</span>
+                      <span>{t("Explore India Map")}</span>
                     </span>
                     <ArrowRightIcon size={15} />
                   </Link>
@@ -839,7 +894,7 @@ function DashboardContent() {
                       <span className="civiq-dash-quick-icon" aria-hidden="true">
                         <GlobeIcon size={16} />
                       </span>
-                      <span>Compare Political Parties</span>
+                      <span>{t("Compare Political Parties")}</span>
                     </span>
                     <ArrowRightIcon size={15} />
                   </Link>
@@ -849,7 +904,7 @@ function DashboardContent() {
                       <span className="civiq-dash-quick-icon" aria-hidden="true">
                         <WindIcon size={16} />
                       </span>
-                      <span>Monitor Live AQI</span>
+                      <span>{t("Monitor Live AQI")}</span>
                     </span>
                     <ArrowRightIcon size={15} />
                   </Link>
@@ -859,7 +914,7 @@ function DashboardContent() {
                       <span className="civiq-dash-quick-icon" aria-hidden="true">
                         <SparklesIcon size={16} />
                       </span>
-                      <span>Ask Civic Sense</span>
+                      <span>{t("Ask Civic Sense")}</span>
                     </span>
                     <ArrowRightIcon size={15} />
                   </Link>

@@ -34,17 +34,17 @@ function withLiveRanks(base, ranks) {
 }
 
 const STATE_SORT_KEYS = [
-  { id: "developmentScore", label: "SDG India Index 2023-24 (NITI Aayog)", desc: true },
-  { id: "gdpLakhCr", label: "Economy (GSDP)", desc: true },
-  { id: "literacy", label: "Literacy Rate", desc: true },
-  { id: "eduIndex", label: "Education Index", desc: true },
-  { id: "healthIndex", label: "Healthcare Index", desc: true },
-  { id: "crimeRate", label: "Lowest Crime Index", desc: false },
+  { id: "literacy", label: "Literacy (PLFS 2023–24)", desc: true },
+  { id: "gdpLakhCr", label: "GSDP (FY 2023–24)", desc: true },
+  { id: "pop2026", label: "Projected Pop. (2026)", desc: true },
+  { id: "pop2011", label: "Census Pop. (2011)", desc: true },
+  { id: "instBirths", label: "Institutional Births (NFHS-5)", desc: true },
+  { id: "immunization", label: "Immunization (NFHS-5)", desc: true },
 ];
 
 export default function RankingsView() {
   const [viewMode, setViewMode] = useState("states"); // "states" | "global"
-  const [stateMetric, setStateMetric] = useState("developmentScore");
+  const [stateMetric, setStateMetric] = useState("literacy");
   const [stateSearch, setStateSearch] = useState("");
 
   const [selectedCategory, setSelectedCategory] = useState("Economy");
@@ -61,19 +61,19 @@ export default function RankingsView() {
   }, []);
 
   const topEconomy = useMemo(
-    () => [...STATES_DATA].sort((a, b) => b.gdpLakhCr - a.gdpLakhCr)[0],
+    () => [...STATES_DATA].filter((s) => s.gdpLakhCr !== null).sort((a, b) => b.gdpLakhCr - a.gdpLakhCr)[0],
     []
   );
   const topLiteracy = useMemo(
-    () => [...STATES_DATA].sort((a, b) => b.literacy - a.literacy)[0],
+    () => [...STATES_DATA].filter((s) => s.literacy !== null).sort((a, b) => b.literacy - a.literacy)[0],
     []
   );
-  const lowestCrime = useMemo(
-    () => [...STATES_DATA].sort((a, b) => a.crimeRate - b.crimeRate)[0],
+  const topInstBirths = useMemo(
+    () => [...STATES_DATA].filter((s) => s.instBirths !== null).sort((a, b) => b.instBirths - a.instBirths)[0],
     []
   );
-  const topHealth = useMemo(
-    () => [...STATES_DATA].sort((a, b) => b.healthIndex - a.healthIndex)[0],
+  const lowestImr = useMemo(
+    () => [...STATES_DATA].filter((s) => s.imr2021 !== null).sort((a, b) => a.imr2021 - b.imr2021)[0],
     []
   );
 
@@ -82,7 +82,13 @@ export default function RankingsView() {
     const q = stateSearch.trim().toLowerCase();
     return [...STATES_DATA]
       .filter((s) => !q || s.name.toLowerCase().includes(q) || s.capital.toLowerCase().includes(q))
-      .sort((a, b) => (cfg.desc ? b[cfg.id] - a[cfg.id] : a[cfg.id] - b[cfg.id]));
+      .sort((a, b) => {
+        const av = a[cfg.id];
+        const bv = b[cfg.id];
+        if (av === null || av === undefined) return 1;
+        if (bv === null || bv === undefined) return -1;
+        return cfg.desc ? bv - av : av - bv;
+      });
   }, [stateMetric, stateSearch]);
 
   const activeEntry = useMemo(
@@ -111,10 +117,10 @@ export default function RankingsView() {
             <span style={{ color: "var(--civiq-red)" }}>Rankings</span>
           </>
         }
-        description="Compare Indian states and union territories across GSDP, literacy, education, health, and safety — or benchmark India across 10 global indices."
+        description="Compare all 28 Indian States and 8 Union Territories across verified GSDP (FY 2023–24), PLFS Literacy (2023–24), Census 2011 & 2026 Projections, and NFHS-5/SRS health indicators — without mixing incomparable cohorts."
         badge={
           <span className="illustrative-note">
-            State &amp; UT Multi-Indicator Leaderboard + 10 Global Indices (Illustrative Dataset)
+            Source-Backed State &amp; UT Dataset (36 Jurisdictions) &bull; Official NSO / RGI / NFHS-5 / MoSPI Metrics
           </span>
         }
       />
@@ -149,29 +155,29 @@ export default function RankingsView() {
               <StatCard
                 icon={<TrendUpIcon size={20} />}
                 value={topEconomy?.name}
-                label={`Top Economy: ₹${topEconomy?.gdpLakhCr}L Cr GSDP`}
+                label={`Top Economy (FY 2023–24): ₹${topEconomy?.gdpLakhCr}L Cr GSDP`}
                 meta="#1 GSDP"
                 tone="red"
               />
               <StatCard
                 icon={<AwardIcon size={20} />}
                 value={topLiteracy?.name}
-                label={`Top Literacy: ${topLiteracy?.literacy}%`}
+                label={`Top Literacy (PLFS 2023–24): ${topLiteracy?.literacy}%`}
                 meta="#1 Literacy"
                 tone="gold"
               />
               <StatCard
                 icon={<ShieldIcon size={20} />}
-                value={lowestCrime?.name}
-                label={`Lowest Crime Index: ${lowestCrime?.crimeRate}%`}
-                meta="Safest"
+                value={topInstBirths?.name}
+                label={`Institutional Births (NFHS-5): ${topInstBirths?.instBirths}%`}
+                meta="#1 NFHS-5"
                 tone="green"
               />
               <StatCard
                 icon={<GlobeIcon size={20} />}
-                value={topHealth?.name}
-                label={`Top Healthcare: ${topHealth?.healthIndex} / 100`}
-                meta="#1 Health"
+                value={lowestImr?.name}
+                label={`Lowest IMR (SRS 2021): ${lowestImr?.imr2021} / 1,000 births`}
+                meta="Lowest IMR"
                 tone="navy"
               />
             </div>
@@ -230,38 +236,41 @@ export default function RankingsView() {
                     <tr>
                       <th>Rank</th>
                       <th>State / UT</th>
-                      <th>GDP (GSDP)</th>
-                      <th>Literacy</th>
-                      <th>Education</th>
-                      <th>Crime Index</th>
-                      <th>Health Index</th>
-                      <th>Overall Score</th>
+                      <th>GSDP (FY 2023–24)</th>
+                      <th>Literacy (PLFS 2023–24)</th>
+                      <th>2026 Proj. Pop.</th>
+                      <th>Census 2011</th>
+                      <th>Inst. Births (NFHS-5)</th>
+                      <th>IMR (SRS 2021)</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {sortedStates.map((st, idx) => (
-                      <tr key={st.id} style={{ background: idx === 0 ? "var(--civiq-red-soft)" : undefined }}>
-                        <td>
-                          <strong style={{ color: idx < 3 ? "var(--civiq-red)" : "var(--civiq-charcoal)" }}>
-                            #{idx + 1}
-                          </strong>
-                        </td>
-                        <td>
-                          <strong style={{ color: "var(--civiq-charcoal)" }}>{st.name}</strong>
-                          <div style={{ fontSize: "0.74rem", color: "var(--civiq-text-muted)" }}>{st.capital}</div>
-                        </td>
-                        <td><strong>₹{st.gdpLakhCr} L Cr</strong></td>
-                        <td>{st.literacy}%</td>
-                        <td>{st.eduIndex} / 100</td>
-                        <td>{st.crimeRate}%</td>
-                        <td>{st.healthIndex} / 100</td>
-                        <td>
-                          <span className={`civiq-badge ${idx === 0 ? "civiq-badge-red" : "civiq-badge-gold"}`}>
-                            {st.developmentScore} / 100
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
+                    {sortedStates.map((st, idx) => {
+                      const valMissing = st[stateMetric] === null || st[stateMetric] === undefined;
+                      return (
+                        <tr key={st.id} style={{ background: !valMissing && idx === 0 ? "var(--civiq-red-soft)" : undefined }}>
+                          <td>
+                            <strong style={{ color: !valMissing && idx < 3 ? "var(--civiq-red)" : "var(--civiq-charcoal)" }}>
+                              {valMissing ? "N/A" : `#${idx + 1}`}
+                            </strong>
+                          </td>
+                          <td>
+                            <strong style={{ color: "var(--civiq-charcoal)" }}>{st.name}</strong>
+                            <div style={{ fontSize: "0.74rem", color: "var(--civiq-text-muted)" }}>{st.capital}</div>
+                          </td>
+                          <td>
+                            <strong>
+                              {st.gdpLakhCr !== null ? `₹${st.gdpLakhCr} L Cr` : "Unavailable"}
+                            </strong>
+                          </td>
+                          <td>{st.literacy}%</td>
+                          <td>{st.pop2026 ? `${(st.pop2026 / 1e6).toFixed(2)}M` : "Unavailable"}</td>
+                          <td>{st.pop2011 ? `${(st.pop2011 / 1e6).toFixed(2)}M` : "Unavailable"}</td>
+                          <td>{st.instBirths}%</td>
+                          <td>{st.imr2021 !== null ? `${st.imr2021}` : "Unavailable"}</td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

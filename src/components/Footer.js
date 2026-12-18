@@ -24,26 +24,20 @@ export default function Footer() {
         <div>
           <Link
             href="/"
-            style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem", fontWeight: 700, color: "#FFFFFF" }}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              background: "#FFFFFF",
+              padding: "0.35rem 0.7rem",
+              borderRadius: 10,
+            }}
             aria-label="CIVIQ home"
           >
-            <span
-              aria-hidden="true"
-              style={{
-                width: 24,
-                height: 24,
-                borderRadius: 6,
-                backgroundColor: "var(--civiq-red)",
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <span style={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: "#FFFFFF" }} />
-            </span>
-            <span style={{ fontFamily: '"Poppins", "Inter", sans-serif', fontSize: "1.05rem", letterSpacing: "0.02em" }}>
-              CIVIQ
-            </span>
+            <img
+              src="/images/civiq-logo.png"
+              alt="CIVIQ — Understand India. Decide Better."
+              style={{ height: 42, width: "auto", objectFit: "contain", display: "block" }}
+            />
           </Link>
           <p style={{ marginTop: "0.6rem", fontSize: "0.86rem", color: "rgba(255, 255, 255, 0.72)" }}>
             Facts. Evidence. Transparency.

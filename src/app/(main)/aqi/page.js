@@ -9,9 +9,9 @@ import {
   SourceAttribution,
 } from "@/components/DataStates";
 import AqiComparisonPanel from "@/components/aqi/AqiComparisonPanel";
-import { MapPinIcon, SearchIcon, ShieldIcon, TrendUpIcon, WindIcon } from "@/components/Icons";
+import { MapPinIcon, SearchIcon, WindIcon } from "@/components/Icons";
 import IndiaSvgMap from "@/components/IndiaSvgMap";
-import { PageHeader, SectionHeading, StatCard } from "@/components/UI";
+import { PageHeader, SectionHeading } from "@/components/UI";
 import { fetchAqiLocations, fetchCityAqi } from "@/services/aqiService";
 
 const CPCB_AQI_SCALE = [
@@ -181,38 +181,6 @@ export default function AQIMonitorPage() {
           gap: "2.25rem",
         }}
       >
-        {/* Summary Coverage KPIs */}
-        <div className="stat-grid">
-          <StatCard
-            icon={<MapPinIcon size={20} />}
-            value={`${coverage.coveredStatesAndUts || 29} / ${coverage.totalStatesAndUts || 36}`}
-            label="States & UTs with CPCB Stations"
-            meta={`+ ${Math.max(0, (coverage.totalCoveredStatesWithModel || 36) - (coverage.coveredStatesAndUts || 29))} via CAMS Model = 36/36`}
-            tone="red"
-          />
-          <StatCard
-            icon={<WindIcon size={20} />}
-            value={coverage.supportedCitiesCount || 284}
-            label="CPCB Station Cities"
-            meta={`+ ${coverage.modelSupportedCitiesCount || 12} CAMS Model Cities`}
-            tone="gold"
-          />
-          <StatCard
-            icon={<TrendUpIcon size={20} />}
-            value="0 – 500"
-            label="CPCB NAQI & US EPA Scales"
-            meta="Scales Shown Distinctly"
-            tone="navy"
-          />
-          <StatCard
-            icon={<ShieldIcon size={20} />}
-            value="Honest Status"
-            label="Never Displays Stale as Live"
-            meta="Zero Fabrication"
-            tone="green"
-          />
-        </div>
-
         {/* Location Selector + Interactive State/City Explorer */}
         <section aria-labelledby="aqi-selector-heading">
           <SectionHeading

@@ -62,6 +62,13 @@ export function updateMyProfile({ fullName }) {
 }
 
 /**
+ * Saves or clears Constitution Book reading bookmark via PATCH /api/v1/users/me/bookmark.
+ */
+export function saveConstitutionBookmark(payload) {
+  return apiPatch("/users/me/bookmark", payload || {});
+}
+
+/**
  * Changes password via PATCH /api/v1/users/me/password.
  * Note: backend revokes the active JWT upon success.
  */

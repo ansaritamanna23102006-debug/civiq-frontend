@@ -33,3 +33,7 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Large manifesto PDFs are extracted to MongoDB; keep local copies out of Git/GitHub
+public/pdfName*.pdf
+*.pdf

@@ -2,16 +2,20 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronDownIcon, FileTextIcon, SearchIcon } from "@/components/Icons";
+import { BookmarkIcon, ChevronDownIcon, SearchIcon } from "@/components/Icons";
+import { useAuth } from "@/context/AuthContext";
+import { SITE_LANGUAGES, useLanguage } from "@/context/LanguageContext";
 import {
   CONSTITUTION_APPENDICES,
   CONSTITUTION_BOOK_PARTS,
   CONSTITUTION_SCHEDULES_GUIDE,
 } from "@/data/constitutionGuideData";
+import { saveConstitutionBookmark } from "@/services/authService";
 import { LeftFolioContent, RightFolioContent, SpeakerIcon } from "./BookFolio";
 import "./constitution-book.css";
 
-const FLIP_DURATION_MS = 640;
+const FLIP_DURATION_MS = 780;
+const BOOKMARK_STORAGE_PREFIX = "civiq_constitution_bookmark_v1";
 
 /** Renders a supple 3-segment hinged paper sheet so turning bends smoothly around the spine */
 function TurningPaperLeaf({ direction, outEntry, inEntry, isMobile }) {
@@ -68,6 +72,9 @@ function TurningPaperLeaf({ direction, outEntry, inEntry, isMobile }) {
 }
 
 export default function ConstitutionBookReader({ embedded = false }) {
+  const { user, isAuthenticated } = useAuth();
+  const { lang: siteLang, t, translateDynamic } = useLanguage();
+
   const allEntries = useMemo(() => {
     const partEntries = CONSTITUTION_BOOK_PARTS.flatMap((part) =>
       part.articles.map((art) => ({
@@ -108,10 +115,42 @@ export default function ConstitutionBookReader({ embedded = false }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [speaking, setSpeaking] = useState(false);
   const [isMobileView, setIsMobileView] = useState(false);
+  const [audioLang, setAudioLang] = useState("en");
+  const [translatedRead, setTranslatedRead] = useState({ id: null, lang: "en", text: "" });
+  const [translatingAudio, setTranslatingAudio] = useState(false);
+  const [bookmark, setBookmark] = useState(null);
+  const [savingBookmark, setSavingBookmark] = useState(false);
+  const translationMemoRef = useRef(new Map());
 
   const currentIndex = allEntries.findIndex((a) => a.id === selectedId);
   const currentEntry = allEntries[currentIndex] || allEntries[0];
   const renderedEntry = allEntries.find((a) => a.id === renderedId) || currentEntry;
+
+  const bookmarkStorageKey = `${BOOKMARK_STORAGE_PREFIX}_${user?.id || "guest"}`;
+
+  useEffect(() => {
+    setAudioLang(siteLang || "en");
+  }, [siteLang]);
+
+  useEffect(() => {
+    if (user?.constitutionBookmark?.entryId) {
+      setBookmark(user.constitutionBookmark);
+      return;
+    }
+    try {
+      const raw = window.localStorage.getItem(bookmarkStorageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.entryId) {
+          setBookmark(parsed);
+          return;
+        }
+      }
+      setBookmark(null);
+    } catch {
+      setBookmark(null);
+    }
+  }, [bookmarkStorageKey, user?.constitutionBookmark]);
 
   useEffect(() => {
     const syncViewport = () => setIsMobileView(window.innerWidth <= 768);
@@ -180,16 +219,77 @@ export default function ConstitutionBookReader({ embedded = false }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [allEntries, currentIndex, navigateToEntry]);
 
-  const toggleReadAloud = () => {
+  const toggleBookmark = async () => {
+    if (savingBookmark) return;
+    const isAlreadyBookmarked = bookmark?.entryId === currentEntry.id;
+    const nextBookmark = isAlreadyBookmarked
+      ? null
+      : {
+          entryId: currentEntry.id,
+          articleNumber: currentEntry.number,
+          title: currentEntry.title,
+          pageNumber: currentIndex + 1,
+          totalPages: allEntries.length,
+          savedAt: new Date().toISOString(),
+        };
+
+    setBookmark(nextBookmark);
+    try {
+      if (nextBookmark) {
+        window.localStorage.setItem(bookmarkStorageKey, JSON.stringify(nextBookmark));
+      } else {
+        window.localStorage.removeItem(bookmarkStorageKey);
+      }
+    } catch {}
+
+    if (isAuthenticated) {
+      setSavingBookmark(true);
+      try {
+        await saveConstitutionBookmark(nextBookmark || { entryId: "" });
+      } catch {
+        // localStorage remains preserved cleanly if offline
+      } finally {
+        setSavingBookmark(false);
+      }
+    }
+  };
+
+  const toggleReadAloud = async () => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
     if (speaking) {
       window.speechSynthesis.cancel();
       setSpeaking(false);
       return;
     }
-    const utter = new SpeechSynthesisUtterance(
-      `${currentEntry.number}. ${currentEntry.title}. ${currentEntry.point1} ${currentEntry.point2}`
-    );
+
+    const baseText = `${currentEntry.number}. ${currentEntry.title}. ${currentEntry.point1} ${currentEntry.point2}`;
+    let spokenText = baseText;
+    const targetCode = audioLang || "en";
+    const langMeta = SITE_LANGUAGES.find((l) => l.code === targetCode) || SITE_LANGUAGES[0];
+
+    if (targetCode !== "en") {
+      const cacheKey = `${targetCode}:${currentEntry.id}`;
+      if (translationMemoRef.current.has(cacheKey)) {
+        spokenText = translationMemoRef.current.get(cacheKey);
+      } else {
+        setTranslatingAudio(true);
+        spokenText = await translateDynamic(baseText, targetCode);
+        translationMemoRef.current.set(cacheKey, spokenText);
+        setTranslatingAudio(false);
+      }
+      setTranslatedRead({ id: currentEntry.id, lang: targetCode, text: spokenText });
+    } else {
+      setTranslatedRead({ id: null, lang: "en", text: "" });
+    }
+
+    const utter = new SpeechSynthesisUtterance(spokenText);
+    utter.lang = langMeta.ttsLang;
+    const voices = window.speechSynthesis.getVoices() || [];
+    const matchedVoice =
+      voices.find((v) => v.lang.toLowerCase() === langMeta.ttsLang.toLowerCase()) ||
+      voices.find((v) => v.lang.toLowerCase().startsWith(targetCode));
+    if (matchedVoice) utter.voice = matchedVoice;
+
     utter.onend = () => setSpeaking(false);
     utter.onerror = () => setSpeaking(false);
     window.speechSynthesis.cancel();
@@ -313,13 +413,27 @@ export default function ConstitutionBookReader({ embedded = false }) {
               )}
             </div>
 
-            <div className="cbook-ribbon-bookmark" aria-hidden="true" />
+            <div
+              className="cbook-ribbon-bookmark"
+              title={
+                bookmark?.entryId === currentEntry.id
+                  ? "Bookmarked page"
+                  : "Constitution ribbon bookmark"
+              }
+              style={
+                bookmark?.entryId === currentEntry.id
+                  ? { boxShadow: "0 0 0 2px #D69A24, 0 6px 14px rgba(168, 15, 25, 0.45)" }
+                  : undefined
+              }
+              aria-hidden="true"
+            />
           </div>
         </div>
 
         <div className="cbook-controls-bar">
           <div className="cbook-page-indicator">
-            Page {currentIndex + 1} of {allEntries.length} &bull; {currentEntry.number}
+            Page {currentIndex + 1} of {allEntries.length} &bull; {currentEntry.number} &bull;{" "}
+            {Math.round(((currentIndex + 1) / allEntries.length) * 100)}% read
           </div>
 
           <div className="cbook-nav-group">
@@ -331,7 +445,7 @@ export default function ConstitutionBookReader({ embedded = false }) {
               disabled={isFirst}
               onClick={() => !isFirst && navigateToEntry(allEntries[currentIndex - 1].id)}
             >
-              &lsaquo; Previous
+              &lsaquo; {t("Previous")}
             </button>
             <button
               type="button"
@@ -341,31 +455,86 @@ export default function ConstitutionBookReader({ embedded = false }) {
               disabled={isLast}
               onClick={() => !isLast && navigateToEntry(allEntries[currentIndex + 1].id)}
             >
-              Next &rsaquo;
+              {t("Next")} &rsaquo;
             </button>
           </div>
 
           <div className="cbook-action-group">
+            <select
+              aria-label="Constitution listening language"
+              value={audioLang}
+              onChange={(e) => {
+                if (speaking && typeof window !== "undefined" && "speechSynthesis" in window) {
+                  window.speechSynthesis.cancel();
+                  setSpeaking(false);
+                }
+                setAudioLang(e.target.value);
+              }}
+              className="cbook-btn-cream"
+              style={{ padding: "0 0.65rem", fontSize: "0.8rem" }}
+            >
+              {SITE_LANGUAGES.map((item) => (
+                <option key={item.code} value={item.code}>
+                  {item.nativeLabel}
+                </option>
+              ))}
+            </select>
+
             <button
               type="button"
               aria-label={speaking ? "Stop reading aloud" : "Read article aloud"}
               className={`cbook-btn-cream ${speaking ? "is-active" : ""}`}
               onClick={toggleReadAloud}
+              disabled={translatingAudio}
             >
               <SpeakerIcon size={15} />
-              <span>{speaking ? "Stop" : "Listen"}</span>
+              <span>{translatingAudio ? "..." : speaking ? t("Stop") : t("Listen")}</span>
             </button>
-            <a
-              href="/constitution_article_by_article_website_guide.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cbook-btn-red"
+
+            <button
+              type="button"
+              onClick={toggleBookmark}
+              disabled={savingBookmark}
+              aria-pressed={bookmark?.entryId === currentEntry.id}
+              className={`cbook-btn-cream ${bookmark?.entryId === currentEntry.id ? "is-active" : ""}`}
+              title="Save your reading progress bookmark"
             >
-              <FileTextIcon size={15} />
-              <span>Open PDF Guide</span>
-            </a>
+              <BookmarkIcon size={14} filled={bookmark?.entryId === currentEntry.id} />
+              <span>{bookmark?.entryId === currentEntry.id ? t("Bookmarked") : t("Bookmark")}</span>
+            </button>
+
+            {bookmark?.entryId && bookmark.entryId !== currentEntry.id && (
+              <button
+                type="button"
+                className="cbook-btn-red"
+                onClick={() => navigateToEntry(bookmark.entryId)}
+                title={`Jump to saved bookmark: ${bookmark.articleNumber}`}
+              >
+                {t("Resume Bookmark")} ({bookmark.articleNumber}, p.{bookmark.pageNumber})
+              </button>
+            )}
           </div>
         </div>
+
+        {translatedRead.id === currentEntry.id && translatedRead.lang === audioLang && audioLang !== "en" && translatedRead.text && (
+          <div
+            className="civiq-card"
+            style={{
+              width: "100%",
+              marginTop: "0.9rem",
+              padding: "0.85rem 1.05rem",
+              background: "#FFFDF8",
+              borderColor: "var(--civiq-gold)",
+            }}
+          >
+            <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--civiq-red)", marginBottom: "0.25rem", textTransform: "uppercase" }}>
+              Audio &amp; Reading Translation ({SITE_LANGUAGES.find((l) => l.code === audioLang)?.nativeLabel})
+            </div>
+            <p style={{ fontSize: "0.84rem", color: "var(--civiq-charcoal)", lineHeight: 1.5 }}>
+              {translatedRead.text}
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Table of Contents Below the Centered Volume */}
