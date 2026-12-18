@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   AwardIcon,
+  BellIcon,
   BookOpenIcon,
   CloseIcon,
   FileTextIcon,
@@ -15,41 +16,56 @@ import {
   MenuIcon,
   ParliamentIcon,
   ScalesIcon,
-  SearchIcon,
   TrendUpIcon,
+  UserIcon,
   WindIcon,
 } from "./Icons";
 import { RoleGuard } from "./ProtectedRoute";
 import { useAuth } from "@/context/AuthContext";
 import Footer from "./Footer";
 
-const SIDEBAR_MODULES = [
-  { href: "/dashboard", label: "Dashboard", match: ["/dashboard"], icon: TrendUpIcon },
+const SIDEBAR_GROUPS = [
   {
-    href: "/constitution",
-    label: "Constitution & Rights",
-    match: ["/constitution", "/constitution-book"],
-    icon: ScalesIcon,
+    label: "Core Intelligence",
+    items: [
+      { href: "/dashboard", label: "Dashboard", match: ["/dashboard"], icon: TrendUpIcon },
+      {
+        href: "/map",
+        label: "Interactive Map of India",
+        match: ["/map", "/india-map"],
+        icon: MapPinIcon,
+      },
+      { href: "/ranking", label: "Rankings", match: ["/ranking", "/rankings"], icon: AwardIcon },
+    ],
   },
-  { href: "/history", label: "Post-Independence History", match: ["/history"], icon: HistoryIcon },
   {
-    href: "/map",
-    label: "Interactive Map of India",
-    match: ["/map", "/india-map"],
-    icon: MapPinIcon,
+    label: "Democracy & Governance",
+    items: [
+      {
+        href: "/constitution",
+        label: "Constitution & Rights",
+        match: ["/constitution", "/constitution-book"],
+        icon: ScalesIcon,
+      },
+      { href: "/politics", label: "Political Leaders", match: ["/politics", "/scanner"], icon: ParliamentIcon },
+      { href: "/ruling-pm", label: "Current Ruling Party", match: ["/ruling-pm"], icon: BookOpenIcon },
+      {
+        href: "/manifesto",
+        label: "Party Manifestos",
+        match: ["/manifesto", "/promises"],
+        icon: FileTextIcon,
+      },
+      { href: "/comparison", label: "Compare Political Parties", match: ["/comparison"], icon: GlobeIcon },
+    ],
   },
   {
-    href: "/manifesto",
-    label: "Party Manifestos",
-    match: ["/manifesto", "/promises"],
-    icon: FileTextIcon,
+    label: "India & Public Life",
+    items: [
+      { href: "/history", label: "Post-Independence History", match: ["/history"], icon: HistoryIcon },
+      { href: "/aqi", label: "AQI Monitor", match: ["/aqi"], icon: WindIcon },
+      { href: "/faq", label: "FAQ", match: ["/faq", "/assistant"], icon: HelpCircleIcon },
+    ],
   },
-  { href: "/ranking", label: "Rankings", match: ["/ranking", "/rankings"], icon: AwardIcon },
-  { href: "/aqi", label: "AQI Monitor", match: ["/aqi"], icon: WindIcon },
-  { href: "/comparison", label: "Compare Political Parties", match: ["/comparison"], icon: GlobeIcon },
-  { href: "/politics", label: "Political Leaders", match: ["/politics", "/scanner"], icon: ParliamentIcon },
-  { href: "/ruling-pm", label: "Current Ruling Party", match: ["/ruling-pm"], icon: BookOpenIcon },
-  { href: "/faq", label: "FAQ", match: ["/faq", "/assistant"], icon: HelpCircleIcon },
 ];
 
 const BREADCRUMB_MAP = [
@@ -80,7 +96,22 @@ function getBreadcrumb(pathname) {
   return matched || { section: "Platform", title: "CIVIQ Overview" };
 }
 
-function SidebarBody({ pathname, onNavigate, onCloseDrawer }) {
+function getUserInitials(name) {
+  const parts = String(name || "Citizen").trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "C";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+function SidebarBody({
+  pathname,
+  onNavigate,
+  onCloseDrawer,
+  showAuthed,
+  user,
+  loggingOut,
+  onLogout,
+}) {
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
       {/* Brand Lockup */}
@@ -168,27 +199,87 @@ function SidebarBody({ pathname, onNavigate, onCloseDrawer }) {
 
       {/* Navigation */}
       <nav className="civiq-sidebar-nav" aria-label="Platform sections">
-        {SIDEBAR_MODULES.map((item) => {
-          const active = isNavActive(pathname, item.match);
-          const Icon = item.icon;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={onNavigate}
-              className={`civiq-sidebar-link ${active ? "active" : ""}`}
-            >
-              <span className="civiq-sidebar-icon" aria-hidden="true">
-                <Icon size={16} />
-              </span>
-              <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                {item.label}
-              </span>
-            </Link>
-          );
-        })}
-
+        {SIDEBAR_GROUPS.map((group) => (
+          <div key={group.label} className="civiq-sidebar-group">
+            <div className="civiq-sidebar-group-label">{group.label}</div>
+            <div className="civiq-sidebar-group-items">
+              {group.items.map((item) => {
+                const active = isNavActive(pathname, item.match);
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={onNavigate}
+                    className={`civiq-sidebar-link ${active ? "active" : ""}`}
+                  >
+                    <span className="civiq-sidebar-icon" aria-hidden="true">
+                      <Icon size={16} />
+                    </span>
+                    <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      {item.label}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </nav>
+
+      {/* Account Controls in Sidebar Footer */}
+      <div className="civiq-sidebar-footer" data-testid="sidebar-account-footer">
+        {showAuthed ? (
+          <>
+            <div className="civiq-sidebar-user-card">
+              <div className="civiq-sidebar-avatar" aria-hidden="true">
+                {getUserInitials(user?.fullName)}
+              </div>
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <div className="civiq-sidebar-user-name">{user?.fullName}</div>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
+                  <span style={{ fontSize: "0.69rem", color: "var(--civiq-text-muted)", fontWeight: 500 }}>
+                    Citizen Account
+                  </span>
+                  <RoleGuard allowedRoles={["ADMIN"]}>
+                    <span className="civiq-badge civiq-badge-gold" style={{ fontSize: "0.62rem", padding: "0.06rem 0.35rem" }}>
+                      ADMIN
+                    </span>
+                  </RoleGuard>
+                </div>
+              </div>
+            </div>
+
+            <div className="civiq-sidebar-account-actions">
+              <Link
+                href="/profile"
+                onClick={onNavigate}
+                className={`btn-secondary btn-sm civiq-sidebar-profile-btn ${isNavActive(pathname, ["/profile"]) ? "active" : ""}`}
+              >
+                <UserIcon size={14} />
+                <span>Profile</span>
+              </Link>
+              <button
+                type="button"
+                onClick={onLogout}
+                disabled={loggingOut}
+                className="btn-primary btn-sm civiq-sidebar-logout-btn"
+              >
+                {loggingOut ? "..." : "Logout"}
+              </button>
+            </div>
+          </>
+        ) : (
+          <div className="civiq-sidebar-account-actions">
+            <Link href="/login" onClick={onNavigate} className="btn-secondary btn-sm" style={{ flex: 1 }}>
+              Login
+            </Link>
+            <Link href="/register" onClick={onNavigate} className="btn-primary btn-sm" style={{ flex: 1 }}>
+              Register
+            </Link>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
@@ -201,7 +292,6 @@ export default function AppShell({ children }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
-  const [quickQuery, setQuickQuery] = useState("");
 
   useEffect(() => {
     setMounted(true);
@@ -219,28 +309,19 @@ export default function AppShell({ children }) {
     router.replace("/login");
   };
 
-  const handleQuickSearch = (e) => {
-    e.preventDefault();
-    const q = quickQuery.trim().toLowerCase();
-    if (!q) return;
-    if (q.includes("constitution") || q.includes("article")) router.push("/constitution-book");
-    else if (q.includes("history") || q.includes("1947")) router.push("/history");
-    else if (q.includes("map") || q.includes("state")) router.push("/map");
-    else if (q.includes("manifesto") || q.includes("promise")) router.push("/manifesto");
-    else if (q.includes("rank")) router.push("/ranking");
-    else if (q.includes("aqi") || q.includes("air") || q.includes("pollution")) router.push("/aqi");
-    else if (q.includes("party") || q.includes("compare")) router.push("/comparison");
-    else if (q.includes("faq") || q.includes("question")) router.push("/faq");
-    else router.push("/dashboard");
-  };
-
   const showAuthed = mounted && !isLoading && isAuthenticated && Boolean(user);
   const breadcrumb = getBreadcrumb(pathname);
 
   return (
     <div className="civiq-shell">
       <aside className="civiq-sidebar" aria-label="Primary sidebar">
-        <SidebarBody pathname={pathname} />
+        <SidebarBody
+          pathname={pathname}
+          showAuthed={showAuthed}
+          user={user}
+          loggingOut={loggingOut}
+          onLogout={handleLogout}
+        />
       </aside>
 
       {drawerOpen && (
@@ -254,6 +335,10 @@ export default function AppShell({ children }) {
           <div className="civiq-drawer-panel" onClick={(e) => e.stopPropagation()}>
             <SidebarBody
               pathname={pathname}
+              showAuthed={showAuthed}
+              user={user}
+              loggingOut={loggingOut}
+              onLogout={handleLogout}
               onNavigate={() => setDrawerOpen(false)}
               onCloseDrawer={() => setDrawerOpen(false)}
             />
@@ -277,7 +362,7 @@ export default function AppShell({ children }) {
               <span style={{ color: "var(--civiq-text-muted)", fontWeight: 600, whiteSpace: "nowrap" }}>
                 {breadcrumb.section}
               </span>
-              <span aria-hidden="true" style={{ color: "var(--civiq-border)" }}>/</span>
+              <span aria-hidden="true" style={{ color: "var(--civiq-text-muted)" }}>&gt;</span>
               <span
                 style={{
                   color: "var(--civiq-charcoal)",
@@ -292,70 +377,15 @@ export default function AppShell({ children }) {
             </nav>
           </div>
 
-          <form onSubmit={handleQuickSearch} className="civiq-topbar-search">
-            <span
-              aria-hidden="true"
-              style={{
-                position: "absolute",
-                left: "0.75rem",
-                top: "50%",
-                transform: "translateY(-50%)",
-                color: "var(--civiq-text-muted)",
-                display: "inline-flex",
-              }}
-            >
-              <SearchIcon size={15} />
-            </span>
-            <input
-              type="search"
-              className="civiq-input"
-              aria-label="Global quick search"
-              placeholder="Jump to module, topic, or explorer..."
-              value={quickQuery}
-              onChange={(e) => setQuickQuery(e.target.value)}
-              style={{
-                paddingLeft: "2.2rem",
-                paddingTop: "0.42rem",
-                paddingBottom: "0.42rem",
-                fontSize: "0.84rem",
-                background: "var(--civiq-ivory)",
-              }}
-            />
-          </form>
-
           <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexShrink: 0 }}>
-            {showAuthed ? (
-              <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                <span className="civiq-topbar-authed-name">
-                  <span>{user.fullName}</span>
-                  <RoleGuard allowedRoles={["ADMIN"]}>
-                    <span className="civiq-badge civiq-badge-gold" style={{ fontSize: "0.68rem", padding: "0.1rem 0.42rem" }}>
-                      ADMIN
-                    </span>
-                  </RoleGuard>
-                </span>
-                <Link href="/profile" className="btn-secondary btn-sm">
-                  Profile
-                </Link>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  disabled={loggingOut}
-                  className="btn-primary btn-sm"
-                >
-                  {loggingOut ? "..." : "Logout"}
-                </button>
-              </div>
-            ) : (
-              <div style={{ display: "flex", alignItems: "center", gap: "0.45rem" }}>
-                <Link href="/login" className="btn-secondary btn-sm">
-                  Login
-                </Link>
-                <Link href="/register" className="btn-primary btn-sm">
-                  Register
-                </Link>
-              </div>
-            )}
+            <Link
+              href="/sources"
+              className="civiq-topbar-pill"
+              title="View official CIVIQ data sources & methodology"
+            >
+              <BellIcon size={15} />
+              <span className="civiq-topbar-pill-text">Verified Sources</span>
+            </Link>
           </div>
         </header>
 
