@@ -83,12 +83,23 @@ export const POLITICAL_PARTIES = [
     type: "National Party",
     founded: "1980",
     hq: "New Delhi",
-    leadership: "J. P. Nadda (President), Narendra Modi (Parliamentary Leader)",
+    leadership: "Jagat Prakash Nadda (President), Narendra Modi (Parliamentary Leader)",
     alliance: "NDA",
     lokSabhaSeats: 240,
     rajyaSabhaSeats: 96,
     statesGoverned: "13+ States (Standalone / Coalition)",
-    overview: "Major national political party currently leading the NDA Union Government.",
+    overview:
+      "Major national political party leading the NDA Union Government (18th Lok Sabha, 2024–present).",
+    rulingContext: {
+      isCurrentRulingPartyAsOfDate: true,
+      reportedAsOf: "2026-11-30",
+      displayDate: "30.11.2026",
+      documentTitle: "LIST OF COUNCIL OF MINISTERS WITH PORTFOLIOS",
+      documentFile: "CRP.pdf",
+      attributionNotice:
+        "Information based on the supplied document, published/reported as of 30.11.2026.",
+      councilCount: 67,
+    },
   },
   {
     id: "inc",

@@ -211,7 +211,7 @@ export function SourceBadge({ sourceName, sourceUrl = null }) {
         className="civiq-badge civiq-badge-navy"
         style={{ fontSize: "0.74rem", textDecoration: "underline" }}
       >
-        {label} &nearr;
+        {label} ↗
       </a>
     );
   }

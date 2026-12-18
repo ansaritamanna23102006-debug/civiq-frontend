@@ -13,7 +13,6 @@ const AppShell = dynamic(() => import("@/components/AppShell"), { ssr: false });
 
 // Minimal landing-linked pages allowed without logging in
 const PUBLIC_MAIN_PATHS = [
-  "/explore",
   "/fact-check",
   "/comparison",
   "/scanner",

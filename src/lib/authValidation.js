@@ -35,7 +35,7 @@ export function validatePassword(password, label = "Password") {
   return null;
 }
 
-export function sanitizeNextPath(candidate, fallback = "/explore") {
+export function sanitizeNextPath(candidate, fallback = "/dashboard") {
   if (typeof candidate !== "string") return fallback;
   const trimmed = candidate.trim();
   if (!trimmed.startsWith("/") || trimmed.startsWith("//")) return fallback;

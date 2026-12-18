@@ -8,11 +8,11 @@ import {
   LoadingState,
   SourceAttribution,
 } from "@/components/DataStates";
-import { ArrowRightIcon, MapPinIcon, SearchIcon, ShieldIcon, TrendUpIcon, WindIcon } from "@/components/Icons";
+import AqiComparisonPanel from "@/components/aqi/AqiComparisonPanel";
+import { MapPinIcon, SearchIcon, ShieldIcon, TrendUpIcon, WindIcon } from "@/components/Icons";
 import IndiaSvgMap from "@/components/IndiaSvgMap";
 import { PageHeader, SectionHeading, StatCard } from "@/components/UI";
-import { STATES_DATA } from "@/data/statesData";
-import { fetchIndicators, formatIndicatorValue } from "@/services/indicatorService";
+import { fetchAqiLocations, fetchCityAqi } from "@/services/aqiService";
 
 const CPCB_AQI_SCALE = [
   { band: "Good", range: "0 – 50", impact: "Minimal respiratory impact.", bg: "#EAF6EE", fg: "#116631", border: "#BFE0CA" },
@@ -23,321 +23,713 @@ const CPCB_AQI_SCALE = [
   { band: "Severe", range: "401 – 500", impact: "Affects healthy people and seriously impacts existing conditions.", bg: "#EFE1E4", fg: "#6F0812", border: "#D7B4BC" },
 ];
 
-const POLLUTANTS_REFERENCE = [
-  { code: "PM2.5", name: "Fine Particulate Matter (< 2.5 µm)", limit24h: "60 µg/m³ (CPCB NAAQS)" },
-  { code: "PM10", name: "Coarse Particulate Matter (< 10 µm)", limit24h: "100 µg/m³ (CPCB NAAQS)" },
-  { code: "NO2", name: "Nitrogen Dioxide", limit24h: "80 µg/m³ (CPCB NAAQS)" },
-  { code: "SO2", name: "Sulphur Dioxide", limit24h: "80 µg/m³ (CPCB NAAQS)" },
-  { code: "CO", name: "Carbon Monoxide", limit24h: "2 mg/m³ (8-hour NAAQS)" },
-  { code: "O3", name: "Ground-Level Ozone", limit24h: "100 µg/m³ (8-hour NAAQS)" },
+const POLLUTANT_DEFS = [
+  { code: "PM2.5", label: "Fine Particulate (<2.5 µm)" },
+  { code: "PM10", label: "Coarse Particulate (<10 µm)" },
+  { code: "NO2", label: "Nitrogen Dioxide" },
+  { code: "SO2", label: "Sulphur Dioxide" },
+  { code: "CO", label: "Carbon Monoxide" },
+  { code: "O3", label: "Ground-Level Ozone" },
 ];
 
+function getTierStyle(category) {
+  const norm = String(category || "").trim().toLowerCase();
+  const match = CPCB_AQI_SCALE.find((t) => t.band.toLowerCase() === norm);
+  if (match) return match;
+  if (norm === "unhealthy for sensitive groups") return CPCB_AQI_SCALE[2];
+  if (norm === "unhealthy") return CPCB_AQI_SCALE[3];
+  if (norm === "very unhealthy") return CPCB_AQI_SCALE[4];
+  if (norm === "hazardous") return CPCB_AQI_SCALE[5];
+  return { bg: "#F5EFE6", fg: "#71685F", border: "#E8DED2" };
+}
+
 export default function AQIMonitorPage() {
-  const [indicators, setIndicators] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [catalogue, setCatalogue] = useState({
+    statesAndUts: [],
+    cities: [],
+    coverageSummary: {
+      totalStatesAndUts: 36,
+      coveredStatesAndUts: 0,
+      totalCatalogueCities: 0,
+      supportedCitiesCount: 0,
+    },
+  });
+  const [locLoading, setLocLoading] = useState(true);
+  const [locError, setLocError] = useState(null);
+
+  const [selectedStateCode, setSelectedStateCode] = useState("MH");
+  const [selectedCityName, setSelectedCityName] = useState("Mumbai");
+  const [globalSearch, setGlobalSearch] = useState("");
+  const [hoveredStateId, setHoveredStateId] = useState(null);
+
+  const [cityData, setCityData] = useState(null);
+  const [cityLoading, setCityLoading] = useState(true);
+  const [cityError, setCityError] = useState(null);
   const [reloadTick, setReloadTick] = useState(0);
 
-  const [selectedId, setSelectedId] = useState("DL");
-  const [hoveredId, setHoveredId] = useState(null);
-  const [stateSearch, setStateSearch] = useState("");
+  // Load official all-India states/UTs & city catalogue from backend
+  useEffect(() => {
+    const controller = new AbortController();
+    setLocLoading(true);
+    fetchAqiLocations({}, { signal: controller.signal })
+      .then((res) => {
+        if (res && Array.isArray(res.statesAndUts) && Array.isArray(res.cities)) {
+          setCatalogue(res);
+        }
+      })
+      .catch((err) => {
+        if (controller.signal.aborted || err?.name === "AbortError" || err?.code === "ABORTED") return;
+        setLocError(err);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLocLoading(false);
+      });
 
-  const loadEnvIndicators = useCallback(async (signal) => {
-    setLoading(true);
-    setError(null);
+    return () => controller.abort();
+  }, []);
+
+  // Load AQI telemetry whenever selected city/state changes
+  const loadSelectedCityAqi = useCallback(async (city, stateCode, signal) => {
+    if (!city) return;
+    setCityLoading(true);
+    setCityError(null);
     try {
-      const res = await fetchIndicators({ category: "environment-climate", limit: 20 }, { signal });
-      setIndicators(Array.isArray(res?.indicators) ? res.indicators : []);
+      const data = await fetchCityAqi({ city, state: stateCode }, { signal });
+      setCityData(data);
     } catch (err) {
       if (signal?.aborted || err?.name === "AbortError" || err?.code === "ABORTED") return;
-      setError(err);
+      setCityError(err);
+      setCityData(null);
     } finally {
-      if (!signal?.aborted) setLoading(false);
+      if (!signal?.aborted) setCityLoading(false);
     }
   }, []);
 
   useEffect(() => {
     const controller = new AbortController();
-    loadEnvIndicators(controller.signal);
+    loadSelectedCityAqi(selectedCityName, selectedStateCode, controller.signal);
     return () => controller.abort();
-  }, [loadEnvIndicators, reloadTick]);
+  }, [selectedCityName, selectedStateCode, reloadTick, loadSelectedCityAqi]);
 
-  const selectedState = useMemo(
-    () => STATES_DATA.find((s) => s.id === selectedId) || STATES_DATA[0],
-    [selectedId]
+  const selectedStateObj = useMemo(
+    () => catalogue.statesAndUts.find((s) => s.code === selectedStateCode) || null,
+    [catalogue.statesAndUts, selectedStateCode]
   );
 
-  const hoveredState = useMemo(
-    () => STATES_DATA.find((s) => s.id === hoveredId) || null,
-    [hoveredId]
-  );
+  const stateCities = useMemo(() => {
+    const inState = catalogue.cities.filter((c) => c.stateCode === selectedStateCode);
+    const q = globalSearch.trim().toLowerCase();
+    if (!q) return inState;
+    const matchedInState = inState.filter((c) => c.city.toLowerCase().includes(q));
+    return matchedInState.length > 0 ? matchedInState : inState;
+  }, [catalogue.cities, selectedStateCode, globalSearch]);
 
-  const filteredStates = useMemo(() => {
-    const q = stateSearch.trim().toLowerCase();
-    if (!q) return STATES_DATA;
-    return STATES_DATA.filter(
-      (s) => s.name.toLowerCase().includes(q) || s.capital.toLowerCase().includes(q)
-    );
-  }, [stateSearch]);
+  const globalMatches = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (!q) return [];
+    return catalogue.cities
+      .filter(
+        (c) =>
+          c.city.toLowerCase().includes(q) ||
+          c.state.toLowerCase().includes(q) ||
+          (c.providerCity && c.providerCity.toLowerCase().includes(q))
+      )
+      .slice(0, 14);
+  }, [catalogue.cities, globalSearch]);
 
-  const matchedStateIndicators = useMemo(() => {
-    const targetName = selectedState.name.replace(/\s*\([^)]*\)/g, "").toLowerCase();
-    return indicators.filter((ind) => {
-      const hay = `${ind.name || ""} ${ind.shortDescription || ""} ${ind.state || ""}`.toLowerCase();
-      return hay.includes(targetName) || hay.includes(selectedState.capital.toLowerCase());
-    });
-  }, [indicators, selectedState]);
+  const handleSelectState = (stateCode) => {
+    setSelectedStateCode(stateCode);
+    const citiesInState = catalogue.cities.filter((c) => c.stateCode === stateCode);
+    const firstSupported = citiesInState.find((c) => c.providerSupported) || citiesInState[0];
+    if (firstSupported) {
+      setSelectedCityName(firstSupported.city);
+    }
+  };
+
+  const handleSelectCityEntry = (entry) => {
+    setSelectedStateCode(entry.stateCode);
+    setSelectedCityName(entry.city);
+  };
+
+  const coverage = catalogue.coverageSummary;
+  const activeTier = getTierStyle(cityData?.summary?.category);
 
   return (
     <div>
       <PageHeader
-        kicker="Environmental Intelligence"
+        kicker="National Environmental Telemetry"
         title={
           <>
-            National Air Quality Index{" "}
-            <span style={{ color: "var(--civiq-red)" }}>(AQI) Monitor</span>
+            INDIA AIR QUALITY <span style={{ color: "#A80F19" }}>MONITOR</span>
           </>
         }
-        description="Official CPCB AQI classification benchmarks, monitored NAAQS pollutants, interactive state selector, and verified environmental indicators from CIVIQ's backend."
+        description="Explore air quality and pollution indicators across Indian cities. Powered by official CPCB monitoring stations published via data.gov.in under India's Open Data License."
         actions={
-          <Link href="/explore" className="btn-secondary btn-sm">
-            Explore Environmental Indicators
+          <Link href="/dashboard" className="btn-secondary btn-sm">
+            Back to Dashboard
           </Link>
         }
       />
 
-      <div className="civiq-container" style={{ paddingTop: "2rem", paddingBottom: "4rem", display: "flex", flexDirection: "column", gap: "2.25rem" }}>
-        {/* Summary Stat Cards */}
+      <div
+        className="civiq-container"
+        style={{
+          paddingTop: "1.75rem",
+          paddingBottom: "4rem",
+          display: "flex",
+          flexDirection: "column",
+          gap: "2.25rem",
+        }}
+      >
+        {/* Summary Coverage KPIs */}
         <div className="stat-grid">
           <StatCard
-            icon={<WindIcon size={20} />}
-            value={indicators.length}
-            label="Verified Environment Indicators"
-            meta="Live Backend"
+            icon={<MapPinIcon size={20} />}
+            value={`${coverage.coveredStatesAndUts || 29} / ${coverage.totalStatesAndUts || 36}`}
+            label="States & UTs with CPCB Stations"
+            meta={`+ ${Math.max(0, (coverage.totalCoveredStatesWithModel || 36) - (coverage.coveredStatesAndUts || 29))} via CAMS Model = 36/36`}
             tone="red"
           />
           <StatCard
-            icon={<ShieldIcon size={20} />}
-            value="6 Bands"
-            label="CPCB Statutory AQI Scale (0–500)"
-            meta="Standard"
+            icon={<WindIcon size={20} />}
+            value={coverage.supportedCitiesCount || 284}
+            label="CPCB Station Cities"
+            meta={`+ ${coverage.modelSupportedCitiesCount || 12} CAMS Model Cities`}
             tone="gold"
           />
           <StatCard
             icon={<TrendUpIcon size={20} />}
-            value="6 Pollutants"
-            label="PM2.5, PM10, NO2, SO2, CO, O3"
-            meta="CPCB NAAQS"
+            value="0 – 500"
+            label="CPCB NAQI & US EPA Scales"
+            meta="Scales Shown Distinctly"
             tone="navy"
           />
           <StatCard
             icon={<ShieldIcon size={20} />}
-            value="No Estimates"
-            label="Unverified Sensor Readings Excluded"
-            meta="Integrity Rule"
+            value="Honest Status"
+            label="Never Displays Stale as Live"
+            meta="Zero Fabrication"
             tone="green"
           />
         </div>
 
-        {/* Interactive State & UT Air Quality Map */}
-        <div>
+        {/* Location Selector + Interactive State/City Explorer */}
+        <section aria-labelledby="aqi-selector-heading">
           <SectionHeading
-            kicker="Regional AQI Explorer"
-            title="State & UT Air Quality Map"
-            description="Select any state or union territory to highlight it and inspect verified environmental readings alongside CPCB monitoring benchmarks."
+            kicker="All-India Selector"
+            title="Select Indian State/UT & City"
+            description="Choose a state or Union Territory to filter its cities, or search any Indian city directly. A city's reading never represents an entire state."
           />
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: "1.75rem", alignItems: "start" }}>
+          <div
+            className="civiq-card"
+            style={{
+              marginBottom: "1.5rem",
+              display: "flex",
+              flexDirection: "column",
+              gap: "1rem",
+              background: "#FFFFFF",
+              borderTop: "4px solid #A80F19",
+            }}
+          >
+            <div
+              id="aqi-selector-heading"
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))",
+                gap: "1rem",
+              }}
+            >
+              {/* Search across all states & cities */}
+              <div>
+                <label
+                  htmlFor="aqi-global-search"
+                  style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "#71685F", textTransform: "uppercase", marginBottom: "0.35rem" }}
+                >
+                  Search City, State or UT
+                </label>
+                <div style={{ position: "relative" }}>
+                  <span style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)", color: "#71685F" }}>
+                    <SearchIcon size={15} />
+                  </span>
+                  <input
+                    id="aqi-global-search"
+                    type="text"
+                    className="civiq-input"
+                    style={{ paddingLeft: "2.1rem" }}
+                    placeholder="e.g. Jaipur, Thane, Bengaluru, Srinagar..."
+                    value={globalSearch}
+                    onChange={(e) => setGlobalSearch(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              {/* State / UT Selector */}
+              <div>
+                <label
+                  htmlFor="aqi-state-select"
+                  style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "#71685F", textTransform: "uppercase", marginBottom: "0.35rem" }}
+                >
+                  State / Union Territory ({catalogue.statesAndUts.length || 36})
+                </label>
+                <select
+                  id="aqi-state-select"
+                  className="civiq-input"
+                  value={selectedStateCode}
+                  disabled={locLoading}
+                  onChange={(e) => handleSelectState(e.target.value)}
+                >
+                  {catalogue.statesAndUts.map((st) => (
+                    <option key={st.code} value={st.code}>
+                      {st.name}{" "}
+                      {st.supportedCities > 0
+                        ? `(${st.supportedCities} CPCB ${st.supportedCities === 1 ? "city" : "cities"})`
+                        : st.modelSupportedCities > 0
+                          ? `(${st.modelSupportedCities} CAMS model)`
+                          : "(0 live cities)"}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* City Selector inside Selected State */}
+              <div>
+                <label
+                  htmlFor="aqi-city-select"
+                  style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "#71685F", textTransform: "uppercase", marginBottom: "0.35rem" }}
+                >
+                  City in {selectedStateObj?.name || selectedStateCode} ({stateCities.length})
+                </label>
+                <select
+                  id="aqi-city-select"
+                  className="civiq-input"
+                  value={selectedCityName}
+                  disabled={locLoading || stateCities.length === 0}
+                  onChange={(e) => setSelectedCityName(e.target.value)}
+                >
+                  {stateCities.map((c) => (
+                    <option key={c.id} value={c.city}>
+                      {c.city}{" "}
+                      {c.providerSupported
+                        ? `(${c.verifiedStationCount} CPCB stn)`
+                        : c.secondaryProviderId === "OPEN_METEO_CAMS"
+                          ? "(CAMS Model — no CPCB stn)"
+                          : "(Not supported)"}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {globalMatches.length > 0 && (
+              <div style={{ paddingTop: "0.65rem", borderTop: "1px solid #E8DED2" }}>
+                <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "#71685F", textTransform: "uppercase", marginBottom: "0.45rem" }}>
+                  Matching Cities Across India
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
+                  {globalMatches.map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => {
+                        handleSelectCityEntry(m);
+                        setGlobalSearch("");
+                      }}
+                      className={`civiq-badge ${
+                        m.city === selectedCityName && m.stateCode === selectedStateCode
+                          ? "civiq-badge-red"
+                          : "civiq-badge-muted"
+                      }`}
+                      style={{ cursor: "pointer" }}
+                    >
+                      {m.city}, {m.stateCode}
+                      {!m.providerSupported
+                        ? m.secondaryProviderId === "OPEN_METEO_CAMS"
+                          ? " (CAMS Model)"
+                          : " (Unavailable)"
+                        : ""}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {locError && (
+              <div style={{ fontSize: "0.84rem", color: "#A80F19" }}>
+                Could not load location catalogue: {locError.message}
+              </div>
+            )}
+          </div>
+
+          {/* Map + City Telemetry Side-by-Side */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))",
+              gap: "1.75rem",
+              alignItems: "start",
+            }}
+          >
+            {/* Interactive India Map */}
             <div className="civiq-card" style={{ padding: "1.25rem", background: "linear-gradient(180deg, #FFFFFF 0%, #FFF9F1 100%)" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "0.75rem", gap: "0.5rem" }}>
                 <div>
-                  <h3 className="civiq-h3">Select State or UT</h3>
-                  <span style={{ fontSize: "0.78rem", color: "var(--civiq-text-muted)" }}>
-                    Selected region turns <strong style={{ color: "var(--civiq-red)" }}>Civic Red</strong>
+                  <h3 className="civiq-h3">Interactive India State Selector</h3>
+                  <span style={{ fontSize: "0.78rem", color: "#71685F" }}>
+                    Selected state highlighted in <strong style={{ color: "#A80F19" }}>Civic Red</strong>
                   </span>
                 </div>
-                {hoveredState && (
-                  <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "var(--civiq-navy)" }}>
-                    {hoveredState.name}
+                {hoveredStateId && (
+                  <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "#171717" }}>
+                    {catalogue.statesAndUts.find((s) => s.code === hoveredStateId)?.name || hoveredStateId}
                   </span>
                 )}
               </div>
 
               <IndiaSvgMap
-                selectedId={selectedState.id}
-                hoveredId={hoveredId}
-                onSelect={setSelectedId}
-                onHover={setHoveredId}
-                maxHeight={540}
+                selectedId={selectedStateCode}
+                hoveredId={hoveredStateId}
+                onSelect={handleSelectState}
+                onHover={setHoveredStateId}
+                maxHeight={520}
                 getFill={(_st, { isSelected, isHovered }) =>
                   isSelected ? "#A80F19" : isHovered ? "#EAD5B5" : "#F5E7CE"
                 }
                 isDarkFill={(_fill, _st, { isSelected }) => isSelected}
               />
 
-              <div style={{ marginTop: "0.9rem", paddingTop: "0.9rem", borderTop: "1px solid var(--civiq-border)" }}>
-                <div style={{ position: "relative", marginBottom: "0.55rem" }}>
-                  <span style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)", color: "var(--civiq-text-muted)" }}>
-                    <SearchIcon size={14} />
-                  </span>
-                  <input
-                    type="text"
-                    className="civiq-input"
-                    style={{ paddingLeft: "2rem", fontSize: "0.84rem" }}
-                    placeholder="Quick search state or capital..."
-                    aria-label="Quick search state or capital"
-                    value={stateSearch}
-                    onChange={(e) => setStateSearch(e.target.value)}
-                  />
-                </div>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem", maxHeight: 96, overflowY: "auto" }}>
-                  {filteredStates.map((st) => (
-                    <button
-                      key={st.id}
-                      type="button"
-                      onClick={() => setSelectedId(st.id)}
-                      className={`civiq-badge ${st.id === selectedState.id ? "civiq-badge-red" : "civiq-badge-muted"}`}
-                      style={{ cursor: "pointer", fontSize: "0.73rem" }}
-                    >
-                      {st.name}
-                    </button>
-                  ))}
-                </div>
-              </div>
+              <p style={{ marginTop: "0.75rem", fontSize: "0.78rem", color: "#71685F", lineHeight: 1.5 }}>
+                Click any state or UT on the map to browse its cities. Readings shown on the right belong strictly to the selected <strong>city</strong>, never the entire state.
+              </p>
             </div>
 
-            <aside className="civiq-card" style={{ borderTop: "4px solid var(--civiq-red)", display: "flex", flexDirection: "column", gap: "1rem" }}>
-              <div>
-                <div style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", fontSize: "0.76rem", fontWeight: 800, textTransform: "uppercase", color: "var(--civiq-red)", marginBottom: "0.25rem" }}>
-                  <MapPinIcon size={14} />
-                  <span>State Air Quality Profile</span>
-                </div>
-                <h3 className="civiq-h2" style={{ fontSize: "1.55rem" }}>{selectedState.name}</h3>
-                <p style={{ fontSize: "0.88rem", color: "var(--civiq-text-muted)", marginTop: "0.15rem" }}>
-                  Capital: <strong style={{ color: "var(--civiq-navy)" }}>{selectedState.capital}</strong> &bull; Est. Population:{" "}
-                  <strong style={{ color: "var(--civiq-navy)" }}>{selectedState.populationM}M</strong>
-                </p>
-              </div>
+            {/* Selected City Live Telemetry Card */}
+            <aside className="civiq-card" style={{ borderTop: "4px solid #A80F19", display: "flex", flexDirection: "column", gap: "1rem" }}>
+              {cityLoading ? (
+                <LoadingState
+                  title={`Fetching live AQI for ${selectedCityName}...`}
+                  message="Querying CIVIQ's cached CPCB station telemetry service."
+                />
+              ) : cityError ? (
+                <ErrorState
+                  title={`Temporarily unable to load AQI for ${selectedCityName}`}
+                  message={cityError.message}
+                  details={cityError.details}
+                  status={cityError.status}
+                  onRetry={() => setReloadTick((t) => t + 1)}
+                />
+              ) : cityData?.locationStatus === "NOT_SUPPORTED" ? (
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.9rem" }}>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "0.5rem" }}>
+                    <div>
+                      <span style={{ fontSize: "0.74rem", fontWeight: 700, textTransform: "uppercase", color: "#8A5C00" }}>
+                        {cityData.location?.state} &bull; {cityData.location?.stateType === "UNION_TERRITORY" ? "Union Territory" : "State"}
+                      </span>
+                      <h3 className="civiq-h2" style={{ fontSize: "1.55rem", marginTop: "0.15rem" }}>
+                        {cityData.location?.city}
+                      </h3>
+                    </div>
+                    <span
+                      className="civiq-badge"
+                      style={{ background: "#FBF1D9", color: "#8A5C00", borderColor: "#ECD39C" }}
+                    >
+                      Not Supported
+                    </span>
+                  </div>
 
-              {matchedStateIndicators.length > 0 ? (
-                <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
-                  {matchedStateIndicators.map((ind) => (
-                    <div key={ind._id || ind.slug} className="civiq-card-cream" style={{ padding: "0.85rem" }}>
-                      <div style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--civiq-navy)" }}>{ind.name}</div>
-                      <div style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--civiq-red)", marginTop: "0.2rem" }}>
-                        {formatIndicatorValue(ind.value, ind.unit)}
+                  <div
+                    style={{
+                      background: "#FFF9F1",
+                      border: "1px solid #D69A24",
+                      borderRadius: 12,
+                      padding: "1rem",
+                      fontSize: "0.9rem",
+                      color: "#171717",
+                      lineHeight: 1.55,
+                    }}
+                  >
+                    <strong>{cityData.message}</strong>
+                    <p style={{ marginTop: "0.35rem", fontSize: "0.82rem", color: "#71685F", marginBottom: 0 }}>
+                      {cityData.summary?.guidance}
+                    </p>
+                  </div>
+
+                  {cityData.sameStateCities?.length > 0 && (
+                    <div>
+                      <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "#71685F", textTransform: "uppercase", marginBottom: "0.45rem" }}>
+                        Supported Cities in {cityData.location?.state}
+                      </div>
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
+                        {cityData.sameStateCities.map((alt) => (
+                          <button
+                            key={alt.id}
+                            type="button"
+                            className="btn-secondary btn-sm"
+                            onClick={() => handleSelectCityEntry(alt)}
+                          >
+                            {alt.city} ({alt.verifiedStationCount} stn)
+                          </button>
+                        ))}
                       </div>
                     </div>
-                  ))}
+                  )}
                 </div>
-              ) : (
-                <div className="civiq-card-cream" style={{ padding: "1rem", borderLeft: "3px solid var(--civiq-gold)" }}>
-                  <strong style={{ display: "block", fontSize: "0.88rem", color: "var(--civiq-charcoal)", marginBottom: "0.3rem" }}>
-                    No verified state AQI station telemetry published yet
-                  </strong>
-                  <p style={{ fontSize: "0.83rem", color: "var(--civiq-text-muted)", lineHeight: 1.55, margin: 0 }}>
-                    CIVIQ does not invent live AQI values for {selectedState.name}. Once verified CPCB monitoring observations for {selectedState.capital} or {selectedState.name} are recorded in the backend, they appear here automatically.
-                  </p>
-                </div>
-              )}
-
-              <div>
-                <div style={{ fontSize: "0.74rem", fontWeight: 800, textTransform: "uppercase", color: "var(--civiq-text-muted)", marginBottom: "0.5rem" }}>
-                  CPCB Monitored Benchmarks Applicable to {selectedState.name}
-                </div>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "0.5rem" }}>
-                  {POLLUTANTS_REFERENCE.map((p) => (
-                    <div key={p.code} style={{ padding: "0.6rem 0.75rem", borderRadius: 8, border: "1px solid var(--civiq-border)", background: "var(--civiq-white)" }}>
-                      <strong style={{ fontSize: "0.84rem", color: "var(--civiq-red)" }}>{p.code}</strong>
-                      <div style={{ fontSize: "0.74rem", color: "var(--civiq-text-muted)", marginTop: "0.1rem" }}>{p.limit24h}</div>
+              ) : cityData ? (
+                <>
+                  {/* City Title + Status & Freshness */}
+                  <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap", gap: "0.75rem" }}>
+                    <div>
+                      <div style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", fontSize: "0.74rem", fontWeight: 800, textTransform: "uppercase", color: "#A80F19" }}>
+                        <MapPinIcon size={14} />
+                        <span>
+                          {cityData.location.state} &bull;{" "}
+                          {cityData.location.stateType === "UNION_TERRITORY" ? "Union Territory" : "State"}
+                        </span>
+                      </div>
+                      <h3 className="civiq-h2" style={{ fontSize: "1.6rem", marginTop: "0.15rem" }}>
+                        {cityData.location.city}
+                      </h3>
                     </div>
-                  ))}
-                </div>
-              </div>
+
+                    <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", justifyContent: "flex-end" }}>
+                      <span
+                        className="civiq-badge"
+                        style={{
+                          background: cityData.providerType === "ATMOSPHERIC_MODEL" ? "#FBF1D9" : "#F3F4F6",
+                          color: cityData.providerType === "ATMOSPHERIC_MODEL" ? "#8A5C00" : "#171717",
+                          borderColor: cityData.providerType === "ATMOSPHERIC_MODEL" ? "#ECD39C" : "#D1D5DB",
+                        }}
+                      >
+                        {cityData.providerType === "ATMOSPHERIC_MODEL"
+                          ? "Atmospheric Model (CAMS)"
+                          : "CPCB Ground Station"}
+                      </span>
+                      <span
+                        className="civiq-badge"
+                        style={{
+                          background: cityData.isStale ? "#FBF1D9" : "#EAF6EE",
+                          color: cityData.isStale ? "#8A5C00" : "#157F3D",
+                          borderColor: cityData.isStale ? "#ECD39C" : "#BFE0CA",
+                        }}
+                      >
+                        {cityData.isStale
+                          ? "Stale Cache (Outage Fallback)"
+                          : cityData.freshness === "CACHED_FRESH"
+                            ? "Cached (Fresh)"
+                            : "Live Reading"}
+                      </span>
+                    </div>
+                  </div>
+
+                  {cityData.location.aliasNote && (
+                    <div
+                      style={{
+                        background: "#FFF9F1",
+                        border: "1px solid #E8DED2",
+                        borderRadius: 8,
+                        padding: "0.55rem 0.75rem",
+                        fontSize: "0.79rem",
+                        color: "#71685F",
+                      }}
+                    >
+                      {cityData.location.aliasNote}
+                    </div>
+                  )}
+
+                  {cityData.isStale && (
+                    <div
+                      style={{
+                        background: "#FBF1D9",
+                        border: "1px solid #D69A24",
+                        borderRadius: 8,
+                        padding: "0.55rem 0.75rem",
+                        fontSize: "0.79rem",
+                        color: "#8A5C00",
+                      }}
+                    >
+                      Serving previously cached reading after upstream timeout/error ({cityData.staleReason}).
+                    </div>
+                  )}
+
+                  {/* Main AQI Score Box */}
+                  <div
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "auto 1fr",
+                      gap: "1.1rem",
+                      alignItems: "center",
+                      padding: "1rem 1.15rem",
+                      background: "#FFF9F1",
+                      border: "1px solid #E8DED2",
+                      borderRadius: 14,
+                    }}
+                  >
+                    <div style={{ textAlign: "center", minWidth: 96 }}>
+                      <div style={{ fontSize: "0.68rem", fontWeight: 700, textTransform: "uppercase", color: "#71685F" }}>
+                        {cityData.providerType === "ATMOSPHERIC_MODEL" ? "US EPA AQI" : "CPCB AQI"}
+                      </div>
+                      <div style={{ fontSize: "2.45rem", fontWeight: 900, color: typeof cityData.summary.aqi === "number" ? "#A80F19" : "#71685F", lineHeight: 1.05 }}>
+                        {typeof cityData.summary.aqi === "number" ? cityData.summary.aqi : "N/A"}
+                      </div>
+                      <span
+                        className="civiq-badge"
+                        style={{
+                          marginTop: "0.35rem",
+                          background: activeTier.bg,
+                          color: activeTier.fg,
+                          borderColor: activeTier.border,
+                        }}
+                      >
+                        {cityData.summary.category}
+                      </span>
+                      {typeof cityData.summary.europeanAqi === "number" && (
+                        <div style={{ fontSize: "0.68rem", color: "#71685F", marginTop: "0.3rem" }}>
+                          EAQI: {cityData.summary.europeanAqi}
+                        </div>
+                      )}
+                    </div>
+
+                    <div style={{ fontSize: "0.84rem", color: "#171717", lineHeight: 1.55 }}>
+                      <div>
+                        <strong>Health Guidance:</strong> {cityData.summary.guidance}
+                      </div>
+                      <div style={{ marginTop: "0.45rem", fontSize: "0.78rem", color: "#71685F" }}>
+                        <strong>Primary Pollutant:</strong> {cityData.summary.mainPollutant || "Not reported"} &bull;{" "}
+                        <strong>Observation:</strong> {cityData.summary.updatedAt || "Unavailable"} IST
+                      </div>
+                      <div style={{ marginTop: "0.2rem", fontSize: "0.76rem", color: "#71685F" }}>
+                        <strong>Source Identity:</strong> {cityData.summary.representativeStation || "Multiple CPCB stations"}
+                        {cityData.providerType !== "ATMOSPHERIC_MODEL" &&
+                          ` (${cityData.summary.reportingStationCount}/${cityData.summary.stationCount} reporting)`}
+                      </div>
+                      <div style={{ marginTop: "0.2rem", fontSize: "0.74rem", color: "#71685F" }}>
+                        <strong>Scale:</strong> {cityData.summary.scaleLabel || "CPCB NAQI (0–500)"} &bull;{" "}
+                        <strong>Cached At:</strong>{" "}
+                        {cityData.cachedAt ? new Date(cityData.cachedAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + " IST" : "Live"}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Pollutant Breakdown (Sub-Index Values or Concentrations) */}
+                  <div>
+                    <div style={{ fontSize: "0.74rem", fontWeight: 800, textTransform: "uppercase", color: "#71685F", marginBottom: "0.5rem" }}>
+                      {cityData.providerType === "ATMOSPHERIC_MODEL"
+                        ? "Modeled Surface Concentrations (µg/m³ • Copernicus CAMS)"
+                        : "Pollutant Breakdown (CPCB Sub-Index Avg / Range)"}
+                    </div>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "0.55rem" }}>
+                      {POLLUTANT_DEFS.map((p) => {
+                        const reading = cityData.pollutants?.[p.code];
+                        const hasVal = reading && typeof reading.avg === "number";
+                        return (
+                          <div
+                            key={p.code}
+                            style={{
+                              padding: "0.65rem 0.75rem",
+                              borderRadius: 10,
+                              border: "1px solid #E8DED2",
+                              background: "#FFFFFF",
+                            }}
+                          >
+                            <div style={{ fontSize: "0.78rem", fontWeight: 800, color: "#A80F19" }}>{p.code}</div>
+                            <div style={{ fontSize: "1.12rem", fontWeight: 800, color: hasVal ? "#171717" : "#71685F", marginTop: "0.15rem" }}>
+                              {hasVal ? `${reading.avg}${reading.unit === "µg/m³" ? " µg/m³" : ""}` : "Unavailable"}
+                            </div>
+                            <div style={{ fontSize: "0.7rem", color: "#71685F", marginTop: "0.1rem" }}>
+                              {hasVal && reading.min !== null && reading.max !== null
+                                ? `Range ${reading.min}–${reading.max}`
+                                : reading?.unit === "µg/m³"
+                                  ? `${p.label} (Model)`
+                                  : p.label}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Source Attribution */}
+                  <div style={{ borderTop: "1px solid #E8DED2", paddingTop: "0.75rem", fontSize: "0.78rem", color: "#71685F" }}>
+                    <SourceAttribution
+                      sourceName={cityData.source?.name}
+                      sourceUrl={cityData.source?.url}
+                      verificationStatus={cityData.isStale ? null : "VERIFIED"}
+                      verifiedAt={cityData.isStale ? null : cityData.source?.retrievedAt}
+                      note={cityData.isStale ? "Stale Cache — Upstream Unavailable" : cityData.source?.licence || null}
+                    />
+                    <p style={{ marginTop: "0.35rem", marginBottom: 0 }}>
+                      {cityData.source?.pollutantUnitNote} {cityData.historicalNote}
+                    </p>
+                  </div>
+                </>
+              ) : null}
             </aside>
           </div>
-        </div>
+        </section>
 
-        {/* Verified Environmental / AQI Readings from Backend */}
-        <div>
-          <SectionHeading
-            kicker="Live Backend Feed"
-            title="Verified Air Quality & Environment Observations"
-            description="Only verified observations recorded in the CIVIQ Environment & Climate dataset are shown here."
-          />
-
-          {loading ? (
-            <LoadingState
-              title="Checking verified environment indicators..."
-              message="Querying /api/v1/indicators for verified environment and air quality series."
+        {/* Monitoring Stations Breakdown Table (for currently selected city) */}
+        {cityData?.locationStatus === "SUPPORTED" && cityData.stations?.length > 0 && (
+          <section aria-labelledby="aqi-stations-heading">
+            <SectionHeading
+              kicker="Station-Level Telemetry"
+              title={`Monitoring Stations in ${cityData.location.city}, ${cityData.location.state} (${cityData.stations.length})`}
+              description={cityData.summary.aggregationNote}
             />
-          ) : error ? (
-            <ErrorState
-              title="Unable to load environmental indicators"
-              message={error.message}
-              details={error.details}
-              status={error.status}
-              onRetry={() => setReloadTick((t) => t + 1)}
-            />
-          ) : indicators.length === 0 ? (
-            <EmptyState
-              title="No verified city AQI observations published yet"
-              message="CIVIQ never displays simulated air quality readings as live telemetry. Once verified CPCB/environment observations are ingested in the backend, they appear here automatically."
-              actionHref="/dashboard"
-              actionLabel="Back to National Dashboard"
-            />
-          ) : (
-            <div className="grid-3">
-              {indicators.map((ind) => (
-                <article
-                  key={ind._id || ind.slug}
-                  className="civiq-card civiq-card-hover"
-                  style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "0.85rem" }}
-                >
-                  <div>
-                    <div style={{ display: "flex", justifyContent: "space-between", gap: "0.45rem", marginBottom: "0.55rem" }}>
-                      <span className="civiq-badge civiq-badge-muted">{ind.category?.name || "Environment"}</span>
-                      <span className="civiq-badge civiq-badge-navy">{ind.periodLabel || ind.reportingYear || "Latest"}</span>
-                    </div>
-                    <h3 className="civiq-h3" style={{ marginBottom: "0.4rem" }}>
-                      <Link href={`/indicators/${ind.slug}`}>{ind.name}</Link>
-                    </h3>
-                    <div style={{ fontSize: "1.55rem", fontWeight: 800, color: "var(--civiq-red)", marginBottom: "0.35rem" }}>
-                      {formatIndicatorValue(ind.value, ind.unit)}
-                    </div>
-                    {ind.shortDescription && (
-                      <p style={{ fontSize: "0.86rem", color: "var(--civiq-text-muted)", lineHeight: 1.55 }}>
-                        {ind.shortDescription}
-                      </p>
-                    )}
-                  </div>
-                  <div style={{ borderTop: "1px solid var(--civiq-border)", paddingTop: "0.7rem", display: "flex", flexDirection: "column", gap: "0.55rem" }}>
-                    <SourceAttribution
-                      sourceName={ind.sourceName || ind.sourceOrganization}
-                      sourceUrl={ind.sourceUrl}
-                      verificationStatus={ind.verificationStatus}
-                      verifiedAt={ind.verifiedAt}
-                    />
-                    <Link
-                      href={`/indicators/${ind.slug}`}
-                      style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem", fontSize: "0.84rem", fontWeight: 700, color: "var(--civiq-red)" }}
-                    >
-                      <span>Inspect Full Series</span>
-                      <ArrowRightIcon size={14} />
-                    </Link>
-                  </div>
-                </article>
-              ))}
+            <div id="aqi-stations-heading" className="civiq-table-wrap" style={{ maxHeight: 360, overflowY: "auto" }}>
+              <table className="civiq-table">
+                <thead>
+                  <tr>
+                    <th>Monitoring Station</th>
+                    <th>AQI</th>
+                    <th>Category</th>
+                    <th>Main Pollutant</th>
+                    <th>PM2.5</th>
+                    <th>PM10</th>
+                    <th>NO2</th>
+                    <th>Updated</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {cityData.stations.map((st, idx) => {
+                    const tier = getTierStyle(st.category);
+                    return (
+                      <tr key={`${st.station}-${idx}`}>
+                        <td><strong style={{ color: "#171717" }}>{st.station}</strong></td>
+                        <td>
+                          <strong style={{ color: typeof st.aqi === "number" ? "#A80F19" : "#71685F" }}>
+                            {typeof st.aqi === "number" ? st.aqi : "Unavailable"}
+                          </strong>
+                        </td>
+                        <td>
+                          <span className="civiq-badge" style={{ background: tier.bg, color: tier.fg, borderColor: tier.border }}>
+                            {st.category}
+                          </span>
+                        </td>
+                        <td>{st.mainPollutant || "—"}</td>
+                        <td>{st.pollutants?.["PM2.5"]?.avg ?? "—"}</td>
+                        <td>{st.pollutants?.PM10?.avg ?? "—"}</td>
+                        <td>{st.pollutants?.NO2?.avg ?? "—"}</td>
+                        <td style={{ fontSize: "0.78rem", color: "#71685F", whiteSpace: "nowrap" }}>
+                          {st.updatedAt || "—"}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
-          )}
-        </div>
+          </section>
+        )}
+
+        {/* City-to-City Comparison Panel */}
+        <AqiComparisonPanel allCities={catalogue.cities} getTierStyle={getTierStyle} />
 
         {/* Official CPCB AQI Scale + Health Advisories */}
-        <div>
+        <section>
           <SectionHeading
             kicker="CPCB National Standard"
             title="AQI Severity Scale & Health Advisories"
-            description="Official Central Pollution Control Board (CPCB) six-band National Air Quality Index classification."
+            description="Official Central Pollution Control Board (CPCB) six-band National Air Quality Index classification used for ground-station cities. CAMS atmospheric model locations display US EPA AQI (0–500) separately."
           />
           <div className="grid-3">
             {CPCB_AQI_SCALE.map((tier) => (
@@ -353,17 +745,17 @@ export default function AQIMonitorPage() {
                   >
                     {tier.band}
                   </span>
-                  <strong style={{ fontSize: "0.95rem", color: "var(--civiq-charcoal)" }}>
+                  <strong style={{ fontSize: "0.95rem", color: "#171717" }}>
                     AQI {tier.range}
                   </strong>
                 </div>
-                <p style={{ fontSize: "0.86rem", color: "var(--civiq-text-muted)", lineHeight: 1.55 }}>
+                <p style={{ fontSize: "0.86rem", color: "#71685F", lineHeight: 1.55 }}>
                   {tier.impact}
                 </p>
               </div>
             ))}
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );

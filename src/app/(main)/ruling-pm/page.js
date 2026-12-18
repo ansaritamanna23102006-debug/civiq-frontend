@@ -1,23 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { ChartCard, PageHeader, SectionHeading } from "@/components/UI";
 import { DonutChart } from "@/components/Charts";
-import { ArrowRightIcon, ParliamentIcon, ShieldIcon, UsersIcon } from "@/components/Icons";
+import { ArrowRightIcon, ParliamentIcon } from "@/components/Icons";
+import CurrentRulingPartySection from "@/components/politics/CurrentRulingPartySection";
 import { CURRENT_GOVERNMENT } from "@/data/politicsData";
 
 export default function RulingGovernmentPage() {
-  const [cabinetSearch, setCabinetSearch] = useState("");
-  const { primeMinister, governmentFormation, oppositionLeadership, unionCabinet, lokSabhaComposition, rajyaSabhaComposition, previousPMs } =
+  const { primeMinister, governmentFormation, oppositionLeadership, lokSabhaComposition, rajyaSabhaComposition, previousPMs } =
     CURRENT_GOVERNMENT;
-
-  const filteredCabinet = unionCabinet.filter(
-    (m) =>
-      m.name.toLowerCase().includes(cabinetSearch.toLowerCase()) ||
-      m.portfolio.toLowerCase().includes(cabinetSearch.toLowerCase()) ||
-      m.party.toLowerCase().includes(cabinetSearch.toLowerCase())
-  );
 
   return (
     <div>
@@ -169,31 +162,8 @@ export default function RulingGovernmentPage() {
           </ChartCard>
         </div>
 
-        {/* Union Cabinet */}
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "1rem", marginBottom: "1.5rem" }}>
-          <SectionHeading kicker="Council of Ministers" title="Key Union Cabinet Portfolios" />
-          <input
-            type="text"
-            className="civiq-input"
-            style={{ maxWidth: 280 }}
-            placeholder="Filter minister or portfolio..."
-            value={cabinetSearch}
-            onChange={(e) => setCabinetSearch(e.target.value)}
-          />
-        </div>
-
-        <div className="grid-3" style={{ marginBottom: "3rem" }}>
-          {filteredCabinet.map((m) => (
-            <div key={m.name} className="civiq-card" style={{ padding: "1.15rem" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.4rem" }}>
-                <span className="civiq-badge civiq-badge-navy">{m.party}</span>
-                <ShieldIcon size={16} />
-              </div>
-              <h3 className="civiq-h3" style={{ fontSize: "1.05rem" }}>{m.name}</h3>
-              <p style={{ fontSize: "0.85rem", color: "var(--civiq-text-muted)", marginTop: "0.2rem" }}>{m.portfolio}</p>
-            </div>
-          ))}
-        </div>
+        {/* Current Ruling Party & Full Council of Ministers (from CRP.pdf as on 30.11.2026) */}
+        <CurrentRulingPartySection compact />
 
         {/* Previous Prime Ministers */}
         <SectionHeading

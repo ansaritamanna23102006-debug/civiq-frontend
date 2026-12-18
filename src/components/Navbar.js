@@ -8,7 +8,6 @@ import { RoleGuard } from "./ProtectedRoute";
 import { useAuth } from "@/context/AuthContext";
 
 const NAV_LINKS = [
-  { href: "/explore", label: "Explore" },
   { href: "/fact-check", label: "Fact Check" },
   { href: "/comparison", label: "Comparison" },
   { href: "/scanner", label: "Scanner" },

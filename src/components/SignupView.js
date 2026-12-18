@@ -11,7 +11,7 @@ import { validateEmail, validateFullName, validatePassword } from "@/lib/authVal
 
 export default function SignupView() {
   const router = useRouter();
-  const { isAuthenticated, isLoading, register } = useAuth();
+  const { isAuthenticated, isLoading, register, login } = useAuth();
 
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -28,7 +28,7 @@ export default function SignupView() {
 
   useEffect(() => {
     if (!isLoading && isAuthenticated) {
-      router.replace("/profile");
+      router.replace("/dashboard");
     }
   }, [isAuthenticated, isLoading, router]);
 
@@ -66,10 +66,16 @@ export default function SignupView() {
     setSubmitting(true);
     try {
       const res = await register({ fullName, email, password, confirmPassword });
-      const created = res?.user || { fullName: fullName.trim(), email: email.trim().toLowerCase() };
-      setRegisteredUser(created);
-      setPassword("");
-      setConfirmPassword("");
+      try {
+        await login({ email, password, remember: true });
+        router.replace("/dashboard");
+        return;
+      } catch {
+        const created = res?.user || { fullName: fullName.trim(), email: email.trim().toLowerCase() };
+        setRegisteredUser(created);
+        setPassword("");
+        setConfirmPassword("");
+      }
     } catch (err) {
       setError(err?.message || "Registration failed. Please check your details.");
       setErrorDetails(err?.details || null);

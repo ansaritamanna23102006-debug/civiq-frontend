@@ -10,7 +10,7 @@ const CATEGORIES = [
   { title: "Economy", desc: "Growth and prices", href: "/dashboard", protected: true },
   { title: "Governance", desc: "Laws and delivery", href: "/constitution", protected: true },
   { title: "Infrastructure", desc: "Public works", href: "/map", protected: true },
-  { title: "Demographics", desc: "People and states", href: "/explore" },
+  { title: "Demographics", desc: "People and states", href: "/dashboard", protected: true },
   { title: "Air quality", desc: "City and AQI", href: "/aqi", protected: true },
 ];
 
@@ -76,7 +76,6 @@ export default function LandingPage() {
               </Link>
 
               <nav className="l-nav-links" aria-label="Primary navigation">
-                <Link href="/explore">Explore</Link>
                 <Link href="/fact-check">Fact Check</Link>
                 <Link href="/comparison">Comparison</Link>
                 <Link href="/scanner">Scanner</Link>
@@ -218,7 +217,6 @@ export default function LandingPage() {
           <div className="l-footer-col">
             <h3>Quick links</h3>
             <ul>
-              <li><Link href="/explore">Explore</Link></li>
               <li><Link href="/fact-check">Fact Check</Link></li>
               <li><Link href="/comparison">Comparison</Link></li>
               <li><Link href="/scanner">Scanner</Link></li>

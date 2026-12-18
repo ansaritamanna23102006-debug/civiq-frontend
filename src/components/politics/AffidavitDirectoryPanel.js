@@ -10,7 +10,7 @@ import {
 } from "@/components/DataStates";
 import { CloseIcon, SearchIcon, ShieldIcon } from "@/components/Icons";
 import { SectionHeading } from "@/components/UI";
-import { formatCivicDate } from "@/services/indicatorService";
+import { formatCivicDate } from "@/lib/formatters";
 import {
   fetchLokSabhaMpProfile,
   fetchLokSabhaMps,

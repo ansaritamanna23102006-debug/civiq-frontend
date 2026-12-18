@@ -7,7 +7,7 @@ import { ArrowRightIcon, CheckCircleIcon } from "@/components/Icons";
 import { EyeIcon, LockOutlineIcon, MailOutlineIcon } from "@/components/AuthSplitScene";
 import { ErrorState, LoadingState } from "@/components/DataStates";
 import { useAuth } from "@/context/AuthContext";
-import { sanitizeNextPath, validateEmail, validatePassword } from "@/lib/authValidation";
+import { validateEmail, validatePassword } from "@/lib/authValidation";
 
 function GoogleLogoIcon() {
   return (
@@ -41,12 +41,10 @@ export default function LoginPage() {
   const [errorStatus, setErrorStatus] = useState(null);
   const [notice, setNotice] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [nextPath, setNextPath] = useState("/explore");
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
-    setNextPath(sanitizeNextPath(params.get("next"), "/explore"));
     if (params.get("registered") === "1") {
       setNotice("Account registered. Sign in with your email and password.");
     } else if (params.get("passwordChanged") === "1") {
@@ -56,9 +54,9 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (!isLoading && isAuthenticated) {
-      router.replace(nextPath);
+      router.replace("/dashboard");
     }
-  }, [isAuthenticated, isLoading, nextPath, router]);
+  }, [isAuthenticated, isLoading, router]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -81,7 +79,7 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       await login({ email, password, remember });
-      router.replace(nextPath);
+      router.replace("/dashboard");
     } catch (err) {
       setError(err?.message || "Unable to sign in. Please verify your credentials.");
       setErrorDetails(err?.details || null);

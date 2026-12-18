@@ -19,15 +19,6 @@ export const ROUTE_CONTEXT_MAP = {
       "Which sectors currently have verified observations on CIVIQ?",
     ],
   },
-  "/explore": {
-    module: "dashboard",
-    label: "Explore Indicators",
-    suggestions: [
-      "What verified economic and social indicators are on CIVIQ?",
-      "How does CIVIQ classify live vs estimate vs historical data?",
-      "Where can I inspect healthcare and education trends?",
-    ],
-  },
   "/constitution": {
     module: "constitution",
     label: "Constitution & Rights",
@@ -163,27 +154,12 @@ export const ROUTE_CONTEXT_MAP = {
       "Summarize ISRO milestones documented on CIVIQ.",
     ],
   },
-  "/news": {
-    module: "news",
-    label: "Verified News & Briefings",
-    suggestions: [
-      "Summarize recent verified news briefings on CIVIQ.",
-      "How can I filter verified briefings by state or category?",
-      "How does CIVIQ separate news facts from opinion?",
-    ],
-  },
 };
 
 export function resolvePageContext(pathname = "/") {
   const clean = (pathname || "/").split("?")[0].split("#")[0] || "/";
   if (ROUTE_CONTEXT_MAP[clean]) {
     return { currentPage: clean, ...ROUTE_CONTEXT_MAP[clean] };
-  }
-  if (clean.startsWith("/news/")) {
-    return { currentPage: clean, ...ROUTE_CONTEXT_MAP["/news"] };
-  }
-  if (clean.startsWith("/indicators/")) {
-    return { currentPage: clean, ...ROUTE_CONTEXT_MAP["/explore"] };
   }
   return { currentPage: clean, ...ROUTE_CONTEXT_MAP["/"] };
 }

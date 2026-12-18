@@ -9,7 +9,7 @@ import {
 } from "@/components/DataStates";
 import { SearchIcon } from "@/components/Icons";
 import { SectionHeading, StatCard } from "@/components/UI";
-import { formatCivicDate } from "@/services/indicatorService";
+import { formatCivicDate } from "@/lib/formatters";
 import {
   fetchMpladsMps,
   fetchMpladsWorks,

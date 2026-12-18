@@ -22,15 +22,13 @@ import {
 import { PageHeader, SectionHeading, StatCard } from "@/components/UI";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import {
+  fetchDashboardHighlights,
   fetchDashboardOverview,
   fetchDashboardStates,
   fetchDashboardSummary,
   fetchDashboardTrends,
 } from "@/services/dashboardService";
-import {
-  fetchIndicators,
-  formatIndicatorValue,
-} from "@/services/indicatorService";
+import { formatIndicatorValue } from "@/lib/formatters";
 
 const TREND_BADGE_MAP = {
   INCREASING: { className: "civiq-badge-green", label: "Increasing" },
@@ -65,19 +63,19 @@ function DashboardContent() {
     setLoading(true);
     setError(null);
     try {
-      const [overviewRes, summaryRes, trendsRes, statesRes, indicatorsRes] = await Promise.all([
+      const [overviewRes, summaryRes, trendsRes, statesRes, highlightsRes] = await Promise.all([
         fetchDashboardOverview({ signal }),
         fetchDashboardSummary({ signal }),
         fetchDashboardTrends({ signal }),
         fetchDashboardStates({ signal }),
-        fetchIndicators({ limit: 50 }, { signal }),
+        fetchDashboardHighlights({ signal }),
       ]);
 
       setOverview(overviewRes || {});
       setSummary(summaryRes || {});
       setTrends(Array.isArray(trendsRes?.trends) ? trendsRes.trends : []);
       setStates(Array.isArray(statesRes?.states) ? statesRes.states : []);
-      setIndicators(Array.isArray(indicatorsRes?.indicators) ? indicatorsRes.indicators : []);
+      setIndicators(Array.isArray(highlightsRes?.highlights) ? highlightsRes.highlights : []);
     } catch (err) {
       if (signal?.aborted || err?.name === "AbortError" || err?.code === "ABORTED") return;
       setError(err);
@@ -157,16 +155,6 @@ function DashboardContent() {
           </>
         }
         description="Explore verified national development statistics, domain coverage, historical observation trends, and state-level data availability backed by transparent primary sources."
-        actions={
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
-            <Link href="/explore" className="btn-primary btn-sm">
-              Explore All Indicators
-            </Link>
-            <Link href="/news" className="btn-secondary btn-sm">
-              Latest Verified News
-            </Link>
-          </div>
-        }
       />
 
       <section className="civiq-section-sm">
@@ -273,8 +261,6 @@ function DashboardContent() {
                   kicker="Verified Statistics"
                   title="Published National Indicators"
                   description="Only admin-verified, source-attributed national indicators are displayed. Unverified or missing periods are never estimated."
-                  actionHref="/explore"
-                  actionLabel="Open Indicator Directory"
                 />
 
                 {featuredIndicators.length === 0 ? (
@@ -285,8 +271,6 @@ function DashboardContent() {
                         ? "The backend currently has zero verified indicator observations published. Once indicators are verified in the CIVIQ backend, they appear here automatically."
                         : "This domain does not yet have verified indicator observations in the database."
                     }
-                    actionHref={selectedCategory === "all" ? "/explore" : undefined}
-                    actionLabel={selectedCategory === "all" ? "Explore Categories" : undefined}
                     onAction={selectedCategory !== "all" ? () => setSelectedCategory("all") : undefined}
                   />
                 ) : (
@@ -312,10 +296,8 @@ function DashboardContent() {
                               </span>
                             </div>
 
-                            <h3 className="civiq-h3" style={{ fontSize: "1.06rem", marginBottom: "0.45rem" }}>
-                              <Link href={`/indicators/${ind.slug}`} style={{ color: "var(--civiq-navy)" }}>
-                                {ind.name}
-                              </Link>
+                            <h3 className="civiq-h3" style={{ fontSize: "1.06rem", marginBottom: "0.45rem", color: "var(--civiq-navy)" }}>
+                              {ind.name}
                             </h3>
 
                             <div style={{ fontSize: "1.65rem", fontWeight: 800, color: "var(--civiq-red)", lineHeight: 1.15, marginBottom: "0.35rem" }}>
@@ -341,20 +323,6 @@ function DashboardContent() {
                               verificationStatus={ind.verificationStatus}
                               verifiedAt={ind.verifiedAt}
                             />
-                            <Link
-                              href={`/indicators/${ind.slug}`}
-                              style={{
-                                display: "inline-flex",
-                                alignItems: "center",
-                                gap: "0.35rem",
-                                fontSize: "0.84rem",
-                                fontWeight: 700,
-                                color: "var(--civiq-red)",
-                              }}
-                            >
-                              <span>View history & state comparison</span>
-                              <ArrowRightIcon size={14} />
-                            </Link>
                           </div>
                         </article>
                       );
@@ -405,14 +373,6 @@ function DashboardContent() {
                             <span className="civiq-badge civiq-badge-muted" style={{ fontSize: "0.72rem" }}>
                               {ind.category?.name || "National Indicator"}
                             </span>
-                            {ind.slug && (
-                              <Link
-                                href={`/indicators/${ind.slug}`}
-                                style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--civiq-red)" }}
-                              >
-                                Full indicator details &rarr;
-                              </Link>
-                            )}
                           </div>
                           <div className="civiq-card" style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
                             <div>
@@ -496,13 +456,7 @@ function DashboardContent() {
                         >
                           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
                             <strong style={{ fontSize: "0.9rem", color: "var(--civiq-navy)" }}>
-                              {obs.indicator?.slug ? (
-                                <Link href={`/indicators/${obs.indicator.slug}`}>
-                                  {obs.indicator.name}
-                                </Link>
-                              ) : (
-                                "Verified Observation"
-                              )}
+                              {obs.indicator?.name || "Verified Observation"}
                             </strong>
                             <span style={{ fontWeight: 800, color: "var(--civiq-red)", fontSize: "0.9rem" }}>
                               {formatIndicatorValue(obs.value, obs.unit || obs.indicator?.unit)}

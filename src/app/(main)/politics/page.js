@@ -5,6 +5,7 @@ import Link from "next/link";
 import { PageHeader, SectionHeading } from "@/components/UI";
 import { ArrowRightIcon, CloseIcon, ParliamentIcon, SearchIcon } from "@/components/Icons";
 import AffidavitDirectoryPanel from "@/components/politics/AffidavitDirectoryPanel";
+import CurrentRulingPartySection from "@/components/politics/CurrentRulingPartySection";
 import MpladsTrackerPanel from "@/components/politics/MpladsTrackerPanel";
 import { ELECTION_HISTORY, POLITICAL_PARTIES } from "@/data/politicsData";
 
@@ -84,6 +85,8 @@ export default function PoliticsPage() {
 
         {activeTab === "parties" && (
           <>
+            <CurrentRulingPartySection compact />
+
             {/* Parliament & Alliances Summary */}
         <div className="grid-3" style={{ marginBottom: "2.5rem" }}>
           <div className="civiq-card">
@@ -270,6 +273,28 @@ export default function PoliticsPage() {
             <p style={{ fontSize: "0.94rem", color: "var(--civiq-text)", lineHeight: 1.65, marginBottom: "1rem" }}>
               {selectedParty.overview}
             </p>
+
+            {selectedParty.rulingContext && (
+              <div
+                style={{
+                  background: "#FFF9F1",
+                  border: "1px solid #D69A24",
+                  borderRadius: 10,
+                  padding: "0.75rem 0.9rem",
+                  marginBottom: "1rem",
+                  fontSize: "0.82rem",
+                  color: "#171717",
+                  lineHeight: 1.5,
+                }}
+              >
+                <strong style={{ color: "#A80F19", display: "block", marginBottom: "0.2rem" }}>
+                  Current Ruling Party Record (As on {selectedParty.rulingContext.displayDate})
+                </strong>
+                {selectedParty.rulingContext.attributionNotice} Associated Union Council of
+                Ministers roster: {selectedParty.rulingContext.councilCount} portfolio holders in{" "}
+                <strong>{selectedParty.rulingContext.documentFile}</strong>.
+              </div>
+            )}
 
             <div className="grid-2" style={{ gap: "0.75rem", marginBottom: "1.25rem" }}>
               <div className="civiq-card-cream" style={{ padding: "0.85rem" }}>

@@ -7,14 +7,12 @@ import {
   AwardIcon,
   BookOpenIcon,
   CloseIcon,
-  CompassIcon,
   FileTextIcon,
   GlobeIcon,
   HelpCircleIcon,
   HistoryIcon,
   MapPinIcon,
   MenuIcon,
-  NewspaperIcon,
   ParliamentIcon,
   ScalesIcon,
   SearchIcon,
@@ -54,11 +52,6 @@ const SIDEBAR_MODULES = [
   { href: "/faq", label: "FAQ", match: ["/faq", "/assistant"], icon: HelpCircleIcon },
 ];
 
-const SIDEBAR_FEEDS = [
-  { href: "/news", label: "News & Briefings", match: ["/news"], icon: NewspaperIcon },
-  { href: "/explore", label: "Explore Indicators", match: ["/explore", "/indicators"], icon: CompassIcon },
-];
-
 const BREADCRUMB_MAP = [
   { prefix: "/dashboard", section: "Dashboard", title: "National Civic Intelligence" },
   { prefix: "/constitution-book", section: "Constitution", title: "Interactive Reading View" },
@@ -75,9 +68,6 @@ const BREADCRUMB_MAP = [
   { prefix: "/politics", section: "Politics", title: "Parties & Parliament" },
   { prefix: "/ruling-pm", section: "Governance", title: "Current Union Government" },
   { prefix: "/faq", section: "Support & Help", title: "Frequently Asked Questions" },
-  { prefix: "/news", section: "Briefings", title: "News & Current Affairs" },
-  { prefix: "/explore", section: "Explorer", title: "Development Indicators" },
-  { prefix: "/indicators", section: "Explorer", title: "Indicator Details" },
   { prefix: "/profile", section: "Account", title: "Citizen Profile" },
 ];
 
@@ -198,38 +188,6 @@ function SidebarBody({ pathname, onNavigate, onCloseDrawer }) {
           );
         })}
 
-        <div
-          style={{
-            marginTop: "0.75rem",
-            padding: "0.55rem 0.78rem 0.25rem",
-            fontSize: "0.68rem",
-            fontWeight: 700,
-            textTransform: "uppercase",
-            letterSpacing: "0.06em",
-            color: "var(--civiq-text-muted)",
-            borderTop: "1px solid var(--civiq-border)",
-          }}
-        >
-          Verified Feeds
-        </div>
-
-        {SIDEBAR_FEEDS.map((item) => {
-          const active = isNavActive(pathname, item.match);
-          const Icon = item.icon;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={onNavigate}
-              className={`civiq-sidebar-link ${active ? "active" : ""}`}
-            >
-              <span className="civiq-sidebar-icon" aria-hidden="true">
-                <Icon size={16} />
-              </span>
-              <span>{item.label}</span>
-            </Link>
-          );
-        })}
       </nav>
     </div>
   );
@@ -273,8 +231,7 @@ export default function AppShell({ children }) {
     else if (q.includes("aqi") || q.includes("air") || q.includes("pollution")) router.push("/aqi");
     else if (q.includes("party") || q.includes("compare")) router.push("/comparison");
     else if (q.includes("faq") || q.includes("question")) router.push("/faq");
-    else if (q.includes("news")) router.push("/news");
-    else router.push("/explore");
+    else router.push("/dashboard");
   };
 
   const showAuthed = mounted && !isLoading && isAuthenticated && Boolean(user);
