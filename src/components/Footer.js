@@ -33,16 +33,36 @@ export default function Footer() {
             }}
             aria-label="CIVIQ home"
           >
+<<<<<<< Updated upstream
+            <span
+              aria-hidden="true"
+              style={{
+                width: 24,
+                height: 24,
+                borderRadius: 6,
+                backgroundColor: "var(--civiq-red)",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <span style={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: "#FFFFFF" }} />
+            </span>
+            <span style={{ fontFamily: '"Poppins", "Inter", sans-serif', fontSize: "1.05rem", letterSpacing: "0.02em" }}>
+              CIVIQ
+            </span>
+=======
             <img
               src="/images/civiq-logo.png"
               alt="CIVIQ — Understand India. Decide Better."
               style={{ height: 42, width: "auto", objectFit: "contain", display: "block" }}
             />
-          </Link>
-          <p style={{ marginTop: "0.6rem", fontSize: "0.86rem", color: "rgba(255, 255, 255, 0.72)" }}>
-            Facts. Evidence. Transparency.
-          </p>
-        </div>
+>>>>>>> Stashed changes
+          </Link >
+    <p style={{ marginTop: "0.6rem", fontSize: "0.86rem", color: "rgba(255, 255, 255, 0.72)" }}>
+      Facts. Evidence. Transparency.
+    </p>
+        </div >
 
         <div>
           <h3 style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--civiq-gold)", marginBottom: "0.75rem" }}>Quick links</h3>
@@ -62,28 +82,28 @@ export default function Footer() {
             <li><Link href="/login">Login</Link></li>
           </ul>
         </div>
-      </div>
+      </div >
 
-      <div
-        style={{
-          maxWidth: 1160,
-          margin: "0 auto",
-          padding: "1.35rem 1.5rem 0",
-          display: "flex",
-          flexWrap: "wrap",
-          justifyContent: "space-between",
-          alignItems: "center",
-          gap: "1rem",
-          fontSize: "0.8rem",
-          color: "rgba(255, 255, 255, 0.65)",
-        }}
-      >
-        <p>&copy; 2026 CIVIQ. All rights reserved.</p>
-        <div style={{ display: "flex", gap: "1.25rem" }}>
-          <Link href="/about">Privacy Policy</Link>
-          <Link href="/faq">Terms of Use</Link>
-        </div>
+    <div
+      style={{
+        maxWidth: 1160,
+        margin: "0 auto",
+        padding: "1.35rem 1.5rem 0",
+        display: "flex",
+        flexWrap: "wrap",
+        justifyContent: "space-between",
+        alignItems: "center",
+        gap: "1rem",
+        fontSize: "0.8rem",
+        color: "rgba(255, 255, 255, 0.65)",
+      }}
+    >
+      <p>&copy; 2026 CIVIQ. All rights reserved.</p>
+      <div style={{ display: "flex", gap: "1.25rem" }}>
+        <Link href="/about">Privacy Policy</Link>
+        <Link href="/faq">Terms of Use</Link>
       </div>
-    </footer>
+    </div>
+    </footer >
   );
 }

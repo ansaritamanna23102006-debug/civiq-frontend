@@ -73,12 +73,32 @@ export default function Navbar() {
           }}
           aria-label="CIVIQ home"
         >
+<<<<<<< Updated upstream
+          <span
+            aria-hidden="true"
+            style={{
+              width: 24,
+              height: 24,
+              borderRadius: 6,
+              backgroundColor: "#D7141E",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <span style={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: "#FFFFFF" }} />
+          </span>
+          <span style={{ fontFamily: '"Poppins", "Inter", sans-serif', fontSize: "1.05rem", letterSpacing: "0.02em" }}>
+            CIVIQ
+          </span>
+=======
           <img
             src="/images/civiq-logo.png"
             alt="CIVIQ — Understand India. Decide Better."
             style={{ height: 42, width: "auto", objectFit: "contain", display: "block" }}
           />
-        </Link>
+>>>>>>> Stashed changes
+        </Link >
 
         <nav className="navbar-links" aria-label="Primary navigation" style={{ gap: "1.5rem" }}>
           {NAV_LINKS.map((item) => {
@@ -205,80 +225,81 @@ export default function Navbar() {
             {mobileOpen ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
           </button>
         </div>
-      </div>
+      </div >
 
-      {mobileOpen && (
-        <div
-          style={{
-            backgroundColor: "#FFFAF3",
-            borderTop: "1px solid #EADFCF",
-            padding: "0.85rem 1.5rem 1.15rem",
-            display: "flex",
-            flexDirection: "column",
-            gap: "0.45rem",
-          }}
-        >
-          {NAV_LINKS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setMobileOpen(false)}
-              style={{
-                padding: "0.45rem 0.25rem",
-                fontSize: "0.92rem",
-                fontWeight: pathname === item.href ? 700 : 500,
-                color: pathname === item.href ? "#D7141E" : "#17181D",
-              }}
-            >
-              {item.label}
-            </Link>
-          ))}
+    { mobileOpen && (
+      <div
+        style={{
+          backgroundColor: "#FFFAF3",
+          borderTop: "1px solid #EADFCF",
+          padding: "0.85rem 1.5rem 1.15rem",
+          display: "flex",
+          flexDirection: "column",
+          gap: "0.45rem",
+        }}
+      >
+        {NAV_LINKS.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            onClick={() => setMobileOpen(false)}
+            style={{
+              padding: "0.45rem 0.25rem",
+              fontSize: "0.92rem",
+              fontWeight: pathname === item.href ? 700 : 500,
+              color: pathname === item.href ? "#D7141E" : "#17181D",
+            }}
+          >
+            {item.label}
+          </Link>
+        ))}
 
-          <div style={{ borderTop: "1px solid #EADFCF", marginTop: "0.45rem", paddingTop: "0.6rem", display: "flex", flexDirection: "column", gap: "0.45rem" }}>
-            {showAuthed ? (
-              <>
-                <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "#17233B", padding: "0.2rem 0.25rem" }}>
-                  Signed in as {user.fullName}
-                  <RoleGuard allowedRoles={["ADMIN"]}> ({user.role})</RoleGuard>
-                </div>
-                <Link
-                  href="/profile"
-                  onClick={() => setMobileOpen(false)}
-                  style={{ padding: "0.4rem 0.25rem", fontSize: "0.92rem", fontWeight: pathname === "/profile" ? 700 : 600, color: pathname === "/profile" ? "#D7141E" : "#17181D" }}
-                >
-                  Profile
-                </Link>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  disabled={loggingOut}
-                  className="btn-primary btn-sm"
-                  style={{ alignSelf: "flex-start", marginTop: "0.2rem" }}
-                >
-                  {loggingOut ? "Signing out..." : "Logout"}
-                </button>
-              </>
-            ) : (
-              <>
-                <Link
-                  href="/login"
-                  onClick={() => setMobileOpen(false)}
-                  style={{ padding: "0.4rem 0.25rem", fontSize: "0.92rem", fontWeight: 600, color: "#17181D" }}
-                >
-                  Login
-                </Link>
-                <Link
-                  href="/register"
-                  onClick={() => setMobileOpen(false)}
-                  style={{ padding: "0.4rem 0.25rem", fontSize: "0.92rem", fontWeight: 600, color: "#D7141E" }}
-                >
-                  Register
-                </Link>
-              </>
-            )}
-          </div>
+        <div style={{ borderTop: "1px solid #EADFCF", marginTop: "0.45rem", paddingTop: "0.6rem", display: "flex", flexDirection: "column", gap: "0.45rem" }}>
+          {showAuthed ? (
+            <>
+              <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "#17233B", padding: "0.2rem 0.25rem" }}>
+                Signed in as {user.fullName}
+                <RoleGuard allowedRoles={["ADMIN"]}> ({user.role})</RoleGuard>
+              </div>
+              <Link
+                href="/profile"
+                onClick={() => setMobileOpen(false)}
+                style={{ padding: "0.4rem 0.25rem", fontSize: "0.92rem", fontWeight: pathname === "/profile" ? 700 : 600, color: pathname === "/profile" ? "#D7141E" : "#17181D" }}
+              >
+                Profile
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                disabled={loggingOut}
+                className="btn-primary btn-sm"
+                style={{ alignSelf: "flex-start", marginTop: "0.2rem" }}
+              >
+                {loggingOut ? "Signing out..." : "Logout"}
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                onClick={() => setMobileOpen(false)}
+                style={{ padding: "0.4rem 0.25rem", fontSize: "0.92rem", fontWeight: 600, color: "#17181D" }}
+              >
+                Login
+              </Link>
+              <Link
+                href="/register"
+                onClick={() => setMobileOpen(false)}
+                style={{ padding: "0.4rem 0.25rem", fontSize: "0.92rem", fontWeight: 600, color: "#D7141E" }}
+              >
+                Register
+              </Link>
+            </>
+          )}
         </div>
-      )}
-    </header>
+      </div>
+    )
+}
+    </header >
   );
 }

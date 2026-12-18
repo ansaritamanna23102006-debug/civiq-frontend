@@ -23,6 +23,23 @@ export default function ManifestoPage() {
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailDoc, setDetailDoc] = useState(null);
 
+<<<<<<< Updated upstream
+  const priorityComparison = [
+    { label: "BJP (NDA) — Infrastructure & Manufacturing Focus", value: 92, display: "92 / 100", color: "#D7141E" },
+    { label: "INC (INDIA) — Employment & Welfare Guarantee Focus", value: 91, display: "91 / 100", color: "#E0A526" },
+    { label: "AAP — Public Schooling & Primary Clinics Focus", value: 90, display: "90 / 100", color: "#171717" },
+    { label: "DMK — Social Entitlements & STEM Grants Focus", value: 88, display: "88 / 100", color: "#157F3D" },
+  ];
+
+  const issueMatrixRows = useMemo(() => {
+    const categories = Array.from(new Set(MANIFESTOS_DATA.map((m) => m.category))).slice(0, 5);
+    const matrixParties = ["BJP (NDA)", "INC (INDIA)", "AAP", "DMK"];
+    return categories.map((cat) => {
+      const cells = {};
+      for (const p of matrixParties) {
+        const found = MANIFESTOS_DATA.find((m) => m.category === cat && m.party === p);
+        cells[p] = found ? found.title : "—";
+=======
   const loadLibrary = useCallback(async (signal) => {
     setLoading(true);
     setError(null);
@@ -46,6 +63,7 @@ export default function ManifestoPage() {
           years: res.filters.years || [],
           electionTypes: res.filters.electionTypes || [],
         });
+>>>>>>> Stashed changes
       }
     } catch (err) {
       if (signal?.aborted || err?.name === "AbortError" || err?.code === "ABORTED") return;

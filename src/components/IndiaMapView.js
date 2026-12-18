@@ -30,8 +30,13 @@ function matchesPartyFilter(st, filter) {
 }
 
 function getStateFill(state, metric, isSelected, matchesParty) {
+<<<<<<< Updated upstream
+  // Reserve Civic Red (#D7141E) exclusively for the actively selected state
+  if (isSelected) return "#D7141E";
+=======
   // Reserve Civic Red (#A80F19) exclusively for the actively selected State or UT
   if (isSelected) return "#A80F19";
+>>>>>>> Stashed changes
   if (!matchesParty) return "#E8DED2";
 
   if (metric === "gsdp") {
@@ -62,6 +67,22 @@ function getStateFill(state, metric, isSelected, matchesParty) {
     if (state.instBirths >= 78) return "#95C9A5";
     return "#DCEEE1";
   }
+<<<<<<< Updated upstream
+  if (metric === "healthcare") {
+    if (state.healthIndex >= 82) return "#9E640C";
+    if (state.healthIndex >= 76) return "#E0A526";
+    if (state.healthIndex >= 70) return "#E7BE6A";
+    return "#F6E4BA";
+  }
+  // development default: warm ivory-gold ramp (no red on unselected states)
+  if (state.developmentScore >= 76) return "#B87A14";
+  if (state.developmentScore >= 72) return "#E0A526";
+  if (state.developmentScore >= 66) return "#E9C474";
+  return "#FBF1D9";
+}
+
+const DARK_FILLS = new Set(["#D7141E", "#9E6322", "#4A433D", "#756B61", "#1B6E3A", "#9E640C", "#B87A14"]);
+=======
   if (metric === "imr") {
     if (state.imr2021 === null || state.imr2021 === undefined) return "#EAE4DC";
     if (state.imr2021 <= 15) return "#1B6E3A";
@@ -158,6 +179,7 @@ function mergeBackendWithGeometry(baseList, apiJurisdictions) {
     };
   });
 }
+>>>>>>> Stashed changes
 
 export default function IndiaMapView() {
   const [statesList, setStatesList] = useState(STATES_DATA);
@@ -486,209 +508,223 @@ export default function IndiaMapView() {
               </div>
             )}
 
+<<<<<<< Updated upstream
+  {/* Healthcare, Education, Development Bars */ }
+  <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", marginBottom: "1.25rem" }}>
+    {[
+      { label: "Healthcare Index", val: selectedState.healthIndex, color: "#157F3D" },
+      { label: "Education Index", val: selectedState.eduIndex, color: "#E0A526" },
+      { label: "SDG India Index 2023-24", val: selectedState.developmentScore, color: "#D7141E" },
+    ].map((bar) => (
+      <div key={bar.label}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.82rem", marginBottom: "0.25rem" }}>
+          <span style={{ fontWeight: 600 }}>{bar.label}</span>
+          <strong>{bar.val} / 100</strong>
+=======
             {/* Strictly Separated Population Records */}
-            <div style={{ marginBottom: "1.1rem" }}>
-              <div style={{ fontSize: "0.74rem", fontWeight: 800, textTransform: "uppercase", color: "var(--civiq-red)", marginBottom: "0.45rem" }}>
-                Population (Census vs Official Projection)
-              </div>
-              <div className="grid-2" style={{ gap: "0.75rem" }}>
-                <div style={{ padding: "0.8rem", borderRadius: 10, border: "1px solid var(--civiq-border)", background: "#FFFFFF" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.3rem", marginBottom: "0.2rem" }}>
-                    <span style={{ fontSize: "0.71rem", color: "var(--civiq-text-muted)", fontWeight: 700 }}>
-                      2026 Projection (MoHFW/NCP)
-                    </span>
-                    <StatusPill status={selectedState.populationProjection2026?.status || "ESTIMATE"} />
-                  </div>
-                  <strong style={{ fontSize: "1.02rem", color: "var(--civiq-charcoal)", display: "block" }}>
-                    {selectedState.populationProjection2026?.displayValue || "Verified data currently unavailable."}
-                  </strong>
-                  <span style={{ fontSize: "0.69rem", color: "var(--civiq-text-muted)" }}>
-                    Statistical projection, not headcount
-                  </span>
-                </div>
-
-                <div style={{ padding: "0.8rem", borderRadius: 10, border: "1px solid var(--civiq-border)", background: "#FFFFFF" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.3rem", marginBottom: "0.2rem" }}>
-                    <span style={{ fontSize: "0.71rem", color: "var(--civiq-text-muted)", fontWeight: 700 }}>
-                      Census 2011 (Final PCA)
-                    </span>
-                    <StatusPill status={selectedState.populationCensus2011?.status || "HISTORICAL"} />
-                  </div>
-                  <strong style={{ fontSize: "1.02rem", color: "var(--civiq-charcoal)", display: "block" }}>
-                    {selectedState.populationCensus2011?.displayValue}
-                  </strong>
-                  <span style={{ fontSize: "0.69rem", color: "var(--civiq-text-muted)" }}>
-                    Official ORGI enumeration (2011)
-                  </span>
-                </div>
-              </div>
+          <div style={{ marginBottom: "1.1rem" }}>
+            <div style={{ fontSize: "0.74rem", fontWeight: 800, textTransform: "uppercase", color: "var(--civiq-red)", marginBottom: "0.45rem" }}>
+              Population (Census vs Official Projection)
             </div>
-
-            {/* Economy & Education */}
-            <div className="grid-2" style={{ gap: "0.75rem", marginBottom: "1.1rem" }}>
-              <div style={{ padding: "0.8rem", borderRadius: 10, border: "1px solid var(--civiq-border)" }}>
+            <div className="grid-2" style={{ gap: "0.75rem" }}>
+              <div style={{ padding: "0.8rem", borderRadius: 10, border: "1px solid var(--civiq-border)", background: "#FFFFFF" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.3rem", marginBottom: "0.2rem" }}>
                   <span style={{ fontSize: "0.71rem", color: "var(--civiq-text-muted)", fontWeight: 700 }}>
-                    GSDP (Current Prices, FY 2023–24)
+                    2026 Projection (MoHFW/NCP)
                   </span>
-                  <StatusPill status={selectedState.economyGsdp2023_24?.status} />
+                  <StatusPill status={selectedState.populationProjection2026?.status || "ESTIMATE"} />
+>>>>>>> Stashed changes
                 </div>
-                <strong style={{ fontSize: "1rem", color: selectedState.gdpCrore2023_24 !== null ? "var(--civiq-red)" : "#71685F" }}>
-                  {selectedState.economyGsdp2023_24?.displayValue || "Verified data currently unavailable."}
+                <strong style={{ fontSize: "1.02rem", color: "var(--civiq-charcoal)", display: "block" }}>
+                  {selectedState.populationProjection2026?.displayValue || "Verified data currently unavailable."}
+                </strong>
+                <span style={{ fontSize: "0.69rem", color: "var(--civiq-text-muted)" }}>
+                  Statistical projection, not headcount
+                </span>
+              </div>
+
+              <div style={{ padding: "0.8rem", borderRadius: 10, border: "1px solid var(--civiq-border)", background: "#FFFFFF" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.3rem", marginBottom: "0.2rem" }}>
+                  <span style={{ fontSize: "0.71rem", color: "var(--civiq-text-muted)", fontWeight: 700 }}>
+                    Census 2011 (Final PCA)
+                  </span>
+                  <StatusPill status={selectedState.populationCensus2011?.status || "HISTORICAL"} />
+                </div>
+                <strong style={{ fontSize: "1.02rem", color: "var(--civiq-charcoal)", display: "block" }}>
+                  {selectedState.populationCensus2011?.displayValue}
+                </strong>
+                <span style={{ fontSize: "0.69rem", color: "var(--civiq-text-muted)" }}>
+                  Official ORGI enumeration (2011)
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Economy & Education */}
+          <div className="grid-2" style={{ gap: "0.75rem", marginBottom: "1.1rem" }}>
+            <div style={{ padding: "0.8rem", borderRadius: 10, border: "1px solid var(--civiq-border)" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.3rem", marginBottom: "0.2rem" }}>
+                <span style={{ fontSize: "0.71rem", color: "var(--civiq-text-muted)", fontWeight: 700 }}>
+                  GSDP (Current Prices, FY 2023–24)
+                </span>
+                <StatusPill status={selectedState.economyGsdp2023_24?.status} />
+              </div>
+              <strong style={{ fontSize: "1rem", color: selectedState.gdpCrore2023_24 !== null ? "var(--civiq-red)" : "#71685F" }}>
+                {selectedState.economyGsdp2023_24?.displayValue || "Verified data currently unavailable."}
+              </strong>
+            </div>
+
+            <div style={{ padding: "0.8rem", borderRadius: 10, border: "1px solid var(--civiq-border)" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.3rem", marginBottom: "0.2rem" }}>
+                <span style={{ fontSize: "0.71rem", color: "var(--civiq-text-muted)", fontWeight: 700 }}>
+                  Literacy Age 7+ (PLFS 2023–24)
+                </span>
+                <StatusPill status={selectedState.literacyPlfs2023_24?.status || "VERIFIED"} />
+              </div>
+              <strong style={{ fontSize: "1.08rem", color: "var(--civiq-charcoal)" }}>
+                {selectedState.literacy !== null && selectedState.literacy !== undefined
+                  ? `${selectedState.literacy.toFixed(1)}%`
+                  : "Verified data currently unavailable."}
+              </strong>
+            </div>
+          </div>
+
+          {/* Disaggregated Official Healthcare Indicators */}
+          <div style={{ padding: "0.9rem", borderRadius: 10, border: "1px solid var(--civiq-border)", background: "#FFFDF9", marginBottom: "1.1rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.65rem" }}>
+              <span style={{ fontSize: "0.74rem", fontWeight: 800, textTransform: "uppercase", color: "var(--civiq-red)" }}>
+                Official Healthcare Indicators
+              </span>
+              <span style={{ fontSize: "0.7rem", color: "var(--civiq-text-muted)" }}>
+                Disaggregated (No synthetic score)
+              </span>
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem", fontSize: "0.82rem" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
+                <div>
+                  <div style={{ fontWeight: 600 }}>NITI Health Index (Round IV, 2019–20)</div>
+                  <div style={{ fontSize: "0.7rem", color: "var(--civiq-text-muted)" }}>
+                    {selectedState.nitiHealthR4Group ? `Peer bracket: ${selectedState.nitiHealthR4Group}` : "Historical NITI / MoHFW edition"}
+                  </div>
+                </div>
+                <div style={{ textAlign: "right" }}>
+                  <StatusPill status={selectedState.healthcareNitiRound4?.status} />
+                  <div style={{ fontWeight: 700, marginTop: 2 }}>
+                    {selectedState.healthcareNitiRound4?.value !== null && selectedState.healthcareNitiRound4?.value !== undefined
+                      ? `${selectedState.healthcareNitiRound4.value.toFixed(2)} / 100 (#${selectedState.nitiHealthR4Rank})`
+                      : "Verified data currently unavailable."}
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", borderTop: "1px solid #EFE9E0", paddingTop: "0.5rem" }}>
+                <span>Infant Mortality Rate (SRS 2021)</span>
+                <strong style={{ color: selectedState.imr2021 === null ? "#71685F" : "#171717" }}>
+                  {selectedState.healthcareImrSrs2021?.displayValue || "Verified data currently unavailable."}
                 </strong>
               </div>
 
-              <div style={{ padding: "0.8rem", borderRadius: 10, border: "1px solid var(--civiq-border)" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.3rem", marginBottom: "0.2rem" }}>
-                  <span style={{ fontSize: "0.71rem", color: "var(--civiq-text-muted)", fontWeight: 700 }}>
-                    Literacy Age 7+ (PLFS 2023–24)
-                  </span>
-                  <StatusPill status={selectedState.literacyPlfs2023_24?.status || "VERIFIED"} />
-                </div>
-                <strong style={{ fontSize: "1.08rem", color: "var(--civiq-charcoal)" }}>
-                  {selectedState.literacy !== null && selectedState.literacy !== undefined
-                    ? `${selectedState.literacy.toFixed(1)}%`
-                    : "Verified data currently unavailable."}
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", borderTop: "1px solid #EFE9E0", paddingTop: "0.5rem" }}>
+                <span>Maternal Mortality Ratio (SRS 2016–18)</span>
+                <strong style={{ color: selectedState.mmr === null ? "#71685F" : "#171717" }}>
+                  {selectedState.healthcareMmr?.displayValue || "Verified data currently unavailable."}
                 </strong>
               </div>
-            </div>
 
-            {/* Disaggregated Official Healthcare Indicators */}
-            <div style={{ padding: "0.9rem", borderRadius: 10, border: "1px solid var(--civiq-border)", background: "#FFFDF9", marginBottom: "1.1rem" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.65rem" }}>
-                <span style={{ fontSize: "0.74rem", fontWeight: 800, textTransform: "uppercase", color: "var(--civiq-red)" }}>
-                  Official Healthcare Indicators
-                </span>
-                <span style={{ fontSize: "0.7rem", color: "var(--civiq-text-muted)" }}>
-                  Disaggregated (No synthetic score)
-                </span>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", borderTop: "1px solid #EFE9E0", paddingTop: "0.5rem" }}>
+                <span>Institutional Births (NFHS-5, 2019–21)</span>
+                <strong>{selectedState.instBirths !== null ? `${selectedState.instBirths.toFixed(1)}%` : "Verified data currently unavailable."}</strong>
               </div>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem", fontSize: "0.82rem" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
-                  <div>
-                    <div style={{ fontWeight: 600 }}>NITI Health Index (Round IV, 2019–20)</div>
-                    <div style={{ fontSize: "0.7rem", color: "var(--civiq-text-muted)" }}>
-                      {selectedState.nitiHealthR4Group ? `Peer bracket: ${selectedState.nitiHealthR4Group}` : "Historical NITI / MoHFW edition"}
-                    </div>
-                  </div>
-                  <div style={{ textAlign: "right" }}>
-                    <StatusPill status={selectedState.healthcareNitiRound4?.status} />
-                    <div style={{ fontWeight: 700, marginTop: 2 }}>
-                      {selectedState.healthcareNitiRound4?.value !== null && selectedState.healthcareNitiRound4?.value !== undefined
-                        ? `${selectedState.healthcareNitiRound4.value.toFixed(2)} / 100 (#${selectedState.nitiHealthR4Rank})`
-                        : "Verified data currently unavailable."}
-                    </div>
-                  </div>
-                </div>
-
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", borderTop: "1px solid #EFE9E0", paddingTop: "0.5rem" }}>
-                  <span>Infant Mortality Rate (SRS 2021)</span>
-                  <strong style={{ color: selectedState.imr2021 === null ? "#71685F" : "#171717" }}>
-                    {selectedState.healthcareImrSrs2021?.displayValue || "Verified data currently unavailable."}
-                  </strong>
-                </div>
-
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", borderTop: "1px solid #EFE9E0", paddingTop: "0.5rem" }}>
-                  <span>Maternal Mortality Ratio (SRS 2016–18)</span>
-                  <strong style={{ color: selectedState.mmr === null ? "#71685F" : "#171717" }}>
-                    {selectedState.healthcareMmr?.displayValue || "Verified data currently unavailable."}
-                  </strong>
-                </div>
-
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", borderTop: "1px solid #EFE9E0", paddingTop: "0.5rem" }}>
-                  <span>Institutional Births (NFHS-5, 2019–21)</span>
-                  <strong>{selectedState.instBirths !== null ? `${selectedState.instBirths.toFixed(1)}%` : "Verified data currently unavailable."}</strong>
-                </div>
-
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", borderTop: "1px solid #EFE9E0", paddingTop: "0.5rem" }}>
-                  <span>Full Immunization 12–23m (NFHS-5, 2019–21)</span>
-                  <strong>{selectedState.immunization !== null ? `${selectedState.immunization.toFixed(1)}%` : "Verified data currently unavailable."}</strong>
-                </div>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", borderTop: "1px solid #EFE9E0", paddingTop: "0.5rem" }}>
+                <span>Full Immunization 12–23m (NFHS-5, 2019–21)</span>
+                <strong>{selectedState.immunization !== null ? `${selectedState.immunization.toFixed(1)}%` : "Verified data currently unavailable."}</strong>
               </div>
             </div>
+          </div>
 
-            {/* Legislative Seats */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem", marginBottom: "1rem" }}>
-              <div style={{ textAlign: "center", padding: "0.75rem", borderRadius: 10, background: "var(--civiq-red-soft)" }}>
-                <div style={{ fontSize: "1.3rem", fontWeight: 900, color: "var(--civiq-red)" }}>{selectedState.lokSabhaSeats}</div>
-                <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--civiq-text-muted)" }}>Lok Sabha Seats</div>
-              </div>
-              <div style={{ textAlign: "center", padding: "0.75rem", borderRadius: 10, background: "var(--civiq-gold-soft)" }}>
-                <div style={{ fontSize: selectedState.hasLegislature ? "1.3rem" : "0.9rem", fontWeight: 900, color: "#8A6405" }}>
-                  {selectedState.hasLegislature ? selectedState.assemblySeats : "No Assembly"}
-                </div>
-                <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--civiq-text-muted)" }}>Legislative Assembly</div>
-              </div>
+          {/* Legislative Seats */}
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem", marginBottom: "1rem" }}>
+            <div style={{ textAlign: "center", padding: "0.75rem", borderRadius: 10, background: "var(--civiq-red-soft)" }}>
+              <div style={{ fontSize: "1.3rem", fontWeight: 900, color: "var(--civiq-red)" }}>{selectedState.lokSabhaSeats}</div>
+              <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--civiq-text-muted)" }}>Lok Sabha Seats</div>
             </div>
-
-            {/* Sources & Reporting Period Section */}
-            <div style={{ borderTop: "1px solid var(--civiq-border)", paddingTop: "0.85rem" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", marginBottom: "0.45rem" }}>
-                <span style={{ fontSize: "0.74rem", fontWeight: 800, textTransform: "uppercase", color: "var(--civiq-charcoal)" }}>
-                  Verified Sources &amp; Reporting Dates
-                </span>
-                <span style={{ fontSize: "0.7rem", color: "var(--civiq-text-muted)" }}>
-                  Verified: {selectedState.lastVerifiedAt || "2026-12-18"}
-                </span>
+            <div style={{ textAlign: "center", padding: "0.75rem", borderRadius: 10, background: "var(--civiq-gold-soft)" }}>
+              <div style={{ fontSize: selectedState.hasLegislature ? "1.3rem" : "0.9rem", fontWeight: 900, color: "#8A6405" }}>
+                {selectedState.hasLegislature ? selectedState.assemblySeats : "No Assembly"}
               </div>
-              <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.3rem", fontSize: "0.73rem", color: "var(--civiq-text-muted)" }}>
-                {uniqueSources.map((src) => (
-                  <li key={src.label}>
-                    <strong>{src.label} ({src.year}):</strong>{" "}
-                    <a
-                      href={src.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ color: "var(--civiq-red)", textDecoration: "underline" }}
-                    >
-                      {src.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--civiq-text-muted)" }}>Legislative Assembly</div>
+            </div>
+          </div>
 
-              {(selectedState.historicalObservations?.length > 0 || selectedState.auditCorrections?.length > 0) && (
-                <div style={{ marginTop: "0.65rem" }}>
-                  <button
-                    type="button"
-                    className="btn-secondary btn-sm"
-                    onClick={() => setShowAuditHistory((p) => !p)}
+          {/* Sources & Reporting Period Section */}
+          <div style={{ borderTop: "1px solid var(--civiq-border)", paddingTop: "0.85rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", marginBottom: "0.45rem" }}>
+              <span style={{ fontSize: "0.74rem", fontWeight: 800, textTransform: "uppercase", color: "var(--civiq-charcoal)" }}>
+                Verified Sources &amp; Reporting Dates
+              </span>
+              <span style={{ fontSize: "0.7rem", color: "var(--civiq-text-muted)" }}>
+                Verified: {selectedState.lastVerifiedAt || "2026-12-18"}
+              </span>
+            </div>
+            <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.3rem", fontSize: "0.73rem", color: "var(--civiq-text-muted)" }}>
+              {uniqueSources.map((src) => (
+                <li key={src.label}>
+                  <strong>{src.label} ({src.year}):</strong>{" "}
+                  <a
+                    href={src.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: "var(--civiq-red)", textDecoration: "underline" }}
                   >
-                    {showAuditHistory ? "Hide Historical & Audit Trail" : "Show Historical & Audit Trail"}
-                  </button>
-                  {showAuditHistory && (
-                    <div style={{ marginTop: "0.6rem", padding: "0.65rem", borderRadius: 8, background: "#FFF9F1", border: "1px solid var(--civiq-border)", fontSize: "0.74rem" }}>
-                      {selectedState.auditCorrections?.length > 0 && (
-                        <div style={{ marginBottom: "0.5rem" }}>
-                          <strong style={{ color: "var(--civiq-red)", display: "block", marginBottom: "0.2rem" }}>Audit Corrections Applied:</strong>
-                          <ul style={{ paddingLeft: "1.1rem" }}>
-                            {selectedState.auditCorrections.map((c) => (
-                              <li key={c}>{c}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-                      {selectedState.historicalObservations?.length > 0 && (
-                        <div>
-                          <strong style={{ color: "var(--civiq-charcoal)", display: "block", marginBottom: "0.2rem" }}>Preserved Historical Series:</strong>
-                          <ul style={{ paddingLeft: "1.1rem" }}>
-                            {selectedState.historicalObservations.map((h, i) => (
-                              <li key={`${h.indicatorKey}-${i}`}>
-                                {h.indicatorName} ({h.dataYear}): <strong>{h.value} {h.unit}</strong> [{h.status}]
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          </aside>
-        </div>
+                    {src.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            {(selectedState.historicalObservations?.length > 0 || selectedState.auditCorrections?.length > 0) && (
+              <div style={{ marginTop: "0.65rem" }}>
+                <button
+                  type="button"
+                  className="btn-secondary btn-sm"
+                  onClick={() => setShowAuditHistory((p) => !p)}
+                >
+                  {showAuditHistory ? "Hide Historical & Audit Trail" : "Show Historical & Audit Trail"}
+                </button>
+                {showAuditHistory && (
+                  <div style={{ marginTop: "0.6rem", padding: "0.65rem", borderRadius: 8, background: "#FFF9F1", border: "1px solid var(--civiq-border)", fontSize: "0.74rem" }}>
+                    {selectedState.auditCorrections?.length > 0 && (
+                      <div style={{ marginBottom: "0.5rem" }}>
+                        <strong style={{ color: "var(--civiq-red)", display: "block", marginBottom: "0.2rem" }}>Audit Corrections Applied:</strong>
+                        <ul style={{ paddingLeft: "1.1rem" }}>
+                          {selectedState.auditCorrections.map((c) => (
+                            <li key={c}>{c}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    {selectedState.historicalObservations?.length > 0 && (
+                      <div>
+                        <strong style={{ color: "var(--civiq-charcoal)", display: "block", marginBottom: "0.2rem" }}>Preserved Historical Series:</strong>
+                        <ul style={{ paddingLeft: "1.1rem" }}>
+                          {selectedState.historicalObservations.map((h, i) => (
+                            <li key={`${h.indicatorKey}-${i}`}>
+                              {h.indicatorName} ({h.dataYear}): <strong>{h.value} {h.unit}</strong> [{h.status}]
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </aside>
       </div>
-    </div>
+      </div>
+    </div >
   );
 }

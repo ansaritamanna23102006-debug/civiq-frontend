@@ -3,6 +3,10 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { ChartCard, PageHeader, SectionHeading } from "@/components/UI";
 import { VerticalBarChart } from "@/components/Charts";
+<<<<<<< Updated upstream
+import MpComparePanel from "@/components/politics/MpComparePanel";
+import { POLITICAL_PARTIES } from "@/data/politicsData";
+=======
 import { ErrorState, LoadingState } from "@/components/DataStates";
 import { SearchIcon } from "@/components/Icons";
 import { CURRENT_GOVERNMENT, POLITICAL_PARTIES } from "@/data/politicsData";
@@ -28,6 +32,7 @@ const ROLE_SCOPES = [
   { id: "MP", label: "MP vs MP", desc: "Compare any two 2024 Lok Sabha MPs (543 total)" },
   { id: "MLA", label: "MLA vs MLA", desc: "Compare State Legislative Assembly MLAs (4,078 total)" },
 ];
+>>>>>>> Stashed changes
 
 export default function ComparisonPage() {
   const [mode, setMode] = useState("parties"); // "parties" | "politicians"
@@ -37,6 +42,8 @@ export default function ComparisonPage() {
   const [partyAId, setPartyAId] = useState(POLITICAL_PARTIES[0].id);
   const [partyBId, setPartyBId] = useState(POLITICAL_PARTIES[1]?.id || POLITICAL_PARTIES[0].id);
 
+<<<<<<< Updated upstream
+=======
   // PM vs PM list
   const pmList = useMemo(() => {
     const current = {
@@ -149,7 +156,7 @@ export default function ComparisonPage() {
     const timer = setTimeout(() => {
       fetchLokSabhaMps({ search: searchA, limit: 30 }, { signal: ctrl.signal })
         .then((res) => {
-          const rows = Array.isArray(res?.items) ? res.items : Array.isArray(res?.mps) ? res.mps : [];
+          const rows = Array.isArray(res?.mps) ? res.mps : [];
           setMpListA(rows);
           if (res?.pagination?.total) setMpTotal(res.pagination.total);
           if (rows.length > 0 && !rows.some((r) => r.slug === selectedAId)) {
@@ -177,7 +184,7 @@ export default function ComparisonPage() {
     const timer = setTimeout(() => {
       fetchLokSabhaMps({ search: searchB, limit: 30 }, { signal: ctrl.signal })
         .then((res) => {
-          const rows = Array.isArray(res?.items) ? res.items : Array.isArray(res?.mps) ? res.mps : [];
+          const rows = Array.isArray(res?.mps) ? res.mps : [];
           setMpListB(rows);
           if (rows.length > 0 && !rows.some((r) => r.slug === selectedBId)) {
             setSelectedBId(rows[1]?.slug || rows[0].slug);
@@ -200,7 +207,7 @@ export default function ComparisonPage() {
     const timer = setTimeout(() => {
       fetchMlas({ state: mlaStateA, search: searchA, limit: 30 }, { signal: ctrl.signal })
         .then((res) => {
-          const rows = Array.isArray(res?.items) ? res.items : Array.isArray(res?.mlas) ? res.mlas : [];
+          const rows = Array.isArray(res?.mlas) ? res.mlas : [];
           setMlaListA(rows);
           if (Array.isArray(res?.filters?.states)) setMlaStates(res.filters.states);
           if (res?.pagination?.total && !mlaStateA && !searchA) setMlaTotal(res.pagination.total);
@@ -229,7 +236,7 @@ export default function ComparisonPage() {
     const timer = setTimeout(() => {
       fetchMlas({ state: mlaStateB, search: searchB, limit: 30 }, { signal: ctrl.signal })
         .then((res) => {
-          const rows = Array.isArray(res?.items) ? res.items : Array.isArray(res?.mlas) ? res.mlas : [];
+          const rows = Array.isArray(res?.mlas) ? res.mlas : [];
           setMlaListB(rows);
           if (rows.length > 0 && !rows.some((r) => r.slug === selectedBId)) {
             setSelectedBId(rows[1]?.slug || rows[0].slug);
@@ -269,6 +276,8 @@ export default function ComparisonPage() {
       setSelectedBId(pmList[13]?.id || pmList[1]?.id || "");
     }
   }, [pmList, roleScope, selectedAId]);
+
+>>>>>>> Stashed changes
   const partyA = useMemo(
     () => POLITICAL_PARTIES.find((p) => p.id === partyAId) || POLITICAL_PARTIES[0],
     [partyAId]
@@ -278,7 +287,14 @@ export default function ComparisonPage() {
     [partyBId]
   );
 
+<<<<<<< Updated upstream
+  const resetSelections = () => {
+    setPartyAId(POLITICAL_PARTIES[0].id);
+    setPartyBId(POLITICAL_PARTIES[1]?.id || POLITICAL_PARTIES[0].id);
+  };
 
+=======
+>>>>>>> Stashed changes
   const partySeatChartData = [
     { label: "Lok Sabha Seats", a: partyA.lokSabhaSeats, b: partyB.lokSabhaSeats },
     { label: "Rajya Sabha Seats", a: partyA.rajyaSabhaSeats, b: partyB.rajyaSabhaSeats },
@@ -297,6 +313,8 @@ export default function ComparisonPage() {
     { label: "Institutional Overview", valA: partyA.overview, valB: partyB.overview },
   ];
 
+<<<<<<< Updated upstream
+=======
   // Filter local PM / CM / MINISTER options
   const filteredPoolA = useMemo(() => {
     const q = searchA.trim().toLowerCase();
@@ -386,11 +404,7 @@ export default function ComparisonPage() {
         { label: "Legislative Assembly Seats", valA: `${leaderA.assemblySeats} seats`, valB: `${leaderB.assemblySeats} seats` },
         { label: "State Lok Sabha Seats", valA: `${leaderA.lokSabhaSeats} seats`, valB: `${leaderB.lokSabhaSeats} seats` },
         { label: "State Literacy Benchmark", valA: `${leaderA.literacy}%`, valB: `${leaderB.literacy}%` },
-        {
-          label: "State Economy Indicator",
-          valA: leaderA.gdpLakhCr !== null && leaderA.gdpLakhCr !== undefined ? `₹ ${leaderA.gdpLakhCr} Lakh Cr` : "Unavailable",
-          valB: leaderB.gdpLakhCr !== null && leaderB.gdpLakhCr !== undefined ? `₹ ${leaderB.gdpLakhCr} Lakh Cr` : "Unavailable",
-        },
+        { label: "State Economy Indicator", valA: `₹ ${leaderA.gdpLakhCr} Lakh Cr`, valB: `₹ ${leaderB.gdpLakhCr} Lakh Cr` },
       ];
     }
     if (roleScope === "MINISTER") {
@@ -429,6 +443,8 @@ export default function ComparisonPage() {
     setPartyBId(POLITICAL_PARTIES[1]?.id || POLITICAL_PARTIES[0].id);
     switchRoleScope(roleScope);
   };
+
+>>>>>>> Stashed changes
   return (
     <div>
       <PageHeader
@@ -598,6 +614,9 @@ export default function ComparisonPage() {
             </div>
           </div>
         ) : (
+<<<<<<< Updated upstream
+          <MpComparePanel />
+=======
           <div>
             {/* Same-Office Strict Scope Filter Bar */}
             <div className="civiq-card" style={{ marginBottom: "1.5rem", padding: "1rem 1.2rem" }}>
@@ -788,6 +807,7 @@ export default function ComparisonPage() {
               </>
             )}
           </div>
+>>>>>>> Stashed changes
         )}
       </div>
     </div>

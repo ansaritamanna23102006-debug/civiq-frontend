@@ -28,10 +28,11 @@ export function fetchDashboardStates(options = {}) {
   return apiGet("/dashboard/states", { ...options, auth: false });
 }
 
+<<<<<<< Updated upstream
 export function fetchDashboardMacro(options = {}) {
   return apiGet("/dashboard/macro", { ...options, auth: false });
-}
-
+=======
 export function fetchLiveMacro(options = {}) {
   return apiGet("/dashboard/live-macro", { ...options, auth: false });
+>>>>>>> Stashed changes
 }

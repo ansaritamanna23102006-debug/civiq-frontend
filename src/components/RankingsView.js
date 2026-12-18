@@ -34,12 +34,21 @@ function withLiveRanks(base, ranks) {
 }
 
 const STATE_SORT_KEYS = [
+<<<<<<< Updated upstream
+  { id: "developmentScore", label: "SDG India Index 2023-24 (NITI Aayog)", desc: true },
+  { id: "gdpLakhCr", label: "Economy (GSDP)", desc: true },
+  { id: "literacy", label: "Literacy Rate", desc: true },
+  { id: "eduIndex", label: "Education Index", desc: true },
+  { id: "healthIndex", label: "Healthcare Index", desc: true },
+  { id: "crimeRate", label: "Lowest Crime Index", desc: false },
+=======
   { id: "literacy", label: "Literacy (PLFS 2023–24)", desc: true },
   { id: "gdpLakhCr", label: "GSDP (FY 2023–24)", desc: true },
   { id: "pop2026", label: "Projected Pop. (2026)", desc: true },
   { id: "pop2011", label: "Census Pop. (2011)", desc: true },
   { id: "instBirths", label: "Institutional Births (NFHS-5)", desc: true },
   { id: "immunization", label: "Immunization (NFHS-5)", desc: true },
+>>>>>>> Stashed changes
 ];
 
 export default function RankingsView() {
@@ -56,7 +65,7 @@ export default function RankingsView() {
     const controller = new AbortController();
     fetchDashboardMacro({ signal: controller.signal })
       .then((macro) => setRankings(withLiveRanks(GLOBAL_RANKINGS_DATA, macro?.ranks)))
-      .catch(() => {}); // keep the published figures if the IMF feed is down
+      .catch(() => { }); // keep the published figures if the IMF feed is down
     return () => controller.abort();
   }, []);
 
