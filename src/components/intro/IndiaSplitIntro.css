@@ -71,7 +71,7 @@
 }
 
 .isplit-tagline {
-  font-family: "Poppins", "Inter", sans-serif;
+  font-family: var(--font-serif);
   font-size: clamp(1rem, 1.8vw, 1.26rem);
   font-weight: 700;
   color: #171717;

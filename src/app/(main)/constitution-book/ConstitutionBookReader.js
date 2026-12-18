@@ -114,6 +114,8 @@ export default function ConstitutionBookReader({ embedded = false }) {
   const [openParts, setOpenParts] = useState({ preamble: true, "part-i": true });
   const [searchTerm, setSearchTerm] = useState("");
   const [speaking, setSpeaking] = useState(false);
+  const utterancesRef = useRef([]);
+  const [ttsUnavailable, setTtsUnavailable] = useState(false);
   const [isMobileView, setIsMobileView] = useState(false);
   const [audioLang, setAudioLang] = useState("en");
   const [translatedRead, setTranslatedRead] = useState({ id: null, lang: "en", text: "" });
@@ -273,28 +275,57 @@ export default function ConstitutionBookReader({ embedded = false }) {
         spokenText = translationMemoRef.current.get(cacheKey);
       } else {
         setTranslatingAudio(true);
-        spokenText = await translateDynamic(baseText, targetCode);
-        translationMemoRef.current.set(cacheKey, spokenText);
-        setTranslatingAudio(false);
+        try {
+          spokenText = await translateDynamic(baseText, targetCode);
+          translationMemoRef.current.set(cacheKey, spokenText);
+        } catch {
+          spokenText = baseText; // read the English text rather than nothing
+        } finally {
+          setTranslatingAudio(false);
+        }
       }
       setTranslatedRead({ id: currentEntry.id, lang: targetCode, text: spokenText });
     } else {
       setTranslatedRead({ id: null, lang: "en", text: "" });
     }
 
-    const utter = new SpeechSynthesisUtterance(spokenText);
-    utter.lang = langMeta.ttsLang;
-    const voices = window.speechSynthesis.getVoices() || [];
+    const synth = window.speechSynthesis;
+    // Voices load async (often empty on the first call on Linux/Chromium)
+    let voices = synth.getVoices();
+    if (!voices.length) {
+      voices = await new Promise((resolve) => {
+        const done = () => resolve(synth.getVoices());
+        synth.addEventListener("voiceschanged", done, { once: true });
+        setTimeout(done, 1200);
+      });
+    }
+    setTtsUnavailable(!voices.length);
+    if (!voices.length) return;
+    const ttsLang = langMeta.ttsLang.toLowerCase();
     const matchedVoice =
-      voices.find((v) => v.lang.toLowerCase() === langMeta.ttsLang.toLowerCase()) ||
+      voices.find((v) => v.lang.toLowerCase() === ttsLang) ||
       voices.find((v) => v.lang.toLowerCase().startsWith(targetCode));
-    if (matchedVoice) utter.voice = matchedVoice;
 
-    utter.onend = () => setSpeaking(false);
-    utter.onerror = () => setSpeaking(false);
-    window.speechSynthesis.cancel();
+    // Chrome stops a single utterance after ~15s, so speak sentence-sized chunks in sequence
+    const chunks = spokenText.match(/[^.!?।]+[.!?।]*/g)?.map((c) => c.trim()).filter(Boolean) || [spokenText];
+    utterancesRef.current = chunks.map((text, i) => {
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = langMeta.ttsLang;
+      if (matchedVoice) utter.voice = matchedVoice;
+      if (i === chunks.length - 1) utter.onend = () => setSpeaking(false);
+      utter.onerror = (e) => {
+        if (e.error !== "interrupted" && e.error !== "canceled") setSpeaking(false);
+      };
+      return utter; // kept in a ref: Chrome drops callbacks of garbage-collected utterances
+    });
+
+    if (synth.speaking || synth.pending) synth.cancel();
     setSpeaking(true);
-    window.speechSynthesis.speak(utter);
+    // speak() right after cancel() is silently dropped in Chromium; yield a tick first
+    setTimeout(() => {
+      utterancesRef.current.forEach((u) => synth.speak(u));
+      synth.resume(); // Chromium can start in a paused state
+    }, 60);
   };
 
   const filteredParts = useMemo(() => {
@@ -490,6 +521,11 @@ export default function ConstitutionBookReader({ embedded = false }) {
               <SpeakerIcon size={15} />
               <span>{translatingAudio ? "..." : speaking ? t("Stop") : t("Listen")}</span>
             </button>
+            {ttsUnavailable && (
+              <span role="status" style={{ fontSize: "0.75rem", color: "var(--civiq-text-muted)" }}>
+                {t("No text-to-speech voice is installed in this browser.")}
+              </span>
+            )}
 
             <button
               type="button"

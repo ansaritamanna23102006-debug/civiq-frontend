@@ -23,23 +23,6 @@ export default function ManifestoPage() {
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailDoc, setDetailDoc] = useState(null);
 
-<<<<<<< Updated upstream
-  const priorityComparison = [
-    { label: "BJP (NDA) — Infrastructure & Manufacturing Focus", value: 92, display: "92 / 100", color: "#D7141E" },
-    { label: "INC (INDIA) — Employment & Welfare Guarantee Focus", value: 91, display: "91 / 100", color: "#E0A526" },
-    { label: "AAP — Public Schooling & Primary Clinics Focus", value: 90, display: "90 / 100", color: "#171717" },
-    { label: "DMK — Social Entitlements & STEM Grants Focus", value: 88, display: "88 / 100", color: "#157F3D" },
-  ];
-
-  const issueMatrixRows = useMemo(() => {
-    const categories = Array.from(new Set(MANIFESTOS_DATA.map((m) => m.category))).slice(0, 5);
-    const matrixParties = ["BJP (NDA)", "INC (INDIA)", "AAP", "DMK"];
-    return categories.map((cat) => {
-      const cells = {};
-      for (const p of matrixParties) {
-        const found = MANIFESTOS_DATA.find((m) => m.category === cat && m.party === p);
-        cells[p] = found ? found.title : "—";
-=======
   const loadLibrary = useCallback(async (signal) => {
     setLoading(true);
     setError(null);
@@ -63,7 +46,6 @@ export default function ManifestoPage() {
           years: res.filters.years || [],
           electionTypes: res.filters.electionTypes || [],
         });
->>>>>>> Stashed changes
       }
     } catch (err) {
       if (signal?.aborted || err?.name === "AbortError" || err?.code === "ABORTED") return;
@@ -81,6 +63,30 @@ export default function ManifestoPage() {
       controller.abort();
     };
   }, [loadLibrary, search]);
+
+  const isModalOpen = Boolean(selectedSlug && detailDoc);
+  const closeDocumentModal = () => {
+    setSelectedSlug(null);
+    setDetailDoc(null);
+  };
+
+  // Escape closes the modal; lock page scroll while it is open
+  useEffect(() => {
+    if (!isModalOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setSelectedSlug(null);
+        setDetailDoc(null);
+      }
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isModalOpen]);
 
   const openDocumentModal = async (doc) => {
     setSelectedSlug(doc.slug);
@@ -237,13 +243,10 @@ export default function ManifestoPage() {
       </div>
 
       {/* Modal inspecting full extracted MongoDB record */}
-      {selectedSlug && detailDoc && (
+      {isModalOpen && (
         <div
           className="civiq-modal-backdrop"
-          onClick={() => {
-            setSelectedSlug(null);
-            setDetailDoc(null);
-          }}
+          onClick={closeDocumentModal}
           role="dialog"
           aria-modal="true"
         >
@@ -296,7 +299,7 @@ export default function ManifestoPage() {
                 {Array.isArray(detailDoc.sections) && detailDoc.sections.length > 0 && (
                   <div>
                     <h4 style={{ fontSize: "0.9rem", fontWeight: 700, color: "var(--civiq-charcoal)", marginBottom: "0.55rem" }}>
-                      Extracted Page Excerpts (from MongoDB)
+                      Excerpts from the Manifesto
                     </h4>
                     <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
                       {detailDoc.sections.map((sec, idx) => (

@@ -53,12 +53,9 @@ export default function FactCheckPage() {
     <section style={{ backgroundColor: "#FFFAF3", padding: "3.25rem 0 4.5rem" }}>
       <div className="civiq-container" style={{ maxWidth: 960 }}>
         <div style={{ marginBottom: "2rem" }}>
-          <span className="civiq-badge civiq-badge-gold" style={{ marginBottom: "0.7rem" }}>
-            Illustrative Sample Verdicts
-          </span>
           <h1
             style={{
-              fontFamily: '"Poppins", "Inter", sans-serif',
+              fontFamily: "var(--font-serif)",
               fontSize: "clamp(1.9rem, 3.5vw, 2.65rem)",
               color: "#17181D",
               marginBottom: "0.6rem",

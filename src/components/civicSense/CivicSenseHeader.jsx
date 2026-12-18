@@ -8,7 +8,6 @@ export default function CivicSenseHeader({
   responseDepth,
   onToggleDepth,
   onNewConversation,
-  onClearConversation,
   onClose,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -17,9 +16,7 @@ export default function CivicSenseHeader({
   useEffect(() => {
     if (!menuOpen) return;
     const handleOutside = (e) => {
-      if (menuWrapRef.current && !menuWrapRef.current.contains(e.target)) {
-        setMenuOpen(false);
-      }
+      if (menuWrapRef.current && !menuWrapRef.current.contains(e.target)) setMenuOpen(false);
     };
     document.addEventListener("mousedown", handleOutside);
     return () => document.removeEventListener("mousedown", handleOutside);
@@ -28,88 +25,66 @@ export default function CivicSenseHeader({
   return (
     <header className="cs-header">
       <div className="cs-header-left">
-        <CivicSenseIcon size={40} variant="badge" className="cs-header-logo" />
+        <CivicSenseIcon size={38} />
         <div className="cs-header-titles">
-          <h2 className="cs-header-title">CIVIC SENSE</h2>
-          <div className="cs-header-subrow">
-            <span className="cs-header-subtitle">Your AI Guide to Understanding India.</span>
-            {isAvailable && (
-              <span
-                className="cs-status-dot"
-                title="Civic Sense AI service is available"
-                aria-label="Service available"
-              />
-            )}
-          </div>
+          <h2 className="cs-header-title">Civic Sense</h2>
+          <p className="cs-header-subtitle">
+            {isAvailable ? "Ask anything. I bring receipts." : "Offline right now. Even I need a break."}
+          </p>
         </div>
       </div>
 
-      <div className="cs-menu-wrap" ref={menuWrapRef}>
-        <button
-          type="button"
-          className="cs-menu-trigger"
-          aria-label="Civic Sense menu"
-          aria-haspopup="menu"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <circle cx="5.5" cy="12" r="1.8" />
-            <circle cx="12" cy="12" r="1.8" />
-            <circle cx="18.5" cy="12" r="1.8" />
-          </svg>
-        </button>
+      <div className="cs-header-actions">
+        <div className="cs-menu-wrap" ref={menuWrapRef}>
+          <button
+            type="button"
+            className="cs-menu-trigger"
+            aria-label="Civic Sense options"
+            aria-haspopup="menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="5.5" cy="12" r="1.8" />
+              <circle cx="12" cy="12" r="1.8" />
+              <circle cx="18.5" cy="12" r="1.8" />
+            </svg>
+          </button>
 
-        {menuOpen && (
-          <div className="cs-menu-dropdown" role="menu">
-            <button
-              type="button"
-              className="cs-menu-item"
-              role="menuitem"
-              onClick={() => {
-                setMenuOpen(false);
-                onNewConversation();
-              }}
-            >
-              New conversation
-            </button>
-            <button
-              type="button"
-              className="cs-menu-item"
-              role="menuitem"
-              onClick={() => {
-                setMenuOpen(false);
-                onClearConversation();
-              }}
-            >
-              Clear conversation
-            </button>
-            <button
-              type="button"
-              className="cs-menu-item"
-              role="menuitem"
-              onClick={() => {
-                onToggleDepth();
-                setMenuOpen(false);
-              }}
-            >
-              {responseDepth === "concise"
-                ? "Switch to Detailed answers"
-                : "Switch to Concise answers"}
-            </button>
-            <div className="cs-menu-divider" />
-            <button
-              type="button"
-              className="cs-menu-item cs-menu-item-danger"
-              role="menuitem"
-              onClick={() => {
-                setMenuOpen(false);
-                onClose();
-              }}
-            >
-              Close chatbot
-            </button>
-          </div>
+          {menuOpen && (
+            <div className="cs-menu-dropdown" role="menu">
+              <button
+                type="button"
+                className="cs-menu-item"
+                role="menuitem"
+                onClick={() => {
+                  setMenuOpen(false);
+                  onNewConversation();
+                }}
+              >
+                Start over
+              </button>
+              <button
+                type="button"
+                className="cs-menu-item"
+                role="menuitem"
+                onClick={() => {
+                  onToggleDepth();
+                  setMenuOpen(false);
+                }}
+              >
+                {responseDepth === "concise" ? "Give me the long version" : "Give me the short version"}
+              </button>
+            </div>
+          )}
+        </div>
+
+        {onClose && (
+          <button type="button" className="cs-menu-trigger" aria-label="Close Civic Sense" onClick={onClose}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
         )}
       </div>
     </header>

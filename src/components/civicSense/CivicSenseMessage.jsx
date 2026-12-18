@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import { renderSafeCivicContent } from "./civicSenseContextMap";
-import { CivicSenseIcon, GoldDoubleCheckIcon } from "./CivicSenseIcon";
 
 export function formatMessageTime(isoOrDate) {
   if (!isoOrDate) return "";
@@ -34,10 +33,7 @@ export default function CivicSenseMessage({
       <div className="cs-msg-row cs-msg-row-user">
         <div className="cs-user-col">
           <div className="cs-bubble-user">{message.content}</div>
-          <div className="cs-meta-user">
-            {formattedTime && <span>{formattedTime}</span>}
-            <GoldDoubleCheckIcon />
-          </div>
+          {formattedTime && <div className="cs-meta-user">{formattedTime}</div>}
         </div>
       </div>
     );
@@ -45,21 +41,13 @@ export default function CivicSenseMessage({
 
   return (
     <div className="cs-msg-row cs-msg-row-bot">
-      <div className="cs-avatar-badge">
-        <CivicSenseIcon size={28} variant="badge" />
-      </div>
-
       <div className="cs-bot-col">
         <article className="cs-bubble-bot">
           {message.grounding?.usedLocalData && (
-            <div className="cs-grounding-tag verified">
-              CIVIQ Verified Context
-            </div>
+            <p className="cs-grounding-tag verified">Checked against CIVIQ records</p>
           )}
           {message.grounding?.mode === "STATIC_NAVIGATION" && (
-            <div className="cs-grounding-tag nav">
-              CIVIQ Navigation Guide
-            </div>
+            <p className="cs-grounding-tag nav">Where to look on CIVIQ</p>
           )}
 
           <div className="cs-bubble-content">
@@ -85,7 +73,7 @@ export default function CivicSenseMessage({
 
               {message.sources?.length > 0 && (
                 <div className="cs-sources-box">
-                  <div className="cs-sources-title">Sources</div>
+                  <p className="cs-sources-title">Receipts</p>
                   <ul className="cs-sources-list">
                     {message.sources.map((src, idx) => (
                       <li key={`${src.name}-${idx}`}>
@@ -126,7 +114,7 @@ export default function CivicSenseMessage({
                   disabled={isLoading}
                   onClick={onRegenerate}
                 >
-                  Regenerate
+                  Try again
                 </button>
               )}
             </div>

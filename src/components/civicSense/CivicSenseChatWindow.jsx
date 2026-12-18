@@ -14,7 +14,7 @@ const WELCOME_MESSAGE = {
   role: "assistant",
   isWelcome: true,
   content:
-    "Namaste! 👋\n\nI'm Civic Sense, your AI guide to understanding India.\n\nHow can I help you today?",
+    "So you got a forward.\n\nPaste it here and I'll check it against the public record: affidavits, budgets, the Constitution. If it holds up, I'll say so. If it doesn't, you get the receipts.",
 };
 
 export default function CivicSenseChatWindow({
@@ -32,7 +32,6 @@ export default function CivicSenseChatWindow({
   copiedMsgId,
   onToggleDepth,
   onNewConversation,
-  onClearConversation,
   onClose,
   onCopy,
   onRegenerate,
@@ -61,7 +60,7 @@ export default function CivicSenseChatWindow({
     <section
       className={windowClass}
       role={isEmbedded ? undefined : "dialog"}
-      aria-label="Civic Sense AI Assistant"
+      aria-label="Civic Sense"
       data-testid="civic-sense-drawer"
     >
       <CivicSenseHeader
@@ -69,8 +68,7 @@ export default function CivicSenseChatWindow({
         responseDepth={responseDepth}
         onToggleDepth={onToggleDepth}
         onNewConversation={onNewConversation}
-        onClearConversation={onClearConversation}
-        onClose={onClose}
+        onClose={isEmbedded ? null : onClose}
       />
 
       <div className="cs-messages-area" ref={scrollAreaRef}>

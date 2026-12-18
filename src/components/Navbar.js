@@ -9,11 +9,19 @@ import { useAuth } from "@/context/AuthContext";
 import LanguageSelector from "./LanguageSelector";
 
 const NAV_LINKS = [
-  { href: "/fact-check", label: "Fact Check" },
-  { href: "/comparison", label: "Comparison" },
-  { href: "/scanner", label: "Scanner" },
-  { href: "/investigations", label: "Investigations" },
+  { href: "/fact-check", label: "Fact checks" },
+  { href: "/comparison", label: "Compare" },
+  { href: "/scanner", label: "MP records" },
+  { href: "/investigations", label: "Reports" },
 ];
+
+export function Wordmark() {
+  return (
+    <Link href="/" className="wordmark" aria-label="CIVIQ home">
+      civiq<span aria-hidden="true">.</span>
+    </Link>
+  );
+}
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -28,6 +36,10 @@ export default function Navbar() {
     setMounted(true);
   }, []);
 
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
   const handleLogout = async () => {
     setLoggingOut(true);
     setMobileOpen(false);
@@ -37,269 +49,80 @@ export default function Navbar() {
   };
 
   const showAuthed = mounted && !isLoading && isAuthenticated && Boolean(user);
+  const isActive = (href) => pathname === href || pathname?.startsWith(`${href}/`);
 
   return (
-    <header
-      style={{
-        position: "sticky",
-        top: 0,
-        zIndex: 50,
-        backgroundColor: "var(--civiq-ivory)",
-        borderBottom: "1px solid var(--civiq-border)",
-        color: "var(--civiq-charcoal)",
-      }}
-    >
-      <div
-        style={{
-          maxWidth: 1160,
-          margin: "0 auto",
-          padding: "0 1.5rem",
-          height: 68,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "1.5rem",
-        }}
-      >
-        <Link
-          href="/"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "0.55rem",
-            fontWeight: 700,
-            color: "#17181D",
-            flexShrink: 0,
-          }}
-          aria-label="CIVIQ home"
-        >
-<<<<<<< Updated upstream
-          <span
-            aria-hidden="true"
-            style={{
-              width: 24,
-              height: 24,
-              borderRadius: 6,
-              backgroundColor: "#D7141E",
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <span style={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: "#FFFFFF" }} />
-          </span>
-          <span style={{ fontFamily: '"Poppins", "Inter", sans-serif', fontSize: "1.05rem", letterSpacing: "0.02em" }}>
-            CIVIQ
-          </span>
-=======
-          <img
-            src="/images/civiq-logo.png"
-            alt="CIVIQ — Understand India. Decide Better."
-            style={{ height: 42, width: "auto", objectFit: "contain", display: "block" }}
-          />
->>>>>>> Stashed changes
-        </Link >
+    <header className="site-nav">
+      <div className="site-wrap site-nav-row">
+        <Wordmark />
 
-        <nav className="navbar-links" aria-label="Primary navigation" style={{ gap: "1.5rem" }}>
-          {NAV_LINKS.map((item) => {
-            const active = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                style={{
-                  fontSize: "0.88rem",
-                  fontWeight: active ? 700 : 500,
-                  color: active ? "#D7141E" : "#5D6068",
-                }}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+        <nav className="site-nav-links" aria-label="Primary navigation">
+          {NAV_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "0.65rem" }}>
+        <div className="site-nav-actions">
           <LanguageSelector compact id="navbar-lang-select" />
           {showAuthed ? (
             <>
-              <span
-                className="navbar-links"
-                style={{
-                  fontSize: "0.84rem",
-                  fontWeight: 600,
-                  color: "#17233B",
-                  alignItems: "center",
-                  gap: "0.4rem",
-                }}
-              >
-                <span>{user.fullName}</span>
-                <RoleGuard allowedRoles={["ADMIN"]}>
-                  <span
-                    className="civiq-badge civiq-badge-gold"
-                    style={{ fontSize: "0.68rem", padding: "0.12rem 0.45rem" }}
-                  >
-                    ADMIN
-                  </span>
-                </RoleGuard>
-              </span>
-
-              <Link
-                href="/profile"
-                style={{
-                  fontSize: "0.84rem",
-                  fontWeight: pathname === "/profile" ? 700 : 600,
-                  color: pathname === "/profile" ? "#D7141E" : "#17181D",
-                  padding: "0.4rem 0.65rem",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                Profile
+              <Link href="/profile" className="site-nav-account" aria-current={isActive("/profile") ? "page" : undefined}>
+                {user.fullName}
+                <RoleGuard allowedRoles={["ADMIN"]}> · admin</RoleGuard>
               </Link>
-
-              <button
-                type="button"
-                onClick={handleLogout}
-                disabled={loggingOut}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  borderRadius: "999px",
-                  backgroundColor: "#D7141E",
-                  color: "#FFFFFF",
-                  fontSize: "0.83rem",
-                  fontWeight: 600,
-                  padding: "0.46rem 1.05rem",
-                  border: "none",
-                  cursor: "pointer",
-                  whiteSpace: "nowrap",
-                  opacity: loggingOut ? 0.75 : 1,
-                }}
-              >
-                {loggingOut ? "..." : "Logout"}
+              <button type="button" onClick={handleLogout} disabled={loggingOut} className="site-btn site-btn-quiet">
+                {loggingOut ? "Signing out…" : "Sign out"}
               </button>
             </>
           ) : (
-            <>
-              <Link
-                href="/register"
-                className="navbar-links"
-                style={{
-                  fontSize: "0.84rem",
-                  fontWeight: pathname === "/register" ? 700 : 600,
-                  color: pathname === "/register" ? "#D7141E" : "#5D6068",
-                  padding: "0.4rem 0.5rem",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                Register
-              </Link>
-              <Link
-                href="/login"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  borderRadius: "999px",
-                  backgroundColor: "#D7141E",
-                  color: "#FFFFFF",
-                  fontSize: "0.85rem",
-                  fontWeight: 600,
-                  padding: "0.5rem 1.15rem",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                Login
-              </Link>
-            </>
+            <Link href="/login" className="site-btn site-btn-ink site-nav-signin">
+              Sign in
+            </Link>
           )}
 
           <button
             type="button"
-            className="nav-hamburger"
+            className="site-nav-toggle"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label="Toggle menu"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
+            aria-controls="site-nav-menu"
           >
             {mobileOpen ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
           </button>
         </div>
-      </div >
+      </div>
 
-    { mobileOpen && (
-      <div
-        style={{
-          backgroundColor: "#FFFAF3",
-          borderTop: "1px solid #EADFCF",
-          padding: "0.85rem 1.5rem 1.15rem",
-          display: "flex",
-          flexDirection: "column",
-          gap: "0.45rem",
-        }}
-      >
-        {NAV_LINKS.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            onClick={() => setMobileOpen(false)}
-            style={{
-              padding: "0.45rem 0.25rem",
-              fontSize: "0.92rem",
-              fontWeight: pathname === item.href ? 700 : 500,
-              color: pathname === item.href ? "#D7141E" : "#17181D",
-            }}
-          >
-            {item.label}
-          </Link>
-        ))}
-
-        <div style={{ borderTop: "1px solid #EADFCF", marginTop: "0.45rem", paddingTop: "0.6rem", display: "flex", flexDirection: "column", gap: "0.45rem" }}>
+      {mobileOpen && (
+        <nav id="site-nav-menu" className="site-nav-menu" aria-label="Menu">
+          {NAV_LINKS.map((item) => (
+            <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+              {item.label}
+            </Link>
+          ))}
           {showAuthed ? (
             <>
-              <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "#17233B", padding: "0.2rem 0.25rem" }}>
-                Signed in as {user.fullName}
-                <RoleGuard allowedRoles={["ADMIN"]}> ({user.role})</RoleGuard>
-              </div>
-              <Link
-                href="/profile"
-                onClick={() => setMobileOpen(false)}
-                style={{ padding: "0.4rem 0.25rem", fontSize: "0.92rem", fontWeight: pathname === "/profile" ? 700 : 600, color: pathname === "/profile" ? "#D7141E" : "#17181D" }}
-              >
-                Profile
-              </Link>
-              <button
-                type="button"
-                onClick={handleLogout}
-                disabled={loggingOut}
-                className="btn-primary btn-sm"
-                style={{ alignSelf: "flex-start", marginTop: "0.2rem" }}
-              >
-                {loggingOut ? "Signing out..." : "Logout"}
+              <Link href="/profile">Your profile</Link>
+              <button type="button" onClick={handleLogout} disabled={loggingOut} className="site-btn site-btn-ink">
+                {loggingOut ? "Signing out…" : "Sign out"}
               </button>
             </>
           ) : (
             <>
-              <Link
-                href="/login"
-                onClick={() => setMobileOpen(false)}
-                style={{ padding: "0.4rem 0.25rem", fontSize: "0.92rem", fontWeight: 600, color: "#17181D" }}
-              >
-                Login
-              </Link>
-              <Link
-                href="/register"
-                onClick={() => setMobileOpen(false)}
-                style={{ padding: "0.4rem 0.25rem", fontSize: "0.92rem", fontWeight: 600, color: "#D7141E" }}
-              >
-                Register
+              <Link href="/register">Create an account</Link>
+              <Link href="/login" className="site-btn site-btn-ink">
+                Sign in
               </Link>
             </>
           )}
-        </div>
-      </div>
-    )
-}
-    </header >
+        </nav>
+      )}
+    </header>
   );
 }

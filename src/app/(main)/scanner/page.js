@@ -21,12 +21,9 @@ export default function ScannerPage() {
     <section style={{ backgroundColor: "#FFFAF3", padding: "3.25rem 0 4.5rem" }}>
       <div className="civiq-container" style={{ maxWidth: 960 }}>
         <div style={{ marginBottom: "2rem" }}>
-          <span className="civiq-badge civiq-badge-gold" style={{ marginBottom: "0.7rem" }}>
-            Public Record Lookup (Sample)
-          </span>
           <h1
             style={{
-              fontFamily: '"Poppins", "Inter", sans-serif',
+              fontFamily: "var(--font-serif)",
               fontSize: "clamp(1.9rem, 3.5vw, 2.65rem)",
               color: "#17181D",
               marginBottom: "0.6rem",
@@ -83,7 +80,7 @@ export default function ScannerPage() {
               </p>
             ) : (
               <div>
-                <h2 style={{ fontFamily: '"Poppins", "Inter", sans-serif', fontSize: "1.15rem", marginBottom: "0.4rem" }}>
+                <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "1.15rem", marginBottom: "0.4rem" }}>
                   {result.name} &mdash; {result.tag} (Sample)
                 </h2>
                 <p style={{ fontSize: "0.88rem", color: "#5D6068", marginBottom: "0.6rem" }}>

@@ -3,11 +3,11 @@
 import React from "react";
 
 export const DEFAULT_WELCOME_SUGGESTIONS = [
-  "Explain the Indian Constitution.",
-  "How does Parliament work?",
-  "How is India's economy performing?",
-  "What are India's national rankings?",
-  "How can I evaluate my elected representative?",
+  "Is the voting age in India really 21?",
+  "What does my MP actually do with ₹5 crore a year?",
+  "Explain the Constitution like I skipped civics class.",
+  "Is the economy doing as well as the speeches say?",
+  "How do I check my MP's declared criminal cases?",
 ];
 
 export default function CivicSenseSuggestions({
@@ -17,6 +17,7 @@ export default function CivicSenseSuggestions({
 }) {
   return (
     <div className="cs-suggestions-group" aria-label="Suggested questions">
+      <p className="cs-suggestions-title">Or start with one of these</p>
       {suggestions.map((question) => (
         <button
           key={question}

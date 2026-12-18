@@ -344,7 +344,7 @@ export default function MpladsTrackerPanel() {
           />
         ) : (
           <>
-            <div className="civiq-table-wrap">
+            <div className="civiq-table-wrap civiq-table-fit">
               <table className="civiq-table">
                 <thead>
                   <tr>
@@ -540,7 +540,7 @@ export default function MpladsTrackerPanel() {
           />
         ) : (
           <>
-            <div className="civiq-table-wrap">
+            <div className="civiq-table-wrap civiq-table-fit">
               <table className="civiq-table">
                 <thead>
                   <tr>

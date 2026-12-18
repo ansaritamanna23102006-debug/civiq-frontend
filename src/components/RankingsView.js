@@ -34,21 +34,12 @@ function withLiveRanks(base, ranks) {
 }
 
 const STATE_SORT_KEYS = [
-<<<<<<< Updated upstream
-  { id: "developmentScore", label: "SDG India Index 2023-24 (NITI Aayog)", desc: true },
-  { id: "gdpLakhCr", label: "Economy (GSDP)", desc: true },
-  { id: "literacy", label: "Literacy Rate", desc: true },
-  { id: "eduIndex", label: "Education Index", desc: true },
-  { id: "healthIndex", label: "Healthcare Index", desc: true },
-  { id: "crimeRate", label: "Lowest Crime Index", desc: false },
-=======
   { id: "literacy", label: "Literacy (PLFS 2023–24)", desc: true },
   { id: "gdpLakhCr", label: "GSDP (FY 2023–24)", desc: true },
   { id: "pop2026", label: "Projected Pop. (2026)", desc: true },
   { id: "pop2011", label: "Census Pop. (2011)", desc: true },
   { id: "instBirths", label: "Institutional Births (NFHS-5)", desc: true },
   { id: "immunization", label: "Immunization (NFHS-5)", desc: true },
->>>>>>> Stashed changes
 ];
 
 export default function RankingsView() {
@@ -239,7 +230,7 @@ export default function RankingsView() {
                 description={`Sorted by ${STATE_SORT_KEYS.find((k) => k.id === stateMetric)?.label}.`}
               />
 
-              <div className="civiq-table-wrap">
+              <div className="civiq-table-wrap civiq-table-fit">
                 <table className="civiq-table">
                   <thead>
                     <tr>
@@ -410,7 +401,7 @@ export default function RankingsView() {
               </div>
             </div>
 
-            <div className="civiq-table-wrap" style={{ marginBottom: "3rem" }}>
+            <div className="civiq-table-wrap civiq-table-fit" style={{ marginBottom: "3rem" }}>
               <table className="civiq-table">
                 <thead>
                   <tr>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { apiRequest } from "@/lib/apiClient";
@@ -28,6 +28,13 @@ function ensureSessionId() {
   return existing;
 }
 
+// How far (px) a rect must move to sit fully inside the viewport
+function viewportNudge(rect) {
+  const dx = Math.max(0, -rect.left) - Math.max(0, rect.right - window.innerWidth);
+  const dy = Math.max(0, -rect.top) - Math.max(0, rect.bottom - window.innerHeight);
+  return { dx, dy };
+}
+
 export default function CivicSenseWidget({ isEmbedded = false }) {
   const pathname = usePathname() || "/";
   const { isAuthenticated } = useAuth();
@@ -46,6 +53,57 @@ export default function CivicSenseWidget({ isEmbedded = false }) {
   const [copiedMsgId, setCopiedMsgId] = useState(null);
 
   const closeTimerRef = useRef(null);
+
+  // Drag: offset from the default bottom-right anchor; header (open) or launcher (closed) is the handle
+  const rootRef = useRef(null);
+  const dragRef = useRef(null);
+  const draggedRef = useRef(false);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+
+  const handleDragStart = (e) => {
+    if (e.button !== 0) return;
+    const onHandle = e.target.closest(".cs-header, .cs-launcher-circle");
+    if (!onHandle || e.target.closest(".cs-menu-wrap")) return;
+    const rect = rootRef.current.getBoundingClientRect();
+    dragRef.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      base: offset,
+      minX: offset.x - rect.left,
+      maxX: offset.x + window.innerWidth - rect.right,
+      minY: offset.y - rect.top,
+      maxY: offset.y + window.innerHeight - rect.bottom,
+    };
+    draggedRef.current = false;
+  };
+
+  const handleDragMove = (e) => {
+    const d = dragRef.current;
+    if (!d) return;
+    const mx = e.clientX - d.startX;
+    const my = e.clientY - d.startY;
+    if (!draggedRef.current) {
+      if (Math.hypot(mx, my) < 5) return; // below this it's a click, not a drag
+      draggedRef.current = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    setOffset({
+      x: Math.min(d.maxX, Math.max(d.minX, d.base.x + mx)),
+      y: Math.min(d.maxY, Math.max(d.minY, d.base.y + my)),
+    });
+  };
+
+  const handleDragEnd = () => {
+    dragRef.current = null;
+  };
+
+  // Opening grows the window up-left from the anchor; pull it back on screen if needed
+  useLayoutEffect(() => {
+    if (!rootRef.current || (offset.x === 0 && offset.y === 0)) return;
+    const { dx, dy } = viewportNudge(rootRef.current.getBoundingClientRect());
+    if (dx || dy) setOffset((o) => ({ x: o.x + dx, y: o.y + dy }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -271,7 +329,6 @@ export default function CivicSenseWidget({ isEmbedded = false }) {
             setResponseDepth((d) => (d === "concise" ? "detailed" : "concise"))
           }
           onNewConversation={resetConversation}
-          onClearConversation={resetConversation}
           onClose={closeChat}
           onCopy={handleCopy}
           onRegenerate={handleRegenerate}
@@ -288,8 +345,22 @@ export default function CivicSenseWidget({ isEmbedded = false }) {
 
   return (
     <div
+      ref={rootRef}
       className={`cs-widget-root ${isOpen ? "is-open" : ""}`}
       data-testid="civic-sense-widget"
+      style={{ transform: `translate(${offset.x}px, ${offset.y}px)` }}
+      onPointerDown={handleDragStart}
+      onPointerMove={handleDragMove}
+      onPointerUp={handleDragEnd}
+      onPointerCancel={handleDragEnd}
+      onClickCapture={(e) => {
+        // a drag that ends on the launcher must not also toggle it
+        if (draggedRef.current) {
+          e.preventDefault();
+          e.stopPropagation();
+          draggedRef.current = false;
+        }
+      }}
     >
       <CivicSenseChatWindow
         isOpen={isOpen}
@@ -308,7 +379,6 @@ export default function CivicSenseWidget({ isEmbedded = false }) {
           setResponseDepth((d) => (d === "concise" ? "detailed" : "concise"))
         }
         onNewConversation={resetConversation}
-        onClearConversation={resetConversation}
         onClose={closeChat}
         onCopy={handleCopy}
         onRegenerate={handleRegenerate}

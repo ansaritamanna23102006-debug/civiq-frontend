@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   AwardIcon,
-  BellIcon,
   BookOpenIcon,
   CloseIcon,
   FileTextIcon,
@@ -24,7 +23,7 @@ import { RoleGuard } from "./ProtectedRoute";
 import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
 import LanguageSelector from "./LanguageSelector";
-import Footer from "./Footer";
+import { Wordmark } from "./Navbar";
 
 const SIDEBAR_GROUPS = [
   {
@@ -120,133 +119,72 @@ function SidebarBody({
       {/* Brand Lockup */}
       <div
         style={{
-          padding: "0.75rem 0.9rem",
+          height: 68,
+          padding: "0 1.3rem",
           borderBottom: "1px solid var(--civiq-border)",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
           gap: "0.5rem",
-          background: "#FFFFFF",
         }}
       >
-        <Link
-          href="/"
-          onClick={onNavigate}
-          aria-label="CIVIQ home"
-          style={{ display: "flex", alignItems: "center", minWidth: 0, flex: 1 }}
-        >
-<<<<<<< Updated upstream
-          <span
-            aria-hidden="true"
+        <Wordmark />
+
+        {onCloseDrawer && (
+          <button
+            type="button"
+            onClick={onCloseDrawer}
+            aria-label="Close navigation menu"
             style={{
               width: 32,
               height: 32,
-              borderRadius: "9px",
-              background: "var(--civiq-red)",
-              color: "var(--civiq-white)",
+              borderRadius: 8,
+              border: "1px solid var(--civiq-border)",
+              background: "var(--civiq-white)",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              fontWeight: 800,
-              fontSize: "0.9rem",
-              boxShadow: "0 2px 6px rgba(215, 20, 30, 0.25)",
-              flexShrink: 0,
+              cursor: "pointer",
             }}
           >
-            <span
-              style={{
-                width: 12,
-                height: 12,
-                borderRadius: "50%",
-                border: "2.5px solid var(--civiq-gold)",
-                background: "var(--civiq-white)",
-              }}
-            />
-          </span>
-          <div style={{ lineHeight: 1.1 }}>
-            <div
-              style={{
-                fontFamily: "var(--font-serif)",
-                fontSize: "1.12rem",
-                fontWeight: 700,
-                color: "var(--civiq-charcoal)",
-                letterSpacing: "0.01em",
-              }}
-            >
-              CIVIQ
-            </div>
-            <div style={{ fontSize: "0.66rem", fontWeight: 600, color: "var(--civiq-text-muted)" }}>
-              Understand India. Decide Better.
+            <CloseIcon size={16} />
+          </button>
+        )}
+      </div>
+
+      {/* Navigation */}
+      <nav className="civiq-sidebar-nav" aria-label="Platform sections">
+        {SIDEBAR_GROUPS.map((group) => (
+          <div key={group.label} className="civiq-sidebar-group">
+            <div className="civiq-sidebar-group-label">{group.label}</div>
+            <div className="civiq-sidebar-group-items">
+              {group.items.map((item) => {
+                const active = isNavActive(pathname, item.match);
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={onNavigate}
+                    className={`civiq-sidebar-link ${active ? "active" : ""}`}
+                  >
+                    <span className="civiq-sidebar-icon" aria-hidden="true">
+                      <Icon size={16} />
+                    </span>
+                    <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      {t(item.label)}
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
           </div>
-=======
-          <img
-            src="/images/civiq-logo.png"
-            alt="CIVIQ — Understand India. Decide Better."
-            style={{ width: "100%", maxWidth: 210, height: "auto", maxHeight: 54, objectFit: "contain", objectPosition: "left center", display: "block" }}
-          />
->>>>>>> Stashed changes
-        </Link >
+        ))}
+      </nav>
 
-    { onCloseDrawer && (
-      <button
-        type="button"
-        onClick={onCloseDrawer}
-        aria-label="Close navigation menu"
-        style={{
-          width: 32,
-          height: 32,
-          borderRadius: 8,
-          border: "1px solid var(--civiq-border)",
-          background: "var(--civiq-white)",
-          display: "inline-flex",
-          alignItems: "center",
-          justifyContent: "center",
-          cursor: "pointer",
-        }}
-      >
-        <CloseIcon size={16} />
-      </button>
-    )
-}
-      </div >
-
-  {/* Navigation */ }
-  < nav className = "civiq-sidebar-nav" aria - label="Platform sections" >
-  {
-    SIDEBAR_GROUPS.map((group) => (
-      <div key={group.label} className="civiq-sidebar-group">
-        <div className="civiq-sidebar-group-label">{group.label}</div>
-        <div className="civiq-sidebar-group-items">
-          {group.items.map((item) => {
-            const active = isNavActive(pathname, item.match);
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={onNavigate}
-                className={`civiq-sidebar-link ${active ? "active" : ""}`}
-              >
-                <span className="civiq-sidebar-icon" aria-hidden="true">
-                  <Icon size={16} />
-                </span>
-                <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                  {t(item.label)}
-                </span>
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-    ))
-  }
-      </nav >
-
-  {/* Account Controls in Sidebar Footer */ }
-  < div className = "civiq-sidebar-footer" data - testid="sidebar-account-footer" >
-  {
-    showAuthed?(
+      {/* Account Controls in Sidebar Footer */}
+      <div className="civiq-sidebar-footer" data-testid="sidebar-account-footer">
+        {showAuthed ? (
           <>
             <div className="civiq-sidebar-user-card">
               <div className="civiq-sidebar-avatar" aria-hidden="true">
@@ -259,9 +197,7 @@ function SidebarBody({
                     Citizen Account
                   </span>
                   <RoleGuard allowedRoles={["ADMIN"]}>
-                    <span className="civiq-badge civiq-badge-gold" style={{ fontSize: "0.62rem", padding: "0.06rem 0.35rem" }}>
-                      ADMIN
-                    </span>
+                    <span style={{ fontSize: "0.69rem", color: "var(--civiq-text-muted)" }}>· admin</span>
                   </RoleGuard>
                 </div>
               </div>
@@ -287,17 +223,17 @@ function SidebarBody({
             </div>
           </>
         ) : (
-  <div className="civiq-sidebar-account-actions">
-    <Link href="/login" onClick={onNavigate} className="btn-secondary btn-sm" style={{ flex: 1 }}>
-      {t("Login")}
-    </Link>
-    <Link href="/register" onClick={onNavigate} className="btn-primary btn-sm" style={{ flex: 1 }}>
-      {t("Register")}
-    </Link>
-  </div>
-)}
-      </div >
-    </div >
+          <div className="civiq-sidebar-account-actions">
+            <Link href="/login" onClick={onNavigate} className="btn-secondary btn-sm" style={{ flex: 1 }}>
+              {t("Login")}
+            </Link>
+            <Link href="/register" onClick={onNavigate} className="btn-primary btn-sm" style={{ flex: 1 }}>
+              {t("Register")}
+            </Link>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -378,23 +314,19 @@ export default function AppShell({ children }) {
               <MenuIcon size={18} />
             </button>
 
-            <Link href="/" className="civiq-topbar-logo" aria-label="CIVIQ home">
-              <img
-                src="/images/civiq-logo.png"
-                alt="CIVIQ — Understand India. Decide Better."
-                style={{ height: 34, width: "auto", objectFit: "contain", display: "block" }}
-              />
-            </Link>
+            <span className="civiq-topbar-logo">
+              <Wordmark />
+            </span>
 
             <nav aria-label="Breadcrumb" style={{ display: "flex", alignItems: "center", gap: "0.45rem", fontSize: "0.84rem", minWidth: 0 }}>
-              <span style={{ color: "var(--civiq-text-muted)", fontWeight: 600, whiteSpace: "nowrap" }}>
+              <span style={{ color: "var(--civiq-text-muted)", whiteSpace: "nowrap" }}>
                 {breadcrumb.section}
               </span>
-              <span aria-hidden="true" style={{ color: "var(--civiq-text-muted)" }}>&gt;</span>
+              <span aria-hidden="true" style={{ color: "var(--civiq-text-muted)" }}>/</span>
               <span
                 style={{
                   color: "var(--civiq-charcoal)",
-                  fontWeight: 700,
+                  fontWeight: 500,
                   overflow: "hidden",
                   textOverflow: "ellipsis",
                   whiteSpace: "nowrap",
@@ -412,14 +344,12 @@ export default function AppShell({ children }) {
               className="civiq-topbar-pill"
               title="View official CIVIQ data sources & methodology"
             >
-              <BellIcon size={15} />
               <span className="civiq-topbar-pill-text">{t("Verified Sources")}</span>
             </Link>
           </div>
         </header>
 
         <main style={{ flex: 1 }}>{children}</main>
-        <Footer />
       </div>
     </div>
   );

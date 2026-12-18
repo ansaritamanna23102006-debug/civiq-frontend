@@ -685,19 +685,24 @@
   z-index: 6;
 }
 
-.cbook-seg-next-1 .is-front::after { animation: cbookSheenInner 0.78s ease-in-out forwards; }
-.cbook-seg-next-2 .is-front::after { animation: cbookSheenMid 0.78s ease-in-out forwards; }
-.cbook-seg-next-3 .is-front::after { animation: cbookSheenOuter 0.78s ease-in-out forwards; }
-.cbook-seg-next-1 .is-back-next::after { animation: cbookSheenBackInner 0.78s ease-in-out forwards; }
-.cbook-seg-next-2 .is-back-next::after { animation: cbookSheenBackMid 0.78s ease-in-out forwards; }
-.cbook-seg-next-3 .is-back-next::after { animation: cbookSheenBackOuter 0.78s ease-in-out forwards; }
+/* Static gradients + opacity-only animation: gradients can't interpolate (they snap) and repaint every frame */
+.cbook-seg-face::after { opacity: 0; will-change: opacity; }
+.cbook-seg-next-1 .is-front::after,
+.cbook-seg-prev-1 .is-front::after { background: linear-gradient(to right, rgba(62, 34, 16, 0.14) 0%, rgba(62, 34, 16, 0.08) 100%); }
+.cbook-seg-next-2 .is-front::after,
+.cbook-seg-prev-2 .is-front::after { background: linear-gradient(to right, rgba(62, 34, 16, 0.08) 0%, rgba(62, 34, 16, 0.03) 100%); }
+.cbook-seg-next-3 .is-front::after,
+.cbook-seg-prev-3 .is-front::after { background: linear-gradient(to right, rgba(62, 34, 16, 0.03) 0%, transparent 100%); }
+.cbook-seg-next-1 .is-back-next::after,
+.cbook-seg-prev-1 .is-back-prev::after { background: linear-gradient(to left, rgba(62, 34, 16, 0.14) 0%, rgba(62, 34, 16, 0.08) 100%); }
+.cbook-seg-next-2 .is-back-next::after,
+.cbook-seg-prev-2 .is-back-prev::after { background: linear-gradient(to left, rgba(62, 34, 16, 0.08) 0%, rgba(62, 34, 16, 0.03) 100%); }
+.cbook-seg-next-3 .is-back-next::after,
+.cbook-seg-prev-3 .is-back-prev::after { background: linear-gradient(to left, rgba(62, 34, 16, 0.03) 0%, transparent 100%); }
 
-.cbook-seg-prev-1 .is-front::after { animation: cbookSheenInner 0.78s ease-in-out forwards; }
-.cbook-seg-prev-2 .is-front::after { animation: cbookSheenMid 0.78s ease-in-out forwards; }
-.cbook-seg-prev-3 .is-front::after { animation: cbookSheenOuter 0.78s ease-in-out forwards; }
-.cbook-seg-prev-1 .is-back-prev::after { animation: cbookSheenBackInner 0.78s ease-in-out forwards; }
-.cbook-seg-prev-2 .is-back-prev::after { animation: cbookSheenBackMid 0.78s ease-in-out forwards; }
-.cbook-seg-prev-3 .is-back-prev::after { animation: cbookSheenBackOuter 0.78s ease-in-out forwards; }
+.cbook-seg .is-front::after { animation: cbookSheenIn 0.78s ease-in-out forwards; }
+.cbook-seg .is-back-next::after,
+.cbook-seg .is-back-prev::after { animation: cbookSheenOut 0.78s ease-in-out forwards; }
 
 /* Subtle moving soft shadow cast onto underlying page beneath the turning sheet */
 .cbook-cast-shadow {
@@ -710,11 +715,15 @@
 }
 .cbook-cast-shadow-next {
   left: 50%;
-  animation: cbookCastShadowNext 0.78s cubic-bezier(0.42, 0.0, 0.24, 1) forwards;
+  background: linear-gradient(to right, rgba(34, 18, 10, 0.28) 0%, rgba(34, 18, 10, 0.12) 48%, transparent 100%);
+  will-change: opacity;
+  animation: cbookCastShadowFade 0.78s cubic-bezier(0.42, 0.0, 0.24, 1) forwards;
 }
 .cbook-cast-shadow-prev {
   left: 0;
-  animation: cbookCastShadowPrev 0.78s cubic-bezier(0.42, 0.0, 0.24, 1) forwards;
+  background: linear-gradient(to left, rgba(34, 18, 10, 0.28) 0%, rgba(34, 18, 10, 0.12) 48%, transparent 100%);
+  will-change: opacity;
+  animation: cbookCastShadowFade 0.78s cubic-bezier(0.42, 0.0, 0.24, 1) forwards;
 }
 
 /* Single continuous curve on spine sweep + smooth sine wave curl on outer strips */
@@ -766,46 +775,19 @@
   100% { transform: rotateY(0deg); }
 }
 
-@keyframes cbookSheenInner {
-  0%   { background: transparent; }
-  48%  { background: linear-gradient(to right, rgba(62, 34, 16, 0.12) 0%, rgba(62, 34, 16, 0.06) 100%); }
-  100% { background: linear-gradient(to right, rgba(62, 34, 16, 0.14) 0%, rgba(62, 34, 16, 0.08) 100%); }
-}
-@keyframes cbookSheenMid {
-  0%   { background: transparent; }
-  48%  { background: linear-gradient(to right, rgba(62, 34, 16, 0.06) 0%, rgba(255, 255, 255, 0.12) 60%, rgba(255, 255, 255, 0.16) 100%); }
-  100% { background: linear-gradient(to right, rgba(62, 34, 16, 0.08) 0%, rgba(62, 34, 16, 0.03) 100%); }
-}
-@keyframes cbookSheenOuter {
-  0%   { background: transparent; }
-  48%  { background: linear-gradient(to right, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 70%, rgba(62, 34, 16, 0.04) 100%); }
-  100% { background: linear-gradient(to right, rgba(62, 34, 16, 0.03) 0%, transparent 100%); }
-}
-@keyframes cbookSheenBackInner {
-  0%   { background: linear-gradient(to left, rgba(62, 34, 16, 0.14) 0%, rgba(62, 34, 16, 0.08) 100%); }
-  55%  { background: linear-gradient(to left, rgba(62, 34, 16, 0.1) 0%, rgba(62, 34, 16, 0.04) 100%); }
-  100% { background: transparent; }
-}
-@keyframes cbookSheenBackMid {
-  0%   { background: linear-gradient(to left, rgba(62, 34, 16, 0.08) 0%, rgba(62, 34, 16, 0.03) 100%); }
-  55%  { background: linear-gradient(to left, rgba(62, 34, 16, 0.04) 0%, rgba(255, 255, 255, 0.1) 60%, rgba(255, 255, 255, 0.14) 100%); }
-  100% { background: transparent; }
-}
-@keyframes cbookSheenBackOuter {
-  0%   { background: linear-gradient(to left, rgba(62, 34, 16, 0.03) 0%, transparent 100%); }
-  55%  { background: linear-gradient(to left, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 75%, transparent 100%); }
-  100% { background: transparent; }
+@keyframes cbookSheenIn {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
 }
 
-@keyframes cbookCastShadowNext {
-  0%   { background: linear-gradient(to right, rgba(34, 18, 10, 0.28) 0%, rgba(34, 18, 10, 0.12) 48%, transparent 100%); opacity: 1; }
-  60%  { background: linear-gradient(to right, rgba(34, 18, 10, 0.18) 0%, transparent 58%); opacity: 0.65; }
+@keyframes cbookSheenOut {
+  0%   { opacity: 1; }
   100% { opacity: 0; }
 }
 
-@keyframes cbookCastShadowPrev {
-  0%   { background: linear-gradient(to left, rgba(34, 18, 10, 0.28) 0%, rgba(34, 18, 10, 0.12) 48%, transparent 100%); opacity: 1; }
-  60%  { background: linear-gradient(to left, rgba(34, 18, 10, 0.18) 0%, transparent 58%); opacity: 0.65; }
+@keyframes cbookCastShadowFade {
+  0%   { opacity: 1; }
+  60%  { opacity: 0.55; }
   100% { opacity: 0; }
 }
 

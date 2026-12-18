@@ -219,7 +219,7 @@ export default function PoliticsPage() {
           description="Summary of voter turnout, winning coalitions, and opposition strength across recent national elections."
         />
 
-        <div className="civiq-table-wrap">
+        <div className="civiq-table-wrap civiq-table-fit">
           <table className="civiq-table">
             <thead>
               <tr>

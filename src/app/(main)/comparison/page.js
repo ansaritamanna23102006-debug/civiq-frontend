@@ -3,10 +3,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { ChartCard, PageHeader, SectionHeading } from "@/components/UI";
 import { VerticalBarChart } from "@/components/Charts";
-<<<<<<< Updated upstream
-import MpComparePanel from "@/components/politics/MpComparePanel";
-import { POLITICAL_PARTIES } from "@/data/politicsData";
-=======
 import { ErrorState, LoadingState } from "@/components/DataStates";
 import { SearchIcon } from "@/components/Icons";
 import { CURRENT_GOVERNMENT, POLITICAL_PARTIES } from "@/data/politicsData";
@@ -25,6 +21,48 @@ function getInitials(name) {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
+const HONORIFICS = /\b(shri|smt|sushri|kumari|dr|prof|adv)\b\.?/g;
+function normalizeName(name) {
+  return String(name || "")
+    .toLowerCase()
+    .replace(HONORIFICS, " ")
+    .replace(/[^a-z ]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function formatCases(value) {
+  if (value === null || value === undefined) return "Not disclosed";
+  return `${value} declared case${value === 1 ? "" : "s"}`;
+}
+
+// PM / CM / Minister rosters carry no affidavit data: look the person up among 2024 MPs and MLAs by exact name
+function useDeclaredCases(name, enabled) {
+  const [result, setResult] = useState({ name: null, text: "" });
+  useEffect(() => {
+    if (!enabled || !name) return undefined;
+    const controller = new AbortController();
+    const search = normalizeName(name);
+    const opts = { signal: controller.signal };
+    Promise.all([
+      fetchLokSabhaMps({ search, limit: 10 }, opts).catch(() => null),
+      fetchMlas({ search, limit: 10 }, opts).catch(() => null),
+    ]).then(([mps, mlas]) => {
+      if (controller.signal.aborted) return;
+      const pool = [...(mps?.items || []), ...(mlas?.items || [])];
+      const match = pool.find((r) => normalizeName(r.name) === search);
+      setResult({
+        name,
+        text: match
+          ? `${formatCases(match.declaredCriminalCases)} (${match.personType === "MLA" ? "MLA" : "2024 Lok Sabha"} affidavit)`
+          : "No current MP/MLA affidavit on record",
+      });
+    });
+    return () => controller.abort();
+  }, [name, enabled]);
+  return result.name === name ? result.text : "Checking affidavits…";
+}
+
 const ROLE_SCOPES = [
   { id: "PM", label: "PM vs PM", desc: "Compare any two Prime Ministers of India" },
   { id: "CM", label: "CM vs CM", desc: "Compare sitting State / UT Chief Ministers" },
@@ -32,7 +70,6 @@ const ROLE_SCOPES = [
   { id: "MP", label: "MP vs MP", desc: "Compare any two 2024 Lok Sabha MPs (543 total)" },
   { id: "MLA", label: "MLA vs MLA", desc: "Compare State Legislative Assembly MLAs (4,078 total)" },
 ];
->>>>>>> Stashed changes
 
 export default function ComparisonPage() {
   const [mode, setMode] = useState("parties"); // "parties" | "politicians"
@@ -42,8 +79,6 @@ export default function ComparisonPage() {
   const [partyAId, setPartyAId] = useState(POLITICAL_PARTIES[0].id);
   const [partyBId, setPartyBId] = useState(POLITICAL_PARTIES[1]?.id || POLITICAL_PARTIES[0].id);
 
-<<<<<<< Updated upstream
-=======
   // PM vs PM list
   const pmList = useMemo(() => {
     const current = {
@@ -156,7 +191,7 @@ export default function ComparisonPage() {
     const timer = setTimeout(() => {
       fetchLokSabhaMps({ search: searchA, limit: 30 }, { signal: ctrl.signal })
         .then((res) => {
-          const rows = Array.isArray(res?.mps) ? res.mps : [];
+          const rows = Array.isArray(res?.items) ? res.items : Array.isArray(res?.mps) ? res.mps : [];
           setMpListA(rows);
           if (res?.pagination?.total) setMpTotal(res.pagination.total);
           if (rows.length > 0 && !rows.some((r) => r.slug === selectedAId)) {
@@ -184,7 +219,7 @@ export default function ComparisonPage() {
     const timer = setTimeout(() => {
       fetchLokSabhaMps({ search: searchB, limit: 30 }, { signal: ctrl.signal })
         .then((res) => {
-          const rows = Array.isArray(res?.mps) ? res.mps : [];
+          const rows = Array.isArray(res?.items) ? res.items : Array.isArray(res?.mps) ? res.mps : [];
           setMpListB(rows);
           if (rows.length > 0 && !rows.some((r) => r.slug === selectedBId)) {
             setSelectedBId(rows[1]?.slug || rows[0].slug);
@@ -207,7 +242,7 @@ export default function ComparisonPage() {
     const timer = setTimeout(() => {
       fetchMlas({ state: mlaStateA, search: searchA, limit: 30 }, { signal: ctrl.signal })
         .then((res) => {
-          const rows = Array.isArray(res?.mlas) ? res.mlas : [];
+          const rows = Array.isArray(res?.items) ? res.items : Array.isArray(res?.mlas) ? res.mlas : [];
           setMlaListA(rows);
           if (Array.isArray(res?.filters?.states)) setMlaStates(res.filters.states);
           if (res?.pagination?.total && !mlaStateA && !searchA) setMlaTotal(res.pagination.total);
@@ -236,7 +271,7 @@ export default function ComparisonPage() {
     const timer = setTimeout(() => {
       fetchMlas({ state: mlaStateB, search: searchB, limit: 30 }, { signal: ctrl.signal })
         .then((res) => {
-          const rows = Array.isArray(res?.mlas) ? res.mlas : [];
+          const rows = Array.isArray(res?.items) ? res.items : Array.isArray(res?.mlas) ? res.mlas : [];
           setMlaListB(rows);
           if (rows.length > 0 && !rows.some((r) => r.slug === selectedBId)) {
             setSelectedBId(rows[1]?.slug || rows[0].slug);
@@ -276,8 +311,6 @@ export default function ComparisonPage() {
       setSelectedBId(pmList[13]?.id || pmList[1]?.id || "");
     }
   }, [pmList, roleScope, selectedAId]);
-
->>>>>>> Stashed changes
   const partyA = useMemo(
     () => POLITICAL_PARTIES.find((p) => p.id === partyAId) || POLITICAL_PARTIES[0],
     [partyAId]
@@ -287,14 +320,7 @@ export default function ComparisonPage() {
     [partyBId]
   );
 
-<<<<<<< Updated upstream
-  const resetSelections = () => {
-    setPartyAId(POLITICAL_PARTIES[0].id);
-    setPartyBId(POLITICAL_PARTIES[1]?.id || POLITICAL_PARTIES[0].id);
-  };
 
-=======
->>>>>>> Stashed changes
   const partySeatChartData = [
     { label: "Lok Sabha Seats", a: partyA.lokSabhaSeats, b: partyB.lokSabhaSeats },
     { label: "Rajya Sabha Seats", a: partyA.rajyaSabhaSeats, b: partyB.rajyaSabhaSeats },
@@ -313,8 +339,6 @@ export default function ComparisonPage() {
     { label: "Institutional Overview", valA: partyA.overview, valB: partyB.overview },
   ];
 
-<<<<<<< Updated upstream
-=======
   // Filter local PM / CM / MINISTER options
   const filteredPoolA = useMemo(() => {
     const q = searchA.trim().toLowerCase();
@@ -385,6 +409,15 @@ export default function ComparisonPage() {
   const leaderA = filteredPoolA.find((x) => x.id === selectedAId) || filteredPoolA[0] || null;
   const leaderB = filteredPoolB.find((x) => x.id === selectedBId) || filteredPoolB[1] || filteredPoolB[0] || null;
 
+  const lookupCases = roleScope === "PM" || roleScope === "CM" || roleScope === "MINISTER";
+  const casesA = useDeclaredCases(leaderA?.name, lookupCases);
+  const casesB = useDeclaredCases(leaderB?.name, lookupCases);
+  const casesRow = {
+    label: "Declared Pending Criminal Cases (Not Convictions)",
+    valA: casesA,
+    valB: casesB,
+  };
+
   const leaderComparisonRows = useMemo(() => {
     if (!leaderA || !leaderB) return [];
     if (roleScope === "PM") {
@@ -393,6 +426,7 @@ export default function ComparisonPage() {
         { label: "Political Party", valA: leaderA.party, valB: leaderB.party },
         { label: "Tenure Period(s)", valA: leaderA.term, valB: leaderB.term },
         { label: "Background & Record", valA: leaderA.notes, valB: leaderB.notes },
+        casesRow,
       ];
     }
     if (roleScope === "CM") {
@@ -404,7 +438,12 @@ export default function ComparisonPage() {
         { label: "Legislative Assembly Seats", valA: `${leaderA.assemblySeats} seats`, valB: `${leaderB.assemblySeats} seats` },
         { label: "State Lok Sabha Seats", valA: `${leaderA.lokSabhaSeats} seats`, valB: `${leaderB.lokSabhaSeats} seats` },
         { label: "State Literacy Benchmark", valA: `${leaderA.literacy}%`, valB: `${leaderB.literacy}%` },
-        { label: "State Economy Indicator", valA: `₹ ${leaderA.gdpLakhCr} Lakh Cr`, valB: `₹ ${leaderB.gdpLakhCr} Lakh Cr` },
+        {
+          label: "State Economy Indicator",
+          valA: leaderA.gdpLakhCr !== null && leaderA.gdpLakhCr !== undefined ? `₹ ${leaderA.gdpLakhCr} Lakh Cr` : "Unavailable",
+          valB: leaderB.gdpLakhCr !== null && leaderB.gdpLakhCr !== undefined ? `₹ ${leaderB.gdpLakhCr} Lakh Cr` : "Unavailable",
+        },
+        casesRow,
       ];
     }
     if (roleScope === "MINISTER") {
@@ -417,6 +456,7 @@ export default function ComparisonPage() {
           valA: leaderA.portfolios?.join(" • ") || "—",
           valB: leaderB.portfolios?.join(" • ") || "—",
         },
+        casesRow,
       ];
     }
     // MP vs MP or MLA vs MLA (Real MyNeta live affidavit data!)
@@ -428,23 +468,21 @@ export default function ComparisonPage() {
       { label: "Constituency", valA: a.constituency || "—", valB: b.constituency || "—" },
       { label: "Political Party", valA: a.party || "—", valB: b.party || "—" },
       { label: "Declared Education", valA: a.education || "Not specified", valB: b.education || "Not specified" },
-      { label: "Declared Assets (MyNeta Affidavit)", valA: formatInrAmount(a.assets), valB: formatInrAmount(b.assets) },
+      { label: "Declared Assets (MyNeta Affidavit)", valA: formatInrAmount(a.declaredAssetsInr), valB: formatInrAmount(b.declaredAssetsInr) },
       {
         label: "Declared Pending Criminal Cases (Not Convictions)",
-        valA: a.criminalCases ?? "Not disclosed",
-        valB: b.criminalCases ?? "Not disclosed",
+        valA: formatCases(a.declaredCriminalCases),
+        valB: formatCases(b.declaredCriminalCases),
       },
       { label: "Primary Source", valA: "MyNeta / Election Affidavit Feed", valB: "MyNeta / Election Affidavit Feed" },
     ];
-  }, [roleScope, leaderA, leaderB]);
+  }, [roleScope, leaderA, leaderB, casesA, casesB]);
 
   const resetSelections = () => {
     setPartyAId(POLITICAL_PARTIES[0].id);
     setPartyBId(POLITICAL_PARTIES[1]?.id || POLITICAL_PARTIES[0].id);
     switchRoleScope(roleScope);
   };
-
->>>>>>> Stashed changes
   return (
     <div>
       <PageHeader
@@ -614,9 +652,6 @@ export default function ComparisonPage() {
             </div>
           </div>
         ) : (
-<<<<<<< Updated upstream
-          <MpComparePanel />
-=======
           <div>
             {/* Same-Office Strict Scope Filter Bar */}
             <div className="civiq-card" style={{ marginBottom: "1.5rem", padding: "1rem 1.2rem" }}>
@@ -807,7 +842,6 @@ export default function ComparisonPage() {
               </>
             )}
           </div>
->>>>>>> Stashed changes
         )}
       </div>
     </div>

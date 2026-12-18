@@ -109,9 +109,9 @@ export default function LoginPage() {
   return (
     <>
       <h1 id="login-heading" className="civiq-login-title">
-        Welcome <span>Back</span>
+        Sign in
       </h1>
-      <p className="civiq-login-subtitle">Sign in to continue to CIVIQ</p>
+      <p className="civiq-login-subtitle">Use the email you registered with.</p>
 
       {notice && (
         <div
@@ -242,7 +242,7 @@ export default function LoginPage() {
           disabled={submitting}
           style={{ opacity: submitting ? 0.78 : 1 }}
         >
-          <span>{submitting ? "Signing in..." : "Log In"}</span>
+          <span>{submitting ? "Signing in..." : "Sign in"}</span>
           {!submitting && <ArrowRightIcon size={17} />}
         </button>
       </form>
@@ -275,7 +275,7 @@ export default function LoginPage() {
       <div style={{ marginTop: "1.3rem", textAlign: "center", fontSize: "0.86rem", color: "#2D2A27" }}>
         Don&apos;t have an account?{" "}
         <Link href="/register" style={{ color: "#9E0D16", fontWeight: 700, textDecoration: "none" }}>
-          Create Account
+          Create an account
         </Link>
       </div>
     </>

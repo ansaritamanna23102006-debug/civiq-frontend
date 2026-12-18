@@ -2,6 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { Wordmark } from "./Navbar";
 
 export function CiviqOctagonMark({ size = 34 }) {
   return (
@@ -49,67 +51,26 @@ export function EyeIcon({ hidden }) {
 export default function AuthSplitScene({ children, headingId = "auth-heading" }) {
   return (
     <div className="civiq-login-page">
-      <svg
-        className="civiq-login-bg-svg"
-        viewBox="0 0 1024 576"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <defs>
-          <clipPath id="civiqRightSceneClip">
-            <polygon points="565,0 1024,0 1024,576 248,576" />
-          </clipPath>
-          <linearGradient id="civiqLoginSaffron" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#F5A645" />
-            <stop offset="100%" stopColor="#E48828" />
-          </linearGradient>
-          <linearGradient id="civiqLoginRed" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#8A070E" />
-            <stop offset="50%" stopColor="#A60F18" />
-            <stop offset="100%" stopColor="#BD1E14" />
-          </linearGradient>
-        </defs>
-
-        <polygon points="-800,-120 165,576 -800,576" fill="#FCE2C4" opacity="0.5" />
-        <polygon points="-800,0 95,576 -800,576" fill="#F9D5AE" opacity="0.38" />
-
-        <image
-          href="/images/civiq-login-parliament.jpg"
-          x="0"
-          y="0"
-          width="1024"
-          height="576"
-          preserveAspectRatio="none"
-          clipPath="url(#civiqRightSceneClip)"
-        />
-
-        <polygon points="478,0 487,0 179,576 171,576" fill="#FFFDF9" />
-        <polygon points="447,0 478,0 171,576 151,576" fill="url(#civiqLoginSaffron)" />
-        <polygon points="487,0 566,0 249,576 179,576" fill="url(#civiqLoginRed)" />
-      </svg>
-
       <div className="civiq-login-foreground">
-        <Link href="/" className="civiq-login-brand" aria-label="CIVIQ Home" style={{ background: "#FFFFFF", padding: "0.35rem 0.75rem", borderRadius: 10, boxShadow: "0 2px 8px rgba(0,0,0,0.06)" }}>
-          <img
-            src="/images/civiq-logo.png"
-            alt="CIVIQ — Understand India. Decide Better."
-            style={{ height: 48, width: "auto", objectFit: "contain", display: "block" }}
-          />
-        </Link>
-
+        <Wordmark />
         <main className="civiq-login-stage">
           <section className="civiq-login-card" aria-labelledby={headingId}>
             {children}
           </section>
-
-          <div className="civiq-login-mobile-strip">
-            <svg viewBox="420 30 604 440" preserveAspectRatio="xMidYMid slice" style={{ width: "100%", height: "100%", display: "block" }} aria-label="Indian Parliament House illustration">
-              <image href="/images/civiq-login-parliament.jpg" x="0" y="0" width="1024" height="576" preserveAspectRatio="none" />
-              <polygon points="447,0 478,0 171,576 151,576" fill="#EC9634" />
-              <polygon points="487,0 566,0 249,576 179,576" fill="#A60F18" />
-            </svg>
-          </div>
         </main>
+        <p className="civiq-login-foot">
+          <Link href="/">Back to the home page</Link>
+        </p>
+      </div>
+
+      <div className="civiq-login-photo">
+        <Image
+          src="/images/history/ev-parliament-new.jpg"
+          alt="Aerial view of the new Sansad Bhavan in New Delhi"
+          fill
+          priority
+          sizes="50vw"
+        />
       </div>
     </div>
   );

@@ -324,7 +324,7 @@ export default function AffidavitDirectoryPanel({ mode = "mp" }) {
             )}
           </div>
 
-          <div className="civiq-table-wrap">
+          <div className="civiq-table-wrap civiq-table-fit">
             <table className="civiq-table">
               <thead>
                 <tr>

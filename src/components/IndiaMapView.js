@@ -30,13 +30,8 @@ function matchesPartyFilter(st, filter) {
 }
 
 function getStateFill(state, metric, isSelected, matchesParty) {
-<<<<<<< Updated upstream
-  // Reserve Civic Red (#D7141E) exclusively for the actively selected state
-  if (isSelected) return "#D7141E";
-=======
   // Reserve Civic Red (#A80F19) exclusively for the actively selected State or UT
   if (isSelected) return "#A80F19";
->>>>>>> Stashed changes
   if (!matchesParty) return "#E8DED2";
 
   if (metric === "gsdp") {
@@ -67,22 +62,6 @@ function getStateFill(state, metric, isSelected, matchesParty) {
     if (state.instBirths >= 78) return "#95C9A5";
     return "#DCEEE1";
   }
-<<<<<<< Updated upstream
-  if (metric === "healthcare") {
-    if (state.healthIndex >= 82) return "#9E640C";
-    if (state.healthIndex >= 76) return "#E0A526";
-    if (state.healthIndex >= 70) return "#E7BE6A";
-    return "#F6E4BA";
-  }
-  // development default: warm ivory-gold ramp (no red on unselected states)
-  if (state.developmentScore >= 76) return "#B87A14";
-  if (state.developmentScore >= 72) return "#E0A526";
-  if (state.developmentScore >= 66) return "#E9C474";
-  return "#FBF1D9";
-}
-
-const DARK_FILLS = new Set(["#D7141E", "#9E6322", "#4A433D", "#756B61", "#1B6E3A", "#9E640C", "#B87A14"]);
-=======
   if (metric === "imr") {
     if (state.imr2021 === null || state.imr2021 === undefined) return "#EAE4DC";
     if (state.imr2021 <= 15) return "#1B6E3A";
@@ -179,7 +158,6 @@ function mergeBackendWithGeometry(baseList, apiJurisdictions) {
     };
   });
 }
->>>>>>> Stashed changes
 
 export default function IndiaMapView() {
   const [statesList, setStatesList] = useState(STATES_DATA);
@@ -367,13 +345,18 @@ export default function IndiaMapView() {
                   Layer: <strong style={{ color: "var(--civiq-red)" }}>{activeLayerMeta.label}</strong> &bull; Grey areas denote unavailable official series (never 0).
                 </span>
               </div>
-              {hoveredState && (
-                <span className="civiq-badge civiq-badge-gold">
-                  {hoveredState.name}
-                </span>
-              )}
             </div>
 
+            {/* badge floats over the map: anything in flow that changes on hover shifts the map and makes it flicker */}
+            <div style={{ position: "relative" }}>
+            {hoveredState && (
+              <span
+                className="civiq-badge civiq-badge-gold"
+                style={{ position: "absolute", top: 0, right: 0, zIndex: 1, pointerEvents: "none" }}
+              >
+                {hoveredState.name}
+              </span>
+            )}
             <IndiaSvgMap
               states={statesList}
               selectedId={selectedState.id}
@@ -387,6 +370,7 @@ export default function IndiaMapView() {
               }
               isDarkFill={(fill, _st, { isSelected }) => isSelected || DARK_FILLS.has(fill)}
             />
+            </div>
 
             {/* Quick State / UT Jump Bar (all 36) */}
             <div style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid var(--civiq-border)" }}>
@@ -508,19 +492,6 @@ export default function IndiaMapView() {
               </div>
             )}
 
-<<<<<<< Updated upstream
-  {/* Healthcare, Education, Development Bars */ }
-  <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", marginBottom: "1.25rem" }}>
-    {[
-      { label: "Healthcare Index", val: selectedState.healthIndex, color: "#157F3D" },
-      { label: "Education Index", val: selectedState.eduIndex, color: "#E0A526" },
-      { label: "SDG India Index 2023-24", val: selectedState.developmentScore, color: "#D7141E" },
-    ].map((bar) => (
-      <div key={bar.label}>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.82rem", marginBottom: "0.25rem" }}>
-          <span style={{ fontWeight: 600 }}>{bar.label}</span>
-          <strong>{bar.val} / 100</strong>
-=======
             {/* Strictly Separated Population Records */}
           <div style={{ marginBottom: "1.1rem" }}>
             <div style={{ fontSize: "0.74rem", fontWeight: 800, textTransform: "uppercase", color: "var(--civiq-red)", marginBottom: "0.45rem" }}>
@@ -533,7 +504,6 @@ export default function IndiaMapView() {
                     2026 Projection (MoHFW/NCP)
                   </span>
                   <StatusPill status={selectedState.populationProjection2026?.status || "ESTIMATE"} />
->>>>>>> Stashed changes
                 </div>
                 <strong style={{ fontSize: "1.02rem", color: "var(--civiq-charcoal)", display: "block" }}>
                   {selectedState.populationProjection2026?.displayValue || "Verified data currently unavailable."}

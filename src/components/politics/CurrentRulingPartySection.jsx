@@ -268,7 +268,7 @@ export default function CurrentRulingPartySection({ compact = false }) {
       </div>
 
       {/* Extracted Council Table / Grid */}
-      <div className="civiq-table-wrap" style={{ maxHeight: 440, overflowY: "auto", marginBottom: "1.35rem" }}>
+      <div className="civiq-table-wrap civiq-table-fit" style={{ maxHeight: 440, overflowY: "auto", marginBottom: "1.35rem" }}>
         <table className="civiq-table">
           <thead>
             <tr>
@@ -320,7 +320,7 @@ export default function CurrentRulingPartySection({ compact = false }) {
                   <td style={{ fontSize: "0.86rem", color: "#171717" }}>
                     {member.portfolios.join("; ")}
                   </td>
-                  <td style={{ fontSize: "0.78rem", color: "#71685F", whiteSpace: "nowrap" }}>
+                  <td style={{ fontSize: "0.78rem", color: "#71685F" }}>
                     {RULING_PARTY_SOURCE_DOC.filename} &bull; Page {member.page}
                   </td>
                 </tr>

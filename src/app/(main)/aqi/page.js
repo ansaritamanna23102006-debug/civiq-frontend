@@ -12,15 +12,15 @@ import AqiComparisonPanel from "@/components/aqi/AqiComparisonPanel";
 import { MapPinIcon, SearchIcon, WindIcon } from "@/components/Icons";
 import IndiaSvgMap from "@/components/IndiaSvgMap";
 import { PageHeader, SectionHeading } from "@/components/UI";
-import { fetchAqiLocations, fetchCityAqi } from "@/services/aqiService";
+import { fetchAqiLocations, fetchAqiOverview, fetchCityAqi } from "@/services/aqiService";
 
 const CPCB_AQI_SCALE = [
-  { band: "Good", range: "0 – 50", impact: "Minimal respiratory impact.", bg: "#EAF6EE", fg: "#116631", border: "#BFE0CA" },
-  { band: "Satisfactory", range: "51 – 100", impact: "Minor breathing discomfort to sensitive individuals.", bg: "#F4F8E6", fg: "#4B6E14", border: "#D3E2AC" },
-  { band: "Moderate", range: "101 – 200", impact: "Breathing discomfort to asthma, lung, and heart patients.", bg: "#FBF1D9", fg: "#8A5D0B", border: "#ECD39C" },
-  { band: "Poor", range: "201 – 300", impact: "Breathing discomfort on prolonged exposure.", bg: "#FCE9DD", fg: "#9C4212", border: "#F0C3A8" },
-  { band: "Very Poor", range: "301 – 400", impact: "Respiratory illness risk on prolonged exposure.", bg: "#F9E9E7", fg: "#D7141E", border: "#EAC4C0" },
-  { band: "Severe", range: "401 – 500", impact: "Affects healthy people and seriously impacts existing conditions.", bg: "#EFE1E4", fg: "#6F0812", border: "#D7B4BC" },
+  { band: "Good", map: "#3F9A5C", range: "0 – 50", impact: "Minimal respiratory impact.", bg: "#EAF6EE", fg: "#116631", border: "#BFE0CA" },
+  { band: "Satisfactory", map: "#A3C653", range: "51 – 100", impact: "Minor breathing discomfort to sensitive individuals.", bg: "#F4F8E6", fg: "#4B6E14", border: "#D3E2AC" },
+  { band: "Moderate", map: "#F2C94C", range: "101 – 200", impact: "Breathing discomfort to asthma, lung, and heart patients.", bg: "#FBF1D9", fg: "#8A5D0B", border: "#ECD39C" },
+  { band: "Poor", map: "#EE8A3A", range: "201 – 300", impact: "Breathing discomfort on prolonged exposure.", bg: "#FCE9DD", fg: "#9C4212", border: "#F0C3A8" },
+  { band: "Very Poor", map: "#D7141E", range: "301 – 400", impact: "Respiratory illness risk on prolonged exposure.", bg: "#F9E9E7", fg: "#D7141E", border: "#EAC4C0" },
+  { band: "Severe", map: "#6F0812", range: "401 – 500", impact: "Affects healthy people and seriously impacts existing conditions.", bg: "#EFE1E4", fg: "#6F0812", border: "#D7B4BC" },
 ];
 
 const POLLUTANT_DEFS = [
@@ -42,6 +42,9 @@ function getTierStyle(category) {
   if (norm === "hazardous") return CPCB_AQI_SCALE[5];
   return { bg: "#F5EFE6", fg: "#71685F", border: "#E8DED2" };
 }
+
+const NO_READING_FILL = "#E6DFD4";
+const DARK_MAP_FILLS = new Set(["#3F9A5C", "#D7141E", "#6F0812"]);
 
 export default function AQIMonitorPage() {
   const [catalogue, setCatalogue] = useState({
@@ -66,6 +69,19 @@ export default function AQIMonitorPage() {
   const [cityLoading, setCityLoading] = useState(true);
   const [cityError, setCityError] = useState(null);
   const [reloadTick, setReloadTick] = useState(0);
+  const [stateAqi, setStateAqi] = useState({});
+
+  // State colours: one cached CPCB overview call, averaged per state on the server
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchAqiOverview({ signal: controller.signal })
+      .then((res) => {
+        const rows = Array.isArray(res?.stateAverages) ? res.stateAverages : [];
+        setStateAqi(Object.fromEntries(rows.map((r) => [r.code, r])));
+      })
+      .catch(() => {}); // map stays neutral grey; city readings still work
+    return () => controller.abort();
+  }, []);
 
   // Load official all-India states/UTs & city catalogue from backend
   useEffect(() => {
@@ -342,29 +358,50 @@ export default function AQIMonitorPage() {
             <div className="civiq-card" style={{ padding: "1.25rem", background: "linear-gradient(180deg, #FFFFFF 0%, #FFF9F1 100%)" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "0.75rem", gap: "0.5rem" }}>
                 <div>
-                  <h3 className="civiq-h3">Interactive India State Selector</h3>
+                  <h3 className="civiq-h3">Live Air Quality by State</h3>
                   <span style={{ fontSize: "0.78rem", color: "#71685F" }}>
-                    Selected state highlighted in <strong style={{ color: "#D7141E" }}>Civic Red</strong>
+                    Average CPCB AQI of each state&apos;s reporting cities. Grey means no station is reporting.
                   </span>
                 </div>
-                {hoveredStateId && (
-                  <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "#171717" }}>
-                    {catalogue.statesAndUts.find((s) => s.code === hoveredStateId)?.name || hoveredStateId}
-                  </span>
-                )}
               </div>
 
-              <IndiaSvgMap
-                selectedId={selectedStateCode}
-                hoveredId={hoveredStateId}
-                onSelect={handleSelectState}
-                onHover={setHoveredStateId}
-                maxHeight={520}
-                getFill={(_st, { isSelected, isHovered }) =>
-                  isSelected ? "#D7141E" : isHovered ? "#EAD5B5" : "#F5E7CE"
-                }
-                isDarkFill={(_fill, _st, { isSelected }) => isSelected}
-              />
+              {/* badge floats over the map so hovering never shifts layout */}
+              <div style={{ position: "relative" }}>
+                {hoveredStateId && (
+                  <span
+                    className="civiq-badge civiq-badge-gold"
+                    style={{ position: "absolute", top: 0, right: 0, zIndex: 1, pointerEvents: "none" }}
+                  >
+                    {catalogue.statesAndUts.find((s) => s.code === hoveredStateId)?.name || hoveredStateId}
+                    {stateAqi[hoveredStateId] ? ` · AQI ${stateAqi[hoveredStateId].aqi} (${stateAqi[hoveredStateId].category})` : " · No reading"}
+                  </span>
+                )}
+                <IndiaSvgMap
+                  selectedId={selectedStateCode}
+                  hoveredId={hoveredStateId}
+                  onSelect={handleSelectState}
+                  onHover={setHoveredStateId}
+                  maxHeight={520}
+                  getFill={(st) => {
+                    const reading = stateAqi[st.id];
+                    return reading ? getTierStyle(reading.category).map || NO_READING_FILL : NO_READING_FILL;
+                  }}
+                  isDarkFill={(fill) => DARK_MAP_FILLS.has(fill)}
+                />
+              </div>
+
+              <ul
+                aria-label="AQI colour legend"
+                style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem 0.9rem", listStyle: "none", padding: 0, margin: "0.75rem 0 0", fontSize: "0.74rem", color: "#4A433C" }}
+              >
+                {[...CPCB_AQI_SCALE, { band: "No reading", map: NO_READING_FILL }].map((t) => (
+                  <li key={t.band} style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
+                    <span aria-hidden="true" style={{ width: 12, height: 12, borderRadius: 3, background: t.map, border: "1px solid rgba(23,23,23,0.12)" }} />
+                    {t.band}
+                    {t.range ? <span style={{ color: "#71685F" }}>{t.range}</span> : null}
+                  </li>
+                ))}
+              </ul>
 
               <p style={{ marginTop: "0.75rem", fontSize: "0.78rem", color: "#71685F", lineHeight: 1.5 }}>
                 Click any state or UT on the map to browse its cities. Readings shown on the right belong strictly to the selected <strong>city</strong>, never the entire state.

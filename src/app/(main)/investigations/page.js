@@ -29,12 +29,9 @@ export default function InvestigationsPage() {
     <section style={{ backgroundColor: "#FBF1DE", padding: "3.25rem 0 4.5rem" }}>
       <div className="civiq-container" style={{ maxWidth: 1080 }}>
         <div style={{ marginBottom: "2rem" }}>
-          <span className="civiq-badge civiq-badge-gold" style={{ marginBottom: "0.7rem" }}>
-            Editorial Reports
-          </span>
           <h1
             style={{
-              fontFamily: '"Poppins", "Inter", sans-serif',
+              fontFamily: "var(--font-serif)",
               fontSize: "clamp(1.9rem, 3.5vw, 2.65rem)",
               color: "#17181D",
               marginBottom: "0.6rem",
@@ -60,7 +57,7 @@ export default function InvestigationsPage() {
                 <span className="civiq-badge civiq-badge-muted" style={{ marginBottom: "0.55rem" }}>
                   {report.tag}
                 </span>
-                <h2 style={{ fontFamily: '"Poppins", "Inter", sans-serif', fontSize: "1.12rem", marginBottom: "0.35rem" }}>
+                <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "1.12rem", marginBottom: "0.35rem" }}>
                   {report.title}
                 </h2>
                 <p style={{ fontSize: "0.86rem", color: "#5D6068" }}>{report.subtitle}</p>
