@@ -8,7 +8,7 @@
   min-height: calc(100vh - 76px);
   padding: 0.9rem 1.75rem 2.25rem;
   background:
-    radial-gradient(circle at 0% 100%, rgba(214, 154, 36, 0.12) 0%, transparent 34%),
+    radial-gradient(circle at 0% 100%, rgba(224, 165, 38, 0.12) 0%, transparent 34%),
     radial-gradient(circle at 100% 100%, rgba(21, 127, 61, 0.08) 0%, transparent 34%),
     var(--civiq-ivory);
   overflow-x: hidden;
@@ -95,7 +95,7 @@
   position: absolute;
   width: 18px;
   height: 18px;
-  border-color: #d69a24;
+  border-color: #E0A526;
   border-style: solid;
   pointer-events: none;
   z-index: 3;
@@ -140,9 +140,9 @@
   background: linear-gradient(
     to right,
     #7f0911 0%,
-    #a80f19 32%,
-    #d69a24 46%,
-    #a80f19 54%,
+    #D7141E 32%,
+    #E0A526 46%,
+    #D7141E 54%,
     #7f0911 100%
   );
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
@@ -403,14 +403,14 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.28rem 1.05rem;
-  background: linear-gradient(135deg, #b5131e 0%, #8a0b14 100%);
+  background: linear-gradient(135deg, #b5131e 0%, #A80F16 100%);
   color: #ffffff;
   font-family: var(--font-serif);
   font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  border: 1px solid #d69a24;
+  border: 1px solid #E0A526;
   border-radius: 4px;
   box-shadow: 0 3px 8px rgba(138, 11, 20, 0.22);
 }
@@ -453,7 +453,7 @@
 .cbook-ornament-rule span {
   flex: 1;
   height: 1px;
-  background: linear-gradient(to right, transparent, #d69a24, transparent);
+  background: linear-gradient(to right, transparent, #E0A526, transparent);
 }
 
 .cbook-article-body {
@@ -558,14 +558,14 @@
   border-radius: 28px 0 4px 0;
 }
 .cbook-corner-turn-next:hover:not(:disabled) {
-  background: linear-gradient(315deg, rgba(214, 154, 36, 0.28) 0%, rgba(255, 255, 255, 0) 62%);
+  background: linear-gradient(315deg, rgba(224, 165, 38, 0.28) 0%, rgba(255, 255, 255, 0) 62%);
 }
 .cbook-corner-turn-prev {
   left: 0;
   border-radius: 0 28px 0 4px;
 }
 .cbook-corner-turn-prev:hover:not(:disabled) {
-  background: linear-gradient(45deg, rgba(214, 154, 36, 0.28) 0%, rgba(255, 255, 255, 0) 62%);
+  background: linear-gradient(45deg, rgba(224, 165, 38, 0.28) 0%, rgba(255, 255, 255, 0) 62%);
 }
 .cbook-corner-turn-btn:disabled {
   cursor: default;
@@ -886,7 +886,7 @@
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(168, 15, 25, 0.22);
+  box-shadow: 0 4px 12px rgba(215, 20, 30, 0.22);
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 .cbook-btn-red:hover:not(:disabled) {

@@ -143,7 +143,7 @@ function SidebarBody({
               justifyContent: "center",
               fontWeight: 800,
               fontSize: "0.9rem",
-              boxShadow: "0 2px 6px rgba(168, 15, 25, 0.25)",
+              boxShadow: "0 2px 6px rgba(215, 20, 30, 0.25)",
               flexShrink: 0,
             }}
           >

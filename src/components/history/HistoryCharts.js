@@ -247,12 +247,12 @@ export default function InteractiveHistoryChart({ chart }) {
                     y1={PAD.top}
                     x2={x}
                     y2={H - PAD.bottom}
-                    stroke="#D69A24"
+                    stroke="#E0A526"
                     strokeDasharray="2 3"
                     strokeWidth="1.2"
                   />
                 )}
-                <text x={x} y={H - 18} textAnchor="middle" fontSize="10.5" fontWeight={focusedIdx === idx ? "700" : "500"} fill={focusedIdx === idx ? "#A80F19" : "#71685F"}>
+                <text x={x} y={H - 18} textAnchor="middle" fontSize="10.5" fontWeight={focusedIdx === idx ? "700" : "500"} fill={focusedIdx === idx ? "#D7141E" : "#71685F"}>
                   {lbl}
                 </text>
                 <rect

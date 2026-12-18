@@ -17,7 +17,7 @@ export const CURRENT_GOVERNMENT = {
     indiaBlocSeats: 234,
     othersSeats: 16,
     formationSummary:
-      "Following the 2024 General Election across 543 constituencies, the NDA coalition secured 293 seats (exceeding the 272 majority threshold) to form the Union Council of Ministers.",
+      "Following the 2024 General Election across 543 constituencies, the NDA coalition secured 293 seats (exceeding the 272 majority threshold) to form the Union Council of Ministers. In the Rajya Sabha the NDA holds 153 of 245 seats as of December 2026, a majority of its own.",
   },
   oppositionLeadership: [
     {
@@ -49,13 +49,14 @@ export const CURRENT_GOVERNMENT = {
   ],
   lokSabhaComposition: [
     { label: "NDA Coalition", seats: 293, color: "#17233B" },
-    { label: "INDIA Alliance", seats: 234, color: "#B5121B" },
+    { label: "INDIA Alliance", seats: 234, color: "#D7141E" },
     { label: "Others & Independents", seats: 16, color: "#D4A017" },
   ],
+  // Rajya Sabha party position as of 17 Dec 2026 (245-member house: 233 elected + 12 nominated)
   rajyaSabhaComposition: [
-    { label: "NDA & Allies", seats: 120, color: "#17233B" },
-    { label: "Opposition Bloc", seats: 92, color: "#B5121B" },
-    { label: "Non-Aligned / Vacant", seats: 33, color: "#D4A017" },
+    { label: "NDA & Allies", seats: 153, color: "#17233B" },
+    { label: "INDIA Bloc", seats: 64, color: "#D7141E" },
+    { label: "Others (DMK, BJD, YSRCP, AAP, BRS, ...)", seats: 28, color: "#D4A017" },
   ],
   previousPMs: [
     { name: "Jawaharlal Nehru", term: "1947–1964", party: "INC" },
@@ -74,7 +75,8 @@ export const CURRENT_GOVERNMENT = {
   ],
 };
 
-// Equal neutral visual treatment for all parties
+// Equal neutral visual treatment for all parties.
+// Lok Sabha seats: 2024 result. Rajya Sabha seats: party position as of 17 Dec 2026.
 export const POLITICAL_PARTIES = [
   {
     id: "bjp",
@@ -83,11 +85,11 @@ export const POLITICAL_PARTIES = [
     type: "National Party",
     founded: "1980",
     hq: "New Delhi",
-    leadership: "Jagat Prakash Nadda (President), Narendra Modi (Parliamentary Leader)",
+    leadership: "Nitin Nabin (President, since Jan 2026), Narendra Modi (Parliamentary Leader)",
     alliance: "NDA",
     lokSabhaSeats: 240,
-    rajyaSabhaSeats: 96,
-    statesGoverned: "13+ States (Standalone / Coalition)",
+    rajyaSabhaSeats: 118,
+    statesGoverned: "16 States + Delhi (NCT) with a BJP Chief Minister; NDA partners lead Andhra Pradesh, Sikkim, Meghalaya and Nagaland (Dec 2026)",
     overview:
       "Major national political party leading the NDA Union Government (18th Lok Sabha, 2024–present).",
     rulingContext: {
@@ -111,8 +113,8 @@ export const POLITICAL_PARTIES = [
     leadership: "Mallikarjun Kharge (President), Rahul Gandhi (LoP Lok Sabha)",
     alliance: "INDIA",
     lokSabhaSeats: 99,
-    rajyaSabhaSeats: 27,
-    statesGoverned: "3+ States (Standalone / Coalition)",
+    rajyaSabhaSeats: 30,
+    statesGoverned: "Karnataka, Telangana, Himachal Pradesh, Kerala (UDF, since 2026)",
     overview: "India's oldest national political party and principal opposition party in Parliament.",
   },
   {
@@ -125,8 +127,8 @@ export const POLITICAL_PARTIES = [
     leadership: "Arvind Kejriwal (National Convenor)",
     alliance: "INDIA (State-dependent)",
     lokSabhaSeats: 3,
-    rajyaSabhaSeats: 10,
-    statesGoverned: "Punjab, Delhi (NCT)",
+    rajyaSabhaSeats: 3,
+    statesGoverned: "Punjab (lost Delhi in Feb 2025)",
     overview: "National party focused on urban governance, public schooling, and primary clinics.",
   },
   {
@@ -153,8 +155,8 @@ export const POLITICAL_PARTIES = [
     leadership: "Prakash Karat (Coordinator) / Politburo",
     alliance: "INDIA / Left Front",
     lokSabhaSeats: 4,
-    rajyaSabhaSeats: 4,
-    statesGoverned: "Kerala (LDF Coalition)",
+    rajyaSabhaSeats: 3,
+    statesGoverned: "None (LDF lost Kerala to the UDF in 2026)",
     overview: "National Left party leading the Left Democratic Front in Kerala.",
   },
   {
@@ -181,7 +183,7 @@ export const POLITICAL_PARTIES = [
     leadership: "Akhilesh Yadav (National President)",
     alliance: "INDIA",
     lokSabhaSeats: 37,
-    rajyaSabhaSeats: 4,
+    rajyaSabhaSeats: 5,
     statesGoverned: "Principal Opposition in UP",
     overview: "Major regional party in Uttar Pradesh and third-largest bloc in 18th Lok Sabha.",
   },
@@ -195,8 +197,8 @@ export const POLITICAL_PARTIES = [
     leadership: "Mamata Banerjee (Chairperson)",
     alliance: "INDIA",
     lokSabhaSeats: 29,
-    rajyaSabhaSeats: 13,
-    statesGoverned: "West Bengal",
+    rajyaSabhaSeats: 9,
+    statesGoverned: "None (lost West Bengal to the BJP in May 2026)",
     overview: "Governing regional party in West Bengal with substantial parliamentary presence.",
   },
   {
@@ -209,8 +211,8 @@ export const POLITICAL_PARTIES = [
     leadership: "M. K. Stalin (President)",
     alliance: "INDIA",
     lokSabhaSeats: 22,
-    rajyaSabhaSeats: 10,
-    statesGoverned: "Tamil Nadu",
+    rajyaSabhaSeats: 8,
+    statesGoverned: "None (lost Tamil Nadu to the TVK in 2026)",
     overview: "Historic Dravidian party governing Tamil Nadu with strong parliamentary representation.",
   },
   {
@@ -223,7 +225,7 @@ export const POLITICAL_PARTIES = [
     leadership: "N. Chandrababu Naidu (National President)",
     alliance: "NDA",
     lokSabhaSeats: 16,
-    rajyaSabhaSeats: 2,
+    rajyaSabhaSeats: 4,
     statesGoverned: "Andhra Pradesh",
     overview: "Major regional party in Andhra Pradesh and key partner in the NDA coalition.",
   },
@@ -238,7 +240,7 @@ export const POLITICAL_PARTIES = [
     alliance: "NDA",
     lokSabhaSeats: 12,
     rajyaSabhaSeats: 4,
-    statesGoverned: "Bihar (Coalition)",
+    statesGoverned: "Bihar (NDA partner; BJP-led government since April 2026)",
     overview: "Key Bihar regional party participating in the Union coalition.",
   },
   {
@@ -251,7 +253,7 @@ export const POLITICAL_PARTIES = [
     leadership: "Naveen Patnaik (President)",
     alliance: "Independent",
     lokSabhaSeats: 0,
-    rajyaSabhaSeats: 7,
+    rajyaSabhaSeats: 5,
     statesGoverned: "Principal Opposition in Odisha",
     overview: "Regional party of Odisha with representation in the Rajya Sabha.",
   },
@@ -263,97 +265,4 @@ export const ELECTION_HISTORY = [
   { year: "2014", turnout: "66.4%", winnerBloc: "NDA (336 seats)", singleLargest: "BJP (282)", mainOpposition: "INC (44)" },
   { year: "2009", turnout: "58.2%", winnerBloc: "UPA (262+ seats)", singleLargest: "INC (206)", mainOpposition: "BJP (116)" },
   { year: "2004", turnout: "58.1%", winnerBloc: "UPA (218+ seats)", singleLargest: "INC (145)", mainOpposition: "BJP (138)" },
-];
-
-export const POLITICIANS_COMPARISON_DATA = [
-  {
-    id: "rep-a",
-    name: "Anirudh Deshmukh (Illustrative MP)",
-    initials: "AD",
-    party: "National Democratic Alliance (Illustrative)",
-    constituency: "Pune Metro, Maharashtra",
-    age: 52,
-    education: "M.A. Economics, University of Pune; LL.B.",
-    experienceYears: 14,
-    termsServed: 3,
-    electionHistory: "Won 2014 (54% share), Won 2019 (58% share), Won 2024 (51% share)",
-    assetsCr: 12.4,
-    liabilitiesCr: 1.8,
-    criminalCases: "0 Pending / 0 Convictions (Self-Declared Affidavit Mock)",
-    attendancePct: 89,
-    questionsAsked: 214,
-    debatesParticipated: 68,
-    achievements: [
-      "Chaired Standing Committee sub-group on Urban Transit Finance.",
-      "92% MPLADS fund utilization across school STEM labs and water harvesting.",
-      "Introduced 3 Private Member's Bills on municipal bond transparency.",
-    ],
-  },
-  {
-    id: "rep-b",
-    name: "Kavita Nair (Illustrative MP)",
-    initials: "KN",
-    party: "Opposition Coalition (Illustrative)",
-    constituency: "Ernakulam Central, Kerala",
-    age: 46,
-    education: "B.Tech Computer Science, NIT; M.P.P. Public Policy",
-    experienceYears: 11,
-    termsServed: 2,
-    electionHistory: "MLA (2013–2019), Won Lok Sabha 2019 (52% share), Won 2024 (55% share)",
-    assetsCr: 6.9,
-    liabilitiesCr: 0.6,
-    criminalCases: "1 Peaceful Protest Case (Pending Trial, Non-Cognizable Mock)",
-    attendancePct: 94,
-    questionsAsked: 286,
-    debatesParticipated: 84,
-    achievements: [
-      "Member of Parliamentary Committee on Information Technology & Data Protection.",
-      "96% MPLADS allocation toward coastal flood resilience and primary health centres.",
-      "Co-authored bipartisan policy brief on gig-worker social security.",
-    ],
-  },
-  {
-    id: "rep-c",
-    name: "Rajeshwar Singh (Illustrative MP)",
-    initials: "RS",
-    party: "Regional Progressive Front (Illustrative)",
-    constituency: "Lucknow East, Uttar Pradesh",
-    age: 58,
-    education: "B.Sc. Agriculture, Pantnagar; Diploma in Rural Management",
-    experienceYears: 19,
-    termsServed: 4,
-    electionHistory: "Won 2009, Lost 2014, Won 2019 (49% share), Won 2024 (50% share)",
-    assetsCr: 18.2,
-    liabilitiesCr: 3.1,
-    criminalCases: "0 Convictions / 1 Election Code Notice Disposed (Mock)",
-    attendancePct: 81,
-    questionsAsked: 162,
-    debatesParticipated: 53,
-    achievements: [
-      "Advocated MSP logistics modernization and cold-storage subsidies in Committee reports.",
-      "85% MPLADS utilization for rural feeder roads and irrigation canals.",
-    ],
-  },
-  {
-    id: "rep-d",
-    name: "Meenakshi Sundaram (Illustrative MP)",
-    initials: "MS",
-    party: "Southern Federal Party (Illustrative)",
-    constituency: "Coimbatore South, Tamil Nadu",
-    age: 49,
-    education: "Ph.D. Industrial Economics, Madras University",
-    experienceYears: 9,
-    termsServed: 2,
-    electionHistory: "Won 2019 (56% share), Won 2024 (59% share)",
-    assetsCr: 9.5,
-    liabilitiesCr: 0.9,
-    criminalCases: "0 Pending / 0 Convictions (Self-Declared Affidavit Mock)",
-    attendancePct: 92,
-    questionsAsked: 249,
-    debatesParticipated: 79,
-    achievements: [
-      "Led MSME export credit consultations with textile and EV component clusters.",
-      "94% MPLADS utilization in women's polytechnic training centres.",
-    ],
-  },
 ];

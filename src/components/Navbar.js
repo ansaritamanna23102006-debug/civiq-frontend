@@ -78,7 +78,7 @@ export default function Navbar() {
               width: 24,
               height: 24,
               borderRadius: 6,
-              backgroundColor: "#C8102E",
+              backgroundColor: "#D7141E",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
@@ -86,7 +86,7 @@ export default function Navbar() {
           >
             <span style={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: "#FFFFFF" }} />
           </span>
-          <span style={{ fontFamily: '"Fraunces", Georgia, serif', fontSize: "1.05rem", letterSpacing: "0.02em" }}>
+          <span style={{ fontFamily: '"Poppins", "Inter", sans-serif', fontSize: "1.05rem", letterSpacing: "0.02em" }}>
             CIVIQ
           </span>
         </Link>
@@ -101,7 +101,7 @@ export default function Navbar() {
                 style={{
                   fontSize: "0.88rem",
                   fontWeight: active ? 700 : 500,
-                  color: active ? "#C8102E" : "#5D6068",
+                  color: active ? "#D7141E" : "#5D6068",
                 }}
               >
                 {item.label}
@@ -139,7 +139,7 @@ export default function Navbar() {
                 style={{
                   fontSize: "0.84rem",
                   fontWeight: pathname === "/profile" ? 700 : 600,
-                  color: pathname === "/profile" ? "#C8102E" : "#17181D",
+                  color: pathname === "/profile" ? "#D7141E" : "#17181D",
                   padding: "0.4rem 0.65rem",
                   whiteSpace: "nowrap",
                 }}
@@ -156,7 +156,7 @@ export default function Navbar() {
                   alignItems: "center",
                   justifyContent: "center",
                   borderRadius: "999px",
-                  backgroundColor: "#C8102E",
+                  backgroundColor: "#D7141E",
                   color: "#FFFFFF",
                   fontSize: "0.83rem",
                   fontWeight: 600,
@@ -178,7 +178,7 @@ export default function Navbar() {
                 style={{
                   fontSize: "0.84rem",
                   fontWeight: pathname === "/register" ? 700 : 600,
-                  color: pathname === "/register" ? "#C8102E" : "#5D6068",
+                  color: pathname === "/register" ? "#D7141E" : "#5D6068",
                   padding: "0.4rem 0.5rem",
                   whiteSpace: "nowrap",
                 }}
@@ -192,7 +192,7 @@ export default function Navbar() {
                   alignItems: "center",
                   justifyContent: "center",
                   borderRadius: "999px",
-                  backgroundColor: "#C8102E",
+                  backgroundColor: "#D7141E",
                   color: "#FFFFFF",
                   fontSize: "0.85rem",
                   fontWeight: 600,
@@ -237,7 +237,7 @@ export default function Navbar() {
                 padding: "0.45rem 0.25rem",
                 fontSize: "0.92rem",
                 fontWeight: pathname === item.href ? 700 : 500,
-                color: pathname === item.href ? "#C8102E" : "#17181D",
+                color: pathname === item.href ? "#D7141E" : "#17181D",
               }}
             >
               {item.label}
@@ -254,7 +254,7 @@ export default function Navbar() {
                 <Link
                   href="/profile"
                   onClick={() => setMobileOpen(false)}
-                  style={{ padding: "0.4rem 0.25rem", fontSize: "0.92rem", fontWeight: pathname === "/profile" ? 700 : 600, color: pathname === "/profile" ? "#C8102E" : "#17181D" }}
+                  style={{ padding: "0.4rem 0.25rem", fontSize: "0.92rem", fontWeight: pathname === "/profile" ? 700 : 600, color: pathname === "/profile" ? "#D7141E" : "#17181D" }}
                 >
                   Profile
                 </Link>
@@ -280,7 +280,7 @@ export default function Navbar() {
                 <Link
                   href="/register"
                   onClick={() => setMobileOpen(false)}
-                  style={{ padding: "0.4rem 0.25rem", fontSize: "0.92rem", fontWeight: 600, color: "#C8102E" }}
+                  style={{ padding: "0.4rem 0.25rem", fontSize: "0.92rem", fontWeight: 600, color: "#D7141E" }}
                 >
                   Register
                 </Link>

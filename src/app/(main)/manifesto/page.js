@@ -33,8 +33,8 @@ export default function ManifestoPage() {
   }, [partyFilter, yearFilter, categoryFilter, search]);
 
   const priorityComparison = [
-    { label: "BJP (NDA) — Infrastructure & Manufacturing Focus", value: 92, display: "92 / 100", color: "#A80F19" },
-    { label: "INC (INDIA) — Employment & Welfare Guarantee Focus", value: 91, display: "91 / 100", color: "#D69A24" },
+    { label: "BJP (NDA) — Infrastructure & Manufacturing Focus", value: 92, display: "92 / 100", color: "#D7141E" },
+    { label: "INC (INDIA) — Employment & Welfare Guarantee Focus", value: 91, display: "91 / 100", color: "#E0A526" },
     { label: "AAP — Public Schooling & Primary Clinics Focus", value: 90, display: "90 / 100", color: "#171717" },
     { label: "DMK — Social Entitlements & STEM Grants Focus", value: 88, display: "88 / 100", color: "#157F3D" },
   ];

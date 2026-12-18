@@ -90,7 +90,7 @@ export default function LandingPage() {
 
           <div className="landing-container l-hero-content">
             <div className="l-hero-copy">
-              <h1 id="hero-heading">Know more. Verify everything.</h1>
+              <h1 id="hero-heading">Know more. <span className="l-accent">Verify everything.</span></h1>
               <p className="l-hero-subtext">
                 CIVIQ brings together verified information and public data on India&rsquo;s politics, economy and governance, so you can check a claim before you share it.
               </p>

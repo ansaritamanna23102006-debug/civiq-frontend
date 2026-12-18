@@ -278,7 +278,7 @@ export default function PoliticsPage() {
               <div
                 style={{
                   background: "#FFF9F1",
-                  border: "1px solid #D69A24",
+                  border: "1px solid #E0A526",
                   borderRadius: 10,
                   padding: "0.75rem 0.9rem",
                   marginBottom: "1rem",
@@ -287,7 +287,7 @@ export default function PoliticsPage() {
                   lineHeight: 1.5,
                 }}
               >
-                <strong style={{ color: "#A80F19", display: "block", marginBottom: "0.2rem" }}>
+                <strong style={{ color: "#D7141E", display: "block", marginBottom: "0.2rem" }}>
                   Current Ruling Party Record (As on {selectedParty.rulingContext.displayDate})
                 </strong>
                 {selectedParty.rulingContext.attributionNotice} Associated Union Council of

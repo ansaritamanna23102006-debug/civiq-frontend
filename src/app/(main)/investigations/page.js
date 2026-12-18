@@ -5,7 +5,7 @@ const REPORTS = [
     title: "The real story behind electoral bonds",
     subtitle: "Tracing donations through public disclosures.",
     tag: "Campaign Finance",
-    gradient: "linear-gradient(135deg, #B5121B 0%, #DF7A19 100%)",
+    gradient: "linear-gradient(135deg, #D7141E 0%, #DF7A19 100%)",
     href: "/promises",
   },
   {
@@ -34,7 +34,7 @@ export default function InvestigationsPage() {
           </span>
           <h1
             style={{
-              fontFamily: '"Fraunces", Georgia, serif',
+              fontFamily: '"Poppins", "Inter", sans-serif',
               fontSize: "clamp(1.9rem, 3.5vw, 2.65rem)",
               color: "#17181D",
               marginBottom: "0.6rem",
@@ -60,7 +60,7 @@ export default function InvestigationsPage() {
                 <span className="civiq-badge civiq-badge-muted" style={{ marginBottom: "0.55rem" }}>
                   {report.tag}
                 </span>
-                <h2 style={{ fontFamily: '"Fraunces", Georgia, serif', fontSize: "1.12rem", marginBottom: "0.35rem" }}>
+                <h2 style={{ fontFamily: '"Poppins", "Inter", sans-serif', fontSize: "1.12rem", marginBottom: "0.35rem" }}>
                   {report.title}
                 </h2>
                 <p style={{ fontSize: "0.86rem", color: "#5D6068" }}>{report.subtitle}</p>

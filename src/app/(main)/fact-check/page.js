@@ -58,7 +58,7 @@ export default function FactCheckPage() {
           </span>
           <h1
             style={{
-              fontFamily: '"Fraunces", Georgia, serif',
+              fontFamily: '"Poppins", "Inter", sans-serif',
               fontSize: "clamp(1.9rem, 3.5vw, 2.65rem)",
               color: "#17181D",
               marginBottom: "0.6rem",
@@ -121,7 +121,7 @@ export default function FactCheckPage() {
                 <p style={{ fontSize: "0.88rem", color: "#5D6068", marginBottom: "0.35rem" }}>
                   {item.explanation}
                 </p>
-                <span style={{ fontSize: "0.78rem", fontWeight: 600, color: "#C8102E" }}>
+                <span style={{ fontSize: "0.78rem", fontWeight: 600, color: "#D7141E" }}>
                   Source format: {item.source}
                 </span>
               </div>

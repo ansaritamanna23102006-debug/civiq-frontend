@@ -9,8 +9,8 @@ export function AreaLineChart({
   secondaryKey = null,
   primaryLabel = "Primary",
   secondaryLabel = "Secondary",
-  color = "#A80F19",
-  secondaryColor = "#D69A24",
+  color = "#D7141E",
+  secondaryColor = "#E0A526",
   unit = "",
   height = 240,
 }) {
@@ -149,7 +149,7 @@ export function AreaLineChart({
             pointerEvents: "none",
           }}
         >
-          <div style={{ fontWeight: 700, color: "#D69A24" }}>{activePoint.raw[xKey]}</div>
+          <div style={{ fontWeight: 700, color: "#E0A526" }}>{activePoint.raw[xKey]}</div>
           <div>
             {primaryLabel}: <strong>{activePoint.raw[yKey]}{unit}</strong>
           </div>
@@ -169,8 +169,8 @@ export function VerticalBarChart({
   xKey = "label",
   yKey = "value",
   secondaryKey = null,
-  color = "#A80F19",
-  secondaryColor = "#D69A24",
+  color = "#D7141E",
+  secondaryColor = "#E0A526",
   unit = "",
   height = 240,
 }) {
@@ -270,7 +270,7 @@ export function VerticalBarChart({
             pointerEvents: "none",
           }}
         >
-          <span style={{ color: "#D69A24", fontWeight: 700 }}>{data[hoverIdx][xKey]}: </span>
+          <span style={{ color: "#E0A526", fontWeight: 700 }}>{data[hoverIdx][xKey]}: </span>
           <strong>{data[hoverIdx][yKey]}{unit}</strong>
           {secondaryKey && (
             <span> / <strong>{data[hoverIdx][secondaryKey]}{unit}</strong></span>

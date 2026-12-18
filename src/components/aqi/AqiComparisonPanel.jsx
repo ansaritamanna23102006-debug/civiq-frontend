@@ -67,7 +67,7 @@ export default function AqiComparisonPanel({ allCities = [], getTierStyle }) {
 
       <div
         className="civiq-card"
-        style={{ display: "flex", flexDirection: "column", gap: "1rem", borderTop: "3px solid #D69A24" }}
+        style={{ display: "flex", flexDirection: "column", gap: "1rem", borderTop: "3px solid #E0A526" }}
       >
         <div
           id="aqi-compare-heading"
@@ -108,7 +108,7 @@ export default function AqiComparisonPanel({ allCities = [], getTierStyle }) {
                       background: "none",
                       border: "none",
                       cursor: "pointer",
-                      color: "#A80F19",
+                      color: "#D7141E",
                       fontWeight: 800,
                       lineHeight: 1,
                     }}
@@ -161,7 +161,7 @@ export default function AqiComparisonPanel({ allCities = [], getTierStyle }) {
             Loading compatible CPCB observations for comparison...
           </div>
         ) : error ? (
-          <div style={{ padding: "1rem", background: "#F9E9E7", borderRadius: 10, color: "#8A0B14", fontSize: "0.85rem" }}>
+          <div style={{ padding: "1rem", background: "#F9E9E7", borderRadius: 10, color: "#A80F16", fontSize: "0.85rem" }}>
             {error.message || "Unable to load city comparison right now."}
           </div>
         ) : (
@@ -171,7 +171,7 @@ export default function AqiComparisonPanel({ allCities = [], getTierStyle }) {
                 style={{
                   padding: "0.75rem 0.9rem",
                   background: "#FBF1D9",
-                  border: "1px solid #D69A24",
+                  border: "1px solid #E0A526",
                   borderRadius: 10,
                   fontSize: "0.8rem",
                   color: "#8A5C00",
@@ -233,7 +233,7 @@ export default function AqiComparisonPanel({ allCities = [], getTierStyle }) {
                           )}
                         </td>
                         <td>
-                          <strong style={{ fontSize: "1.05rem", color: typeof aqiVal === "number" ? "#A80F19" : "#71685F" }}>
+                          <strong style={{ fontSize: "1.05rem", color: typeof aqiVal === "number" ? "#D7141E" : "#71685F" }}>
                             {typeof aqiVal === "number" ? aqiVal : "Unavailable"}
                           </strong>
                           <div style={{ fontSize: "0.68rem", color: "#71685F" }}>

@@ -34,13 +34,13 @@ export function AshokaEmblem() {
 export function CornerOrnament({ className }) {
   return (
     <svg className={className} viewBox="0 0 36 36" fill="none" aria-hidden="true">
-      <path d="M3 33V12C3 6.5 6.5 3 12 3H33" stroke="#D69A24" strokeWidth="1.4" />
-      <path d="M7 27C7 16 16 7 27 7" stroke="#A80F19" strokeWidth="1.2" />
-      <path d="M4 17C8 15 11 11 10 6" stroke="#A80F19" strokeWidth="1.15" strokeLinecap="round" />
-      <path d="M17 4C15 8 11 11 6 10" stroke="#A80F19" strokeWidth="1.15" strokeLinecap="round" />
-      <circle cx="9.5" cy="9.5" r="2.4" fill="#A80F19" stroke="#D69A24" strokeWidth="0.9" />
-      <circle cx="15.5" cy="6.5" r="1.1" fill="#D69A24" />
-      <circle cx="6.5" cy="15.5" r="1.1" fill="#D69A24" />
+      <path d="M3 33V12C3 6.5 6.5 3 12 3H33" stroke="#E0A526" strokeWidth="1.4" />
+      <path d="M7 27C7 16 16 7 27 7" stroke="#D7141E" strokeWidth="1.2" />
+      <path d="M4 17C8 15 11 11 10 6" stroke="#D7141E" strokeWidth="1.15" strokeLinecap="round" />
+      <path d="M17 4C15 8 11 11 6 10" stroke="#D7141E" strokeWidth="1.15" strokeLinecap="round" />
+      <circle cx="9.5" cy="9.5" r="2.4" fill="#D7141E" stroke="#E0A526" strokeWidth="0.9" />
+      <circle cx="15.5" cy="6.5" r="1.1" fill="#E0A526" />
+      <circle cx="6.5" cy="15.5" r="1.1" fill="#E0A526" />
     </svg>
   );
 }
@@ -138,9 +138,9 @@ export const RightFolioContent = memo(function RightFolioContent({ entry, showMo
           <div className="cbook-ornament-rule" aria-hidden="true">
             <span />
             <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
-              <path d="M8 1L10.5 6L8 11L5.5 6L8 1Z" fill="#D69A24" stroke="#A80F19" strokeWidth="0.9" />
-              <circle cx="2.5" cy="6" r="1.2" fill="#D69A24" />
-              <circle cx="13.5" cy="6" r="1.2" fill="#D69A24" />
+              <path d="M8 1L10.5 6L8 11L5.5 6L8 1Z" fill="#E0A526" stroke="#D7141E" strokeWidth="0.9" />
+              <circle cx="2.5" cy="6" r="1.2" fill="#E0A526" />
+              <circle cx="13.5" cy="6" r="1.2" fill="#E0A526" />
             </svg>
             <span />
           </div>

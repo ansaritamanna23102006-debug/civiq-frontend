@@ -1,7 +1,7 @@
 .civiq-landing {
-  --red: #C8102E;
-  --red-dark: #A50C24;
-  --gold: #E0A100;
+  --red: #D7141E;
+  --red-dark: #A80F16;
+  --gold: #E0A526;
   --ink: #17181D;
   --muted: #5D6068;
   --bg: #FFFAF3;
@@ -47,7 +47,7 @@
 .civiq-landing h1,
 .civiq-landing h2,
 .civiq-landing h3 {
-  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-family: "Poppins", "Inter", sans-serif;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -171,7 +171,7 @@
   width: 24px;
   height: 24px;
   border-radius: 6px;
-  background-color: #C8102E;
+  background-color: #D7141E;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -185,7 +185,7 @@
 }
 
 .civiq-landing .l-brand-name {
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Poppins", "Inter", sans-serif;
   font-size: 1.05rem;
   letter-spacing: 0.02em;
 }
@@ -290,7 +290,7 @@
 }
 
 .civiq-landing .l-category-card:hover {
-  border-color: #C8102E;
+  border-color: #D7141E;
   transform: translateY(-2px);
 }
 
@@ -395,7 +395,7 @@
 }
 
 .civiq-landing .l-verdict-false {
-  background-color: #C8102E;
+  background-color: #D7141E;
   color: #FFFFFF;
 }
 
@@ -457,7 +457,7 @@
 }
 
 .civiq-landing .l-vs-badge {
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Poppins", "Inter", sans-serif;
   font-weight: 700;
   font-size: 1.15rem;
   color: var(--red);
@@ -563,7 +563,7 @@
 }
 
 .civiq-landing .l-thumb-bonds {
-  background: linear-gradient(135deg, #B5121B 0%, #DF7A19 100%);
+  background: linear-gradient(135deg, #D7141E 0%, #DF7A19 100%);
 }
 
 .civiq-landing .l-thumb-aqi {
@@ -604,7 +604,7 @@
 
 .civiq-landing .l-step-num {
   display: inline-block;
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Poppins", "Inter", sans-serif;
   font-size: 1.2rem;
   font-weight: 700;
   color: var(--red);
@@ -813,5 +813,37 @@
 
   .civiq-landing .l-footer-top {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Poster signature: gold diagonal bands on the hero's right edge, under the copy layer */
+.civiq-landing .l-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 18%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 0 38%, #E0A526 38% 50%, transparent 50% 62%, #F1C45C 62% 70%, transparent 70%);
+  opacity: 0.9;
+}
+
+.civiq-landing .l-hero-copy h1 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.civiq-landing .l-hero-copy h1 .l-accent {
+  display: block;
+  color: var(--red);
+}
+
+@media (max-width: 760px) {
+  .civiq-landing .l-hero::before {
+    width: 28%;
+    opacity: 0.55;
   }
 }

@@ -19,7 +19,7 @@ const CPCB_AQI_SCALE = [
   { band: "Satisfactory", range: "51 – 100", impact: "Minor breathing discomfort to sensitive individuals.", bg: "#F4F8E6", fg: "#4B6E14", border: "#D3E2AC" },
   { band: "Moderate", range: "101 – 200", impact: "Breathing discomfort to asthma, lung, and heart patients.", bg: "#FBF1D9", fg: "#8A5D0B", border: "#ECD39C" },
   { band: "Poor", range: "201 – 300", impact: "Breathing discomfort on prolonged exposure.", bg: "#FCE9DD", fg: "#9C4212", border: "#F0C3A8" },
-  { band: "Very Poor", range: "301 – 400", impact: "Respiratory illness risk on prolonged exposure.", bg: "#F9E9E7", fg: "#A80F19", border: "#EAC4C0" },
+  { band: "Very Poor", range: "301 – 400", impact: "Respiratory illness risk on prolonged exposure.", bg: "#F9E9E7", fg: "#D7141E", border: "#EAC4C0" },
   { band: "Severe", range: "401 – 500", impact: "Affects healthy people and seriously impacts existing conditions.", bg: "#EFE1E4", fg: "#6F0812", border: "#D7B4BC" },
 ];
 
@@ -160,7 +160,7 @@ export default function AQIMonitorPage() {
         kicker="National Environmental Telemetry"
         title={
           <>
-            INDIA AIR QUALITY <span style={{ color: "#A80F19" }}>MONITOR</span>
+            INDIA AIR QUALITY <span style={{ color: "#D7141E" }}>MONITOR</span>
           </>
         }
         description="Explore air quality and pollution indicators across Indian cities. Powered by official CPCB monitoring stations published via data.gov.in under India's Open Data License."
@@ -229,7 +229,7 @@ export default function AQIMonitorPage() {
               flexDirection: "column",
               gap: "1rem",
               background: "#FFFFFF",
-              borderTop: "4px solid #A80F19",
+              borderTop: "4px solid #D7141E",
             }}
           >
             <div
@@ -355,7 +355,7 @@ export default function AQIMonitorPage() {
             )}
 
             {locError && (
-              <div style={{ fontSize: "0.84rem", color: "#A80F19" }}>
+              <div style={{ fontSize: "0.84rem", color: "#D7141E" }}>
                 Could not load location catalogue: {locError.message}
               </div>
             )}
@@ -376,7 +376,7 @@ export default function AQIMonitorPage() {
                 <div>
                   <h3 className="civiq-h3">Interactive India State Selector</h3>
                   <span style={{ fontSize: "0.78rem", color: "#71685F" }}>
-                    Selected state highlighted in <strong style={{ color: "#A80F19" }}>Civic Red</strong>
+                    Selected state highlighted in <strong style={{ color: "#D7141E" }}>Civic Red</strong>
                   </span>
                 </div>
                 {hoveredStateId && (
@@ -393,7 +393,7 @@ export default function AQIMonitorPage() {
                 onHover={setHoveredStateId}
                 maxHeight={520}
                 getFill={(_st, { isSelected, isHovered }) =>
-                  isSelected ? "#A80F19" : isHovered ? "#EAD5B5" : "#F5E7CE"
+                  isSelected ? "#D7141E" : isHovered ? "#EAD5B5" : "#F5E7CE"
                 }
                 isDarkFill={(_fill, _st, { isSelected }) => isSelected}
               />
@@ -404,7 +404,7 @@ export default function AQIMonitorPage() {
             </div>
 
             {/* Selected City Live Telemetry Card */}
-            <aside className="civiq-card" style={{ borderTop: "4px solid #A80F19", display: "flex", flexDirection: "column", gap: "1rem" }}>
+            <aside className="civiq-card" style={{ borderTop: "4px solid #D7141E", display: "flex", flexDirection: "column", gap: "1rem" }}>
               {cityLoading ? (
                 <LoadingState
                   title={`Fetching live AQI for ${selectedCityName}...`}
@@ -440,7 +440,7 @@ export default function AQIMonitorPage() {
                   <div
                     style={{
                       background: "#FFF9F1",
-                      border: "1px solid #D69A24",
+                      border: "1px solid #E0A526",
                       borderRadius: 12,
                       padding: "1rem",
                       fontSize: "0.9rem",
@@ -479,7 +479,7 @@ export default function AQIMonitorPage() {
                   {/* City Title + Status & Freshness */}
                   <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap", gap: "0.75rem" }}>
                     <div>
-                      <div style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", fontSize: "0.74rem", fontWeight: 800, textTransform: "uppercase", color: "#A80F19" }}>
+                      <div style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", fontSize: "0.74rem", fontWeight: 800, textTransform: "uppercase", color: "#D7141E" }}>
                         <MapPinIcon size={14} />
                         <span>
                           {cityData.location.state} &bull;{" "}
@@ -540,7 +540,7 @@ export default function AQIMonitorPage() {
                     <div
                       style={{
                         background: "#FBF1D9",
-                        border: "1px solid #D69A24",
+                        border: "1px solid #E0A526",
                         borderRadius: 8,
                         padding: "0.55rem 0.75rem",
                         fontSize: "0.79rem",
@@ -568,7 +568,7 @@ export default function AQIMonitorPage() {
                       <div style={{ fontSize: "0.68rem", fontWeight: 700, textTransform: "uppercase", color: "#71685F" }}>
                         {cityData.providerType === "ATMOSPHERIC_MODEL" ? "US EPA AQI" : "CPCB AQI"}
                       </div>
-                      <div style={{ fontSize: "2.45rem", fontWeight: 900, color: typeof cityData.summary.aqi === "number" ? "#A80F19" : "#71685F", lineHeight: 1.05 }}>
+                      <div style={{ fontSize: "2.45rem", fontWeight: 900, color: typeof cityData.summary.aqi === "number" ? "#D7141E" : "#71685F", lineHeight: 1.05 }}>
                         {typeof cityData.summary.aqi === "number" ? cityData.summary.aqi : "N/A"}
                       </div>
                       <span
@@ -631,7 +631,7 @@ export default function AQIMonitorPage() {
                               background: "#FFFFFF",
                             }}
                           >
-                            <div style={{ fontSize: "0.78rem", fontWeight: 800, color: "#A80F19" }}>{p.code}</div>
+                            <div style={{ fontSize: "0.78rem", fontWeight: 800, color: "#D7141E" }}>{p.code}</div>
                             <div style={{ fontSize: "1.12rem", fontWeight: 800, color: hasVal ? "#171717" : "#71685F", marginTop: "0.15rem" }}>
                               {hasVal ? `${reading.avg}${reading.unit === "µg/m³" ? " µg/m³" : ""}` : "Unavailable"}
                             </div>
@@ -696,7 +696,7 @@ export default function AQIMonitorPage() {
                       <tr key={`${st.station}-${idx}`}>
                         <td><strong style={{ color: "#171717" }}>{st.station}</strong></td>
                         <td>
-                          <strong style={{ color: typeof st.aqi === "number" ? "#A80F19" : "#71685F" }}>
+                          <strong style={{ color: typeof st.aqi === "number" ? "#D7141E" : "#71685F" }}>
                             {typeof st.aqi === "number" ? st.aqi : "Unavailable"}
                           </strong>
                         </td>

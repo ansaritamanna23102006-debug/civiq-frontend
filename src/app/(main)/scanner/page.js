@@ -26,7 +26,7 @@ export default function ScannerPage() {
           </span>
           <h1
             style={{
-              fontFamily: '"Fraunces", Georgia, serif',
+              fontFamily: '"Poppins", "Inter", sans-serif',
               fontSize: "clamp(1.9rem, 3.5vw, 2.65rem)",
               color: "#17181D",
               marginBottom: "0.6rem",
@@ -83,13 +83,13 @@ export default function ScannerPage() {
               </p>
             ) : (
               <div>
-                <h2 style={{ fontFamily: '"Fraunces", Georgia, serif', fontSize: "1.15rem", marginBottom: "0.4rem" }}>
+                <h2 style={{ fontFamily: '"Poppins", "Inter", sans-serif', fontSize: "1.15rem", marginBottom: "0.4rem" }}>
                   {result.name} &mdash; {result.tag} (Sample)
                 </h2>
                 <p style={{ fontSize: "0.88rem", color: "#5D6068", marginBottom: "0.6rem" }}>
                   Illustrative placeholder preview: verified records cite Election Commission affidavits, parliamentary logs, or court registries.
                 </p>
-                <span style={{ fontSize: "0.78rem", fontWeight: 600, color: "#C8102E" }}>
+                <span style={{ fontSize: "0.78rem", fontWeight: 600, color: "#D7141E" }}>
                   Source format: Official Affidavit / Public Registry
                 </span>
               </div>

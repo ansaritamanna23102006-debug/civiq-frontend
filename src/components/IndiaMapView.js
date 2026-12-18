@@ -25,8 +25,8 @@ function matchesPartyFilter(partyStr, filter) {
 }
 
 function getStateFill(state, metric, isSelected, matchesParty) {
-  // Reserve Civic Red (#A80F19) exclusively for the actively selected state
-  if (isSelected) return "#A80F19";
+  // Reserve Civic Red (#D7141E) exclusively for the actively selected state
+  if (isSelected) return "#D7141E";
   if (!matchesParty) return "#E8DED2";
 
   if (metric === "gdp") {
@@ -49,18 +49,18 @@ function getStateFill(state, metric, isSelected, matchesParty) {
   }
   if (metric === "healthcare") {
     if (state.healthIndex >= 82) return "#9E640C";
-    if (state.healthIndex >= 76) return "#D69A24";
+    if (state.healthIndex >= 76) return "#E0A526";
     if (state.healthIndex >= 70) return "#E7BE6A";
     return "#F6E4BA";
   }
   // development default: warm ivory-gold ramp (no red on unselected states)
-  if (state.developmentScore >= 84) return "#B87A14";
-  if (state.developmentScore >= 77) return "#D69A24";
-  if (state.developmentScore >= 71) return "#E9C474";
+  if (state.developmentScore >= 76) return "#B87A14";
+  if (state.developmentScore >= 72) return "#E0A526";
+  if (state.developmentScore >= 66) return "#E9C474";
   return "#FBF1D9";
 }
 
-const DARK_FILLS = new Set(["#A80F19", "#9E6322", "#4A433D", "#756B61", "#1B6E3A", "#9E640C", "#B87A14"]);
+const DARK_FILLS = new Set(["#D7141E", "#9E6322", "#4A433D", "#756B61", "#1B6E3A", "#9E640C", "#B87A14"]);
 
 export default function IndiaMapView() {
   const [selectedId, setSelectedId] = useState("MH");
@@ -266,8 +266,8 @@ export default function IndiaMapView() {
             <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", marginBottom: "1.25rem" }}>
               {[
                 { label: "Healthcare Index", val: selectedState.healthIndex, color: "#157F3D" },
-                { label: "Education Index", val: selectedState.eduIndex, color: "#D69A24" },
-                { label: "Composite Development Score", val: selectedState.developmentScore, color: "#A80F19" },
+                { label: "Education Index", val: selectedState.eduIndex, color: "#E0A526" },
+                { label: "SDG India Index 2023-24", val: selectedState.developmentScore, color: "#D7141E" },
               ].map((bar) => (
                 <div key={bar.label}>
                   <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.82rem", marginBottom: "0.25rem" }}>

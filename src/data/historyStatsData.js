@@ -14,7 +14,7 @@ export const ECONOMIC_CHARTS = [
     series: [
       {
         name: "Real GDP Growth (%)",
-        color: "#A80F19",
+        color: "#D7141E",
         data: [
           { label: "1980", value: 6.7 },
           { label: "1991", value: 1.1 },
@@ -39,7 +39,7 @@ export const ECONOMIC_CHARTS = [
     series: [
       {
         name: "Nominal GDP (USD Bn)",
-        color: "#A80F19",
+        color: "#D7141E",
         data: [
           { label: "1960", value: 37.03 },
           { label: "1970", value: 62.42 },
@@ -66,7 +66,7 @@ export const ECONOMIC_CHARTS = [
     series: [
       {
         name: "GDP Per Capita (USD)",
-        color: "#D69A24",
+        color: "#E0A526",
         data: [
           { label: "1960", value: 84.93 },
           { label: "1970", value: 114.36 },
@@ -106,7 +106,7 @@ export const ECONOMIC_CHARTS = [
       },
       {
         name: "Industry (%)",
-        color: "#D69A24",
+        color: "#E0A526",
         data: [
           { label: "1950–51", value: 15.0 },
           { label: "1970–71", value: 21.1 },
@@ -119,7 +119,7 @@ export const ECONOMIC_CHARTS = [
       },
       {
         name: "Services (%)",
-        color: "#A80F19",
+        color: "#D7141E",
         data: [
           { label: "1950–51", value: 33.2 },
           { label: "1970–71", value: 37.2 },
@@ -144,7 +144,7 @@ export const ECONOMIC_CHARTS = [
     series: [
       {
         name: "CPI Inflation (%)",
-        color: "#B5121B",
+        color: "#D7141E",
         data: [
           { label: "1980", value: 11.3 },
           { label: "1991", value: 13.9 },
@@ -301,7 +301,7 @@ export const LITERACY_SERIES = [
     series: [
       {
         name: "Persons (Total %)",
-        color: "#A80F19",
+        color: "#D7141E",
         data: [
           { label: "1951", value: 18.33 },
           { label: "1961", value: 28.31 },
@@ -327,7 +327,7 @@ export const LITERACY_SERIES = [
       },
       {
         name: "Female (%)",
-        color: "#D69A24",
+        color: "#E0A526",
         data: [
           { label: "1951", value: 8.86 },
           { label: "1961", value: 15.35 },
@@ -364,7 +364,7 @@ export const LITERACY_SERIES = [
       },
       {
         name: "Urban Total (%)",
-        color: "#A80F19",
+        color: "#D7141E",
         data: [
           { label: "1951", value: 45.6 },
           { label: "1961", value: 54.4 },
@@ -400,7 +400,7 @@ export const POPULATION_CHARTS = [
     series: [
       {
         name: "Population (Crore)",
-        color: "#A80F19",
+        color: "#D7141E",
         data: [
           { label: "1951", value: 36.11 },
           { label: "1961", value: 43.92 },
@@ -425,7 +425,7 @@ export const POPULATION_CHARTS = [
     series: [
       {
         name: "Density (per sq. km)",
-        color: "#D69A24",
+        color: "#E0A526",
         data: [
           { label: "1951", value: 117 },
           { label: "1961", value: 142 },
@@ -505,7 +505,7 @@ export const HEALTHCARE_CHARTS = [
       },
       {
         name: "IMR (per 1,000 births)",
-        color: "#A80F19",
+        color: "#D7141E",
         data: [
           { label: "1951", value: 148 },
           { label: "1971", value: 129 },
@@ -529,7 +529,7 @@ export const HEALTHCARE_CHARTS = [
     series: [
       {
         name: "MMR (per 100k births)",
-        color: "#B5121B",
+        color: "#D7141E",
         data: [
           { label: "1992", value: null },
           { label: "2001–03", value: 301 },
@@ -539,7 +539,7 @@ export const HEALTHCARE_CHARTS = [
       },
       {
         name: "Full Immunisation (%)",
-        color: "#D69A24",
+        color: "#E0A526",
         data: [
           { label: "1992", value: 35.4 },
           { label: "2001–03", value: 42.0 },
@@ -564,7 +564,7 @@ export const INFRASTRUCTURE_CHARTS = [
     series: [
       {
         name: "National Highways ('000 km)",
-        color: "#A80F19",
+        color: "#D7141E",
         data: [
           { label: "1951", value: 22.2 },
           { label: "1991", value: 33.65 },

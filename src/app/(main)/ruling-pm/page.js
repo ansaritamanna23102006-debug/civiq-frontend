@@ -137,7 +137,7 @@ export default function RulingGovernmentPage() {
         />
 
         <div className="grid-2" style={{ marginBottom: "3rem" }}>
-          <ChartCard title="Lok Sabha (543 Elected Seats)" subtitle="18th Lok Sabha Coalition Distribution" source="Parliamentary Seat Ledger (Illustrative)">
+          <ChartCard title="Lok Sabha (543 Elected Seats)" subtitle="18th Lok Sabha, 2024 election result" source="Election Commission of India, June 2024">
             <DonutChart
               segments={lokSabhaComposition.map((s) => ({
                 label: `${s.label} (${s.seats})`,
@@ -149,7 +149,7 @@ export default function RulingGovernmentPage() {
             />
           </ChartCard>
 
-          <ChartCard title="Rajya Sabha (245 Strength)" subtitle="Council of States Indicative Composition" source="Rajya Sabha Secretariat Overview (Illustrative)">
+          <ChartCard title="Rajya Sabha (245 Strength)" subtitle="Party position as of December 2026" source="Rajya Sabha party position, 17 Dec 2026">
             <DonutChart
               segments={rajyaSabhaComposition.map((s) => ({
                 label: `${s.label} (${s.seats})`,

@@ -6,7 +6,7 @@ export default function Footer() {
       style={{
         backgroundColor: "#171717",
         color: "rgba(255, 249, 241, 0.86)",
-        borderTop: "3px solid var(--civiq-red)",
+        borderTop: "3px solid var(--civiq-gold)",
         padding: "2.5rem 0 1.5rem",
       }}
     >
@@ -41,7 +41,7 @@ export default function Footer() {
             >
               <span style={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: "#FFFFFF" }} />
             </span>
-            <span style={{ fontFamily: '"Fraunces", Georgia, serif', fontSize: "1.05rem", letterSpacing: "0.02em" }}>
+            <span style={{ fontFamily: '"Poppins", "Inter", sans-serif', fontSize: "1.05rem", letterSpacing: "0.02em" }}>
               CIVIQ
             </span>
           </Link>
@@ -60,7 +60,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 style={{ fontSize: "0.8rem", fontWeight: 600, color: "#E0A100", marginBottom: "0.75rem" }}>Resources</h3>
+          <h3 style={{ fontSize: "0.8rem", fontWeight: 600, color: "#E0A526", marginBottom: "0.75rem" }}>Resources</h3>
           <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.45rem", fontSize: "0.86rem" }}>
             <li><Link href="/investigations">Reports</Link></li>
             <li><Link href="/sources">Methodology</Link></li>

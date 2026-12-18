@@ -69,7 +69,7 @@ export const POPULATION_TREND_SERIES = [
 ];
 
 export const HEALTHCARE_INDICATORS = [
-  { label: "Institutional Births (%)", value: 88.6, display: "88.6%", color: "#B5121B" },
+  { label: "Institutional Births (%)", value: 88.6, display: "88.6%", color: "#D7141E" },
   { label: "Child Immunisation Coverage (%)", value: 76.4, display: "76.4%", color: "#138808" },
   { label: "Health Insurance Household Cover", value: 41.0, display: "41.0%", color: "#D4A017" },
   { label: "Rural Primary Health Access", value: 72.5, display: "72.5%", color: "#17233B" },
@@ -77,7 +77,7 @@ export const HEALTHCARE_INDICATORS = [
 
 export const EDUCATION_INDICATORS = [
   { label: "National Youth Literacy (15–24)", value: 92.4, display: "92.4%", color: "#17233B" },
-  { label: "Overall Adult Literacy Est.", value: 77.7, display: "77.7%", color: "#B5121B" },
+  { label: "Overall Adult Literacy Est.", value: 77.7, display: "77.7%", color: "#D7141E" },
   { label: "Secondary Gross Enrolment", value: 79.6, display: "79.6%", color: "#D4A017" },
   { label: "Higher Education GER", value: 28.4, display: "28.4%", color: "#138808" },
 ];
@@ -95,13 +95,13 @@ export const DASHBOARD_KPIS = [
 ];
 
 export const ECONOMIC_SECTORS = [
-  { label: "Services", value: 54.6, color: "#B5121B" },
+  { label: "Services", value: 54.6, color: "#D7141E" },
   { label: "Industry & Mfg.", value: 27.2, color: "#17233B" },
   { label: "Agriculture & Allied", value: 18.2, color: "#D4A017" },
 ];
 
 export const STATE_GDP_TOP = [
-  { label: "Maharashtra", value: 42.5, display: "₹42.5L Cr", color: "#B5121B" },
+  { label: "Maharashtra", value: 42.5, display: "₹42.5L Cr", color: "#D7141E" },
   { label: "Tamil Nadu", value: 28.3, display: "₹28.3L Cr", color: "#17233B" },
   { label: "Uttar Pradesh", value: 25.5, display: "₹25.5L Cr", color: "#D4A017" },
   { label: "Karnataka", value: 25.0, display: "₹25.0L Cr", color: "#138808" },

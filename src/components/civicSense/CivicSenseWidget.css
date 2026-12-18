@@ -57,9 +57,9 @@
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  background: #a80f19;
-  border: 2px solid rgba(214, 154, 36, 0.72);
-  box-shadow: 0 12px 28px rgba(168, 15, 25, 0.28), 0 4px 10px rgba(23, 23, 23, 0.14);
+  background: #D7141E;
+  border: 2px solid rgba(224, 165, 38, 0.72);
+  box-shadow: 0 12px 28px rgba(215, 20, 30, 0.28), 0 4px 10px rgba(23, 23, 23, 0.14);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -68,9 +68,9 @@
 }
 
 .cs-launcher-circle:hover {
-  background: #8a0b14;
+  background: #A80F16;
   transform: translateY(-2px);
-  box-shadow: 0 16px 34px rgba(168, 15, 25, 0.34), 0 6px 14px rgba(23, 23, 23, 0.16);
+  box-shadow: 0 16px 34px rgba(215, 20, 30, 0.34), 0 6px 14px rgba(23, 23, 23, 0.16);
 }
 
 .cs-launcher-circle:active {
@@ -86,7 +86,7 @@
   background: #fff9f1;
   border: 1px solid #e8ded2;
   border-radius: 22px;
-  box-shadow: 0 22px 54px rgba(23, 23, 23, 0.16), 0 6px 18px rgba(168, 15, 25, 0.08);
+  box-shadow: 0 22px 54px rgba(23, 23, 23, 0.16), 0 6px 18px rgba(215, 20, 30, 0.08);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -250,12 +250,12 @@
 
 .cs-menu-item:hover {
   background: #fff9f1;
-  color: #a80f19;
+  color: #D7141E;
 }
 
 .cs-menu-item-danger:hover {
   background: #f9e9e7;
-  color: #8a0b14;
+  color: #A80F16;
 }
 
 .cs-menu-divider {
@@ -364,14 +364,14 @@
 }
 
 .cs-bubble-user {
-  background: #a80f19;
+  background: #D7141E;
   color: #ffffff;
   border-radius: 18px;
   border-bottom-right-radius: 5px;
   padding: 11px 16px;
   font-size: 0.9rem;
   line-height: 1.5;
-  box-shadow: 0 3px 10px rgba(168, 15, 25, 0.16);
+  box-shadow: 0 3px 10px rgba(215, 20, 30, 0.16);
   white-space: pre-wrap;
   word-wrap: break-word;
   overflow-wrap: anywhere;
@@ -411,9 +411,9 @@
 }
 
 .cs-suggestion-pill:hover:not(:disabled) {
-  border-color: #a80f19;
+  border-color: #D7141E;
   background: #f9e9e7;
-  color: #8a0b14;
+  color: #A80F16;
 }
 
 .cs-suggestion-pill:disabled {
@@ -444,7 +444,7 @@
 .cs-md-heading {
   font-weight: 700;
   font-size: 0.92rem;
-  color: #a80f19;
+  color: #D7141E;
   margin: 6px 0 4px;
 }
 
@@ -465,7 +465,7 @@
 }
 
 .cs-inline-route {
-  color: #a80f19;
+  color: #D7141E;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -500,8 +500,8 @@
   padding: 4px 10px;
   border-radius: 9999px;
   background: #fff9f1;
-  border: 1px solid #d69a24;
-  color: #8a0b14;
+  border: 1px solid #E0A526;
+  color: #A80F16;
   font-size: 0.74rem;
   font-weight: 600;
   text-decoration: none;
@@ -535,7 +535,7 @@
 }
 
 .cs-source-link {
-  color: #a80f19;
+  color: #D7141E;
   text-decoration: underline;
 }
 
@@ -558,8 +558,8 @@
 }
 
 .cs-action-btn:hover:not(:disabled) {
-  border-color: #a80f19;
-  color: #a80f19;
+  border-color: #D7141E;
+  color: #D7141E;
 }
 
 /* Typing Indicator */
@@ -582,12 +582,12 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #a80f19;
+  background: #D7141E;
   animation: csDotPulse 1.15s infinite ease-in-out;
 }
 
 .cs-typing-dots span:nth-child(2) {
-  background: #d69a24;
+  background: #E0A526;
   animation-delay: 0.16s;
 }
 
@@ -612,7 +612,7 @@
 .cs-error-banner {
   background: #f9e9e7;
   border: 1px solid #e2b4b0;
-  color: #8a0b14;
+  color: #A80F16;
   border-radius: 12px;
   padding: 10px 12px;
   font-size: 0.81rem;
@@ -643,8 +643,8 @@
 }
 
 .cs-input-pill:focus-within {
-  border-color: #a80f19;
-  box-shadow: 0 0 0 3px rgba(168, 15, 25, 0.1);
+  border-color: #D7141E;
+  box-shadow: 0 0 0 3px rgba(215, 20, 30, 0.1);
 }
 
 .cs-textarea {
@@ -670,7 +670,7 @@
   height: 38px;
   border-radius: 50%;
   border: none;
-  background: #a80f19;
+  background: #D7141E;
   color: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -681,7 +681,7 @@
 }
 
 .cs-send-circle:hover:not(:disabled) {
-  background: #8a0b14;
+  background: #A80F16;
   transform: scale(1.03);
 }
 

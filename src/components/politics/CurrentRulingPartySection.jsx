@@ -54,7 +54,7 @@ export default function CurrentRulingPartySection({ compact = false }) {
       style={{
         background: "#FFFFFF",
         border: "1px solid #E8DED2",
-        borderTop: "4px solid #A80F19",
+        borderTop: "4px solid #D7141E",
         borderRadius: 16,
         padding: compact ? "1.35rem" : "1.75rem",
         marginBottom: "2.5rem",
@@ -84,12 +84,12 @@ export default function CurrentRulingPartySection({ compact = false }) {
               fontWeight: 700,
               letterSpacing: "0.06em",
               textTransform: "uppercase",
-              color: "#A80F19",
+              color: "#D7141E",
               marginBottom: "0.35rem",
             }}
           >
             <span>Union Governance &amp; Portfolio Record</span>
-            <span style={{ color: "#D69A24" }}>&bull;</span>
+            <span style={{ color: "#E0A526" }}>&bull;</span>
             <span>{RULING_PARTY_DESIGNATION.effectiveTerm}</span>
           </div>
           <h2
@@ -115,13 +115,13 @@ export default function CurrentRulingPartySection({ compact = false }) {
         <div
           style={{
             background: "#FFF9F1",
-            border: "1px solid #D69A24",
+            border: "1px solid #E0A526",
             borderRadius: 12,
             padding: "0.75rem 1rem",
             maxWidth: 340,
           }}
         >
-          <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "#8A0B14", textTransform: "uppercase" }}>
+          <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "#A80F16", textTransform: "uppercase" }}>
             Verified Reporting Date: {RULING_PARTY_SOURCE_DOC.displayDate}
           </div>
           <div style={{ fontSize: "0.8rem", color: "#171717", marginTop: "0.2rem", lineHeight: 1.45 }}>
@@ -141,7 +141,7 @@ export default function CurrentRulingPartySection({ compact = false }) {
             padding: "1rem",
           }}
         >
-          <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "#A80F19", textTransform: "uppercase" }}>
+          <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "#D7141E", textTransform: "uppercase" }}>
             Leading Ruling Party (Profile: {RULING_PARTY_DESIGNATION.partyId.toUpperCase()})
           </div>
           <h3 style={{ fontSize: "1.05rem", fontWeight: 700, color: "#171717", marginTop: "0.3rem" }}>
@@ -202,17 +202,17 @@ export default function CurrentRulingPartySection({ compact = false }) {
             }}
           >
             <div>
-              <strong style={{ color: "#A80F19", fontSize: "1.05rem" }}>1</strong>{" "}
+              <strong style={{ color: "#D7141E", fontSize: "1.05rem" }}>1</strong>{" "}
               <span style={{ color: "#71685F" }}>Prime Minister</span>
             </div>
             <div>
-              <strong style={{ color: "#A80F19", fontSize: "1.05rem" }}>
+              <strong style={{ color: "#D7141E", fontSize: "1.05rem" }}>
                 {CRP_CABINET_MINISTERS.length}
               </strong>{" "}
               <span style={{ color: "#71685F" }}>Cabinet</span>
             </div>
             <div>
-              <strong style={{ color: "#D69A24", fontSize: "1.05rem" }}>
+              <strong style={{ color: "#E0A526", fontSize: "1.05rem" }}>
                 {CRP_MOS_INDEPENDENT_CHARGE.length}
               </strong>{" "}
               <span style={{ color: "#71685F" }}>MoS (Ind. Ch.)</span>
@@ -303,7 +303,7 @@ export default function CurrentRulingPartySection({ compact = false }) {
                             : member.category === "CABINET_MINISTER"
                               ? "#FFF9F1"
                               : "#F5EFE6",
-                        color: member.category === "PRIME_MINISTER" ? "#A80F19" : "#171717",
+                        color: member.category === "PRIME_MINISTER" ? "#D7141E" : "#171717",
                         border: "1px solid #E8DED2",
                         whiteSpace: "nowrap",
                       }}

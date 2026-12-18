@@ -383,7 +383,7 @@ export function MajorNationalEventsSection() {
       series: [
         {
           name: "Documented Events",
-          color: "#A80F19",
+          color: "#D7141E",
           data: entries.map(([label, value]) => ({ label, value })),
         },
       ],

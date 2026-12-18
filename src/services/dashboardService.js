@@ -27,3 +27,7 @@ export function fetchDashboardRecentUpdates(options = {}) {
 export function fetchDashboardStates(options = {}) {
   return apiGet("/dashboard/states", { ...options, auth: false });
 }
+
+export function fetchDashboardMacro(options = {}) {
+  return apiGet("/dashboard/macro", { ...options, auth: false });
+}

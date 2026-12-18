@@ -31,6 +31,7 @@ import {
   fetchDashboardOverview,
   fetchDashboardRecentUpdates,
   fetchDashboardSummary,
+  fetchDashboardMacro,
   fetchDashboardTrends,
 } from "@/services/dashboardService";
 import {
@@ -57,6 +58,12 @@ const CHART_SERIES_RENEWABLES =
 function getLastVal(series, fallback = null) {
   if (!Array.isArray(series) || !series.length) return fallback;
   return series[series.length - 1];
+}
+
+// IMF {year, value} points -> chart {label, value}; null when the feed is unavailable.
+function imfSeries(points, scale = 1) {
+  if (!Array.isArray(points) || !points.length) return null;
+  return points.map((p) => ({ label: String(p.year), value: Math.round((p.value / scale) * 100) / 100 }));
 }
 
 function findLiveIndicator(pool = [], patterns = []) {
@@ -221,6 +228,7 @@ function DashboardContent() {
     aqiOverview: null,
     rulingParty: null,
     mapOverview: null,
+    macro: null,
   });
 
   const loadDashboard = useCallback(async (signal) => {
@@ -237,6 +245,7 @@ function DashboardContent() {
         fetchAqiOverview({ signal }),
         fetchRulingPartyOverview({ signal }),
         fetchMapOverview({ signal }),
+        fetchDashboardMacro({ signal }),
       ]);
 
       if (signal?.aborted) return;
@@ -261,6 +270,7 @@ function DashboardContent() {
         aqiOverview: pickVal(6) || null,
         rulingParty: pickVal(7) || null,
         mapOverview: pickVal(8) || null,
+        macro: pickVal(9) || null,
       });
     } catch (err) {
       if (signal?.aborted || err?.name === "AbortError" || err?.code === "ABORTED") return;
@@ -294,21 +304,30 @@ function DashboardContent() {
   }, [payload.overview, payload.economy]);
 
   const kpiCards = useMemo(() => {
-    const liveGdp = findLiveIndicator(liveIndicatorPool, ["nominal gdp", "gdp"]);
-    const livePop = findLiveIndicator(liveIndicatorPool, ["population"]);
-    const liveLit = findLiveIndicator(liveIndicatorPool, ["literacy"]);
-    const liveInf = findLiveIndicator(liveIndicatorPool, ["inflation", "cpi"]);
+    // IMF WEO (2025/2026) wins over the DB indicators, which may hold older years.
+    const imf = payload.macro?.series;
+    const gdpSeries = imfSeries(imf?.gdp) || CHART_SERIES_NOMINAL_GDP;
+    const growthSeries = imfSeries(imf?.realGrowth) || CHART_SERIES_REAL_GROWTH;
+    const infSeries = imfSeries(imf?.inflation) || CHART_SERIES_CPI;
+    const popSeries = imfSeries(imf?.population, 10) || CHART_SERIES_POPULATION; // million -> crore
+    const econSource = imf?.gdp?.length ? "IMF WEO" : "World Bank WDI";
+    const popSource = imf?.population?.length ? "IMF WEO estimate" : "Census";
 
-    const refGdpLast = getLastVal(CHART_SERIES_NOMINAL_GDP, { label: "2024", value: 3760 });
-    const refGdpPrev = CHART_SERIES_NOMINAL_GDP[CHART_SERIES_NOMINAL_GDP.length - 2] || { label: "2023", value: 3550 };
+    const liveGdp = imf?.gdp?.length ? null : findLiveIndicator(liveIndicatorPool, ["nominal gdp", "gdp"]);
+    const livePop = imf?.population?.length ? null : findLiveIndicator(liveIndicatorPool, ["population"]);
+    const liveLit = findLiveIndicator(liveIndicatorPool, ["literacy"]);
+    const liveInf = imf?.inflation?.length ? null : findLiveIndicator(liveIndicatorPool, ["inflation", "cpi"]);
+
+    const refGdpLast = getLastVal(gdpSeries, { label: "2024", value: 3760 });
+    const refGdpPrev = gdpSeries[gdpSeries.length - 2] || { label: "2023", value: 3550 };
     const gdpYoY =
       refGdpPrev?.value
         ? (((refGdpLast.value - refGdpPrev.value) / refGdpPrev.value) * 100).toFixed(1)
         : null;
-    const realGrowthLast = getLastVal(CHART_SERIES_REAL_GROWTH, { label: "2024", value: 7.1 });
+    const realGrowthLast = getLastVal(growthSeries, { label: "2024", value: 7.1 });
 
-    const refPopLast = getLastVal(CHART_SERIES_POPULATION, { label: "2011", value: 121.09 });
-    const refPopPrev = CHART_SERIES_POPULATION[CHART_SERIES_POPULATION.length - 2] || { label: "2001", value: 102.87 };
+    const refPopLast = getLastVal(popSeries, { label: "2011", value: 121.09 });
+    const refPopPrev = popSeries[popSeries.length - 2] || { label: "2001", value: 102.87 };
     const popDecadal =
       refPopPrev?.value
         ? (((refPopLast.value - refPopPrev.value) / refPopPrev.value) * 100).toFixed(1)
@@ -318,8 +337,8 @@ function DashboardContent() {
     const refLitPrev = CHART_SERIES_LITERACY[CHART_SERIES_LITERACY.length - 2] || { label: "2001", value: 64.83 };
     const litDiff = (refLitLast.value - refLitPrev.value).toFixed(2);
 
-    const refInfLast = getLastVal(CHART_SERIES_CPI, { label: "2024", value: 5.0 });
-    const refInfPrev = CHART_SERIES_CPI[CHART_SERIES_CPI.length - 2] || { label: "2023", value: 5.6 };
+    const refInfLast = getLastVal(infSeries, { label: "2024", value: 5.0 });
+    const refInfPrev = infSeries[infSeries.length - 2] || { label: "2023", value: 5.6 };
     const infDiff = (refInfLast.value - refInfPrev.value).toFixed(1);
 
     return [
@@ -333,7 +352,7 @@ function DashboardContent() {
           : `$${Number(refGdpLast.value).toLocaleString("en-IN")} Bn`,
         period: liveGdp
           ? `(${liveGdp.periodLabel || liveGdp.reportingYear || "Reported"}, ${liveGdp.sourceName || "Verified DB"})`
-          : `(${refGdpLast.label}, World Bank WDI)`,
+          : `(${refGdpLast.label}, ${econSource})`,
         deltaText: liveGdp
           ? formatLiveDelta(liveGdp).text
           : `▲ +${gdpYoY}% vs ${refGdpPrev.label} • Real ${realGrowthLast.value}%`,
@@ -349,10 +368,10 @@ function DashboardContent() {
           : `${refPopLast.value} Crore`,
         period: livePop
           ? `(${livePop.periodLabel || livePop.reportingYear || "Reported"}, ${livePop.sourceName || "Verified DB"})`
-          : `(Census ${refPopLast.label}, RGI)`,
+          : `(${refPopLast.label}, ${popSource})`,
         deltaText: livePop
           ? formatLiveDelta(livePop).text
-          : `▲ +${popDecadal}% vs ${refPopPrev.label} Census`,
+          : `▲ +${popDecadal}% vs ${refPopPrev.label}`,
         deltaTone: livePop ? formatLiveDelta(livePop).tone : "positive",
       },
       {
@@ -381,7 +400,7 @@ function DashboardContent() {
           : `${Number(refInfLast.value).toFixed(1)}%`,
         period: liveInf
           ? `(${liveInf.periodLabel || liveInf.reportingYear || "Reported"}, ${liveInf.sourceName || "Verified DB"})`
-          : `(${refInfLast.label}, World Bank WDI)`,
+          : `(${refInfLast.label}, ${econSource})`,
         deltaText: liveInf
           ? formatLiveDelta(liveInf).text
           : `${Number(infDiff) > 0 ? `▲ +${infDiff}` : `▼ ${infDiff}`} pp vs ${refInfPrev.label}`,
@@ -392,10 +411,11 @@ function DashboardContent() {
             : "alert",
       },
     ];
-  }, [liveIndicatorPool]);
+  }, [liveIndicatorPool, payload.macro]);
 
   const gdpTrendModel = useMemo(() => {
-    const dbGdpTrend = payload.trends.find((t) =>
+    const imfGdp = imfSeries(payload.macro?.series?.gdp);
+    const dbGdpTrend = imfGdp ? null : payload.trends.find((t) =>
       String(t?.indicator?.name || "").toLowerCase().includes("gdp")
     );
 
@@ -415,7 +435,7 @@ function DashboardContent() {
       };
     }
 
-    const base = CHART_SERIES_NOMINAL_GDP;
+    const base = imfGdp || CHART_SERIES_NOMINAL_GDP;
     const filtered =
       gdpRange === "last5"
         ? base.slice(-5)
@@ -429,11 +449,11 @@ function DashboardContent() {
 
     return {
       headline: `$${Number(latest.value).toLocaleString("en-IN")} Bn`,
-      subtext: `+${yoy}% (YoY ${prev.label}→${latest.label}) • World Bank WDI`,
+      subtext: `+${yoy}% (YoY ${prev.label}→${latest.label}) • ${imfGdp ? "IMF WEO" : "World Bank WDI"}`,
       unit: " USD Bn",
       data: filtered,
     };
-  }, [payload.trends, gdpRange]);
+  }, [payload.trends, payload.macro, gdpRange]);
 
   const sectorModel = useMemo(() => {
     const sSeries = CHART_SERIES_SECTORS?.series || [];
@@ -447,8 +467,8 @@ function DashboardContent() {
       centerHeadline: gdpTrendModel.headline,
       centerSub: `(FY ${labelPeriod})`,
       segments: [
-        { label: "Services", value: srvLast, color: "#A80F19", textColor: "#FFFFFF" },
-        { label: "Industry", value: indLast, color: "#D69A24", textColor: "#FFFFFF" },
+        { label: "Services", value: srvLast, color: "#D7141E", textColor: "#FFFFFF" },
+        { label: "Industry", value: indLast, color: "#E0A526", textColor: "#FFFFFF" },
         { label: "Agriculture", value: agLast, color: "#DFD5C7", textColor: "#171717" },
       ],
     };
@@ -670,7 +690,7 @@ function DashboardContent() {
                   data={gdpTrendModel.data}
                   xKey="label"
                   yKey="value"
-                  color="#A80F19"
+                  color="#D7141E"
                   unit={gdpTrendModel.unit}
                   height={225}
                 />

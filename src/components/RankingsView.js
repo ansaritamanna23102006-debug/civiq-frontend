@@ -1,14 +1,40 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { ChartCard, PageHeader, SectionHeading, StatCard } from "@/components/UI";
 import { AreaLineChart } from "@/components/Charts";
 import { AwardIcon, GlobeIcon, SearchIcon, ShieldIcon, TrendUpIcon } from "@/components/Icons";
 import { GLOBAL_RANKINGS_DATA, RANKING_CATEGORIES } from "@/data/accountabilityData";
 import { STATES_DATA } from "@/data/statesData";
+import { fetchDashboardMacro } from "@/services/dashboardService";
+
+const fmtUsdBn = (bn) => (bn >= 1000 ? `$${(bn / 1000).toFixed(2)}T` : `$${Math.round(bn)}B`);
+const fmtPopM = (m) => (m >= 1000 ? `${(m / 1000).toFixed(2)}B` : `${Math.round(m)}M`);
+
+// Swap the Economy and Population entries for live IMF WEO ranks; other indices stay as published.
+function withLiveRanks(base, ranks) {
+  const live = {
+    Economy: ranks?.gdp && { r: ranks.gdp, fmt: fmtUsdBn },
+    Population: ranks?.population && { r: ranks.population, fmt: fmtPopM },
+  };
+  return base.map((entry) => {
+    const l = live[entry.category];
+    if (!l) return entry;
+    return {
+      ...entry,
+      indiaRank: l.r.rank,
+      totalCountries: l.r.total,
+      score: l.fmt(l.r.value),
+      year: String(l.r.year),
+      source: "IMF World Economic Outlook (live)",
+      trend: l.r.trend.filter((t) => t.value !== null),
+      peers: l.r.top.map((t) => ({ country: t.country, rank: t.rank, metric: l.fmt(t.value) })),
+    };
+  });
+}
 
 const STATE_SORT_KEYS = [
-  { id: "developmentScore", label: "Overall Development Score", desc: true },
+  { id: "developmentScore", label: "SDG India Index 2023-24 (NITI Aayog)", desc: true },
   { id: "gdpLakhCr", label: "Economy (GSDP)", desc: true },
   { id: "literacy", label: "Literacy Rate", desc: true },
   { id: "eduIndex", label: "Education Index", desc: true },
@@ -24,6 +50,15 @@ export default function RankingsView() {
   const [selectedCategory, setSelectedCategory] = useState("Economy");
   const [yearFilter, setYearFilter] = useState("All");
   const [countrySearch, setCountrySearch] = useState("");
+  const [rankings, setRankings] = useState(GLOBAL_RANKINGS_DATA);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchDashboardMacro({ signal: controller.signal })
+      .then((macro) => setRankings(withLiveRanks(GLOBAL_RANKINGS_DATA, macro?.ranks)))
+      .catch(() => {}); // keep the published figures if the IMF feed is down
+    return () => controller.abort();
+  }, []);
 
   const topEconomy = useMemo(
     () => [...STATES_DATA].sort((a, b) => b.gdpLakhCr - a.gdpLakhCr)[0],
@@ -51,14 +86,14 @@ export default function RankingsView() {
   }, [stateMetric, stateSearch]);
 
   const activeEntry = useMemo(
-    () => GLOBAL_RANKINGS_DATA.find((r) => r.category === selectedCategory) || GLOBAL_RANKINGS_DATA[0],
-    [selectedCategory]
+    () => rankings.find((r) => r.category === selectedCategory) || rankings[0],
+    [rankings, selectedCategory]
   );
 
   const filteredOverview = useMemo(() => {
-    if (yearFilter === "All") return GLOBAL_RANKINGS_DATA;
-    return GLOBAL_RANKINGS_DATA.filter((r) => r.year.includes(yearFilter));
-  }, [yearFilter]);
+    if (yearFilter === "All") return rankings;
+    return rankings.filter((r) => r.year.includes(yearFilter));
+  }, [rankings, yearFilter]);
 
   const filteredPeers = useMemo(() => {
     const q = countrySearch.trim().toLowerCase();
@@ -103,7 +138,7 @@ export default function RankingsView() {
             className={`civiq-tab ${viewMode === "global" ? "active" : ""}`}
             onClick={() => setViewMode("global")}
           >
-            Global Benchmarks ({GLOBAL_RANKINGS_DATA.length})
+            Global Benchmarks ({rankings.length})
           </button>
         </div>
 
@@ -262,6 +297,8 @@ export default function RankingsView() {
                     onChange={(e) => setYearFilter(e.target.value)}
                   >
                     <option value="All">All Years</option>
+                    <option value="2026">2026</option>
+                    <option value="2025">2025</option>
                     <option value="2024">2024</option>
                     <option value="2023">2023/24</option>
                   </select>
@@ -328,7 +365,7 @@ export default function RankingsView() {
                   xKey="label"
                   yKey="value"
                   primaryLabel="Global Rank #"
-                  color="#A80F19"
+                  color="#D7141E"
                 />
               </ChartCard>
             </div>

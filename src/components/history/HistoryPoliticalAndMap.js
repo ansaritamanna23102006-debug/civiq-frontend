@@ -185,7 +185,7 @@ export function GeographicalEvolutionSection() {
             onHover={setHoveredStateId}
             maxHeight={460}
             getFill={(st, _isSelected, isHovered) => {
-              if (highlightedSet.has(st.id)) return isHovered ? "#8A0B14" : "#A80F19";
+              if (highlightedSet.has(st.id)) return isHovered ? "#A80F16" : "#D7141E";
               return isHovered ? "#E5D3B3" : "#EFE6D8";
             }}
             isDarkFill={(st) => highlightedSet.has(st.id)}
@@ -193,7 +193,7 @@ export function GeographicalEvolutionSection() {
 
           <div className="hist-map-legend">
             <span>
-              <i style={{ background: "#A80F19" }} /> Affected / Featured Footprint ({activePeriod.year})
+              <i style={{ background: "#D7141E" }} /> Affected / Featured Footprint ({activePeriod.year})
             </span>
             <span>
               <i style={{ background: "#EFE6D8", border: "1px solid #D5C8B8" }} /> Other Regions ({inspectedState?.name} selected)

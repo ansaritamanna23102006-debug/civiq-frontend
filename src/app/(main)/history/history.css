@@ -18,8 +18,8 @@
 /* Editorial National Archive Hero */
 .hist-hero {
   background:
-    radial-gradient(circle at 12% 18%, rgba(214, 154, 36, 0.14) 0%, transparent 45%),
-    radial-gradient(circle at 92% 88%, rgba(168, 15, 25, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 12% 18%, rgba(224, 165, 38, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 92% 88%, rgba(215, 20, 30, 0.08) 0%, transparent 42%),
     #f7f3ed;
   border-bottom: 1px solid var(--civiq-border);
   padding: 2.5rem 0 2.75rem;

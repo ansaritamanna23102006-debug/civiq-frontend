@@ -193,7 +193,7 @@ export default function IndiaSplitIntro() {
                   key={`outer-${reg.id}`}
                   d={reg.path}
                   fill="none"
-                  stroke="#D69A24"
+                  stroke="#E0A526"
                   strokeWidth="2.2"
                   strokeLinejoin="round"
                 />
