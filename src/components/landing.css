@@ -53,43 +53,103 @@
   color: var(--civiq-text-muted);
 }
 
-/* Hero */
-.lp-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
+/* Hero: the photograph runs edge to edge; the page's paper colour fades in over its left side
+   so the text sits on paper, not on a busy image. */
+.lp-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--civiq-offwhite);
+  border-bottom: 1px solid var(--civiq-border);
+}
+
+.lp-hero-photo {
+  object-fit: cover;
+  object-position: 70% 45%;
+}
+
+.lp-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--civiq-offwhite) 0%,
+    var(--civiq-offwhite) 30%,
+    rgba(247, 244, 238, 0.82) 44%,
+    rgba(247, 244, 238, 0) 66%
+  );
+}
+
+.lp-hero-inner {
+  position: relative;
+  z-index: 1;
   min-height: calc(100svh - 68px);
-  padding-top: clamp(2rem, 5vh, 3.5rem);
-  padding-bottom: clamp(2rem, 5vh, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(3rem, 9vh, 6rem);
+  padding-bottom: 2rem;
+}
+
+.lp-hero-copy {
+  max-width: 34rem;
+  margin: auto 0;
 }
 
 .lp-hero h1 {
-  font-size: clamp(2.6rem, 5.2vw, 4.6rem);
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
   line-height: 1.02;
   letter-spacing: -0.03em;
 }
 
 .lp-hero-lead {
   margin-top: 1.5rem;
-  max-width: 32rem;
+  max-width: 31rem;
   font-size: 1.12rem;
   line-height: 1.6;
-  color: var(--civiq-text-muted);
+  color: #4A473F;
 }
 
-.lp-hero-photo {
+/* the old category cards, as a plain index line */
+.lp-topics {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 3rem;
+  border-top: 1px solid var(--civiq-charcoal);
+  max-width: 42rem;
+}
+
+.lp-topics a {
   position: relative;
-  height: min(72svh, 640px);
-  min-height: 320px;
-  overflow: hidden;
-  border-radius: 2px;
-  background: var(--civiq-cream);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 1.25rem 0 0;
+  margin-right: 1.25rem;
+  font-size: 0.95rem;
+  color: var(--civiq-charcoal);
 }
 
-.lp-hero-photo img {
-  object-fit: cover;
-  object-position: 55% 60%;
+.lp-topics a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 1.25rem;
+  bottom: 8px;
+  height: 1px;
+  background: var(--civiq-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+.lp-topics a:hover {
+  color: var(--civiq-red);
+}
+
+.lp-topics a:hover::after {
+  transform: scaleX(1);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -99,18 +159,18 @@
   .lp-hero-copy > :nth-child(2) { animation-delay: 0.08s; }
   .lp-hero-copy > :nth-child(3) { animation-delay: 0.16s; }
   .lp-hero-photo {
-    animation: lp-reveal 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both;
+    animation: lp-settle 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
+}
+
+@keyframes lp-settle {
+  from { transform: scale(1.04); }
+  to { transform: none; }
 }
 
 @keyframes lp-rise {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
-}
-
-@keyframes lp-reveal {
-  from { clip-path: inset(0 0 100% 0); }
-  to { clip-path: inset(0 0 0 0); }
 }
 
 /* Sections */
@@ -120,7 +180,7 @@
 
 /* the rule spans the content box only, so it shares the text's edges */
 .lp-section-rule .site-wrap {
-  background: linear-gradient(var(--civiq-charcoal), var(--civiq-charcoal)) center top / calc(100% - 2 * clamp(1.25rem, 4vw, 2.5rem)) 1px no-repeat;
+  background: linear-gradient(var(--civiq-charcoal), var(--civiq-charcoal)) center top / calc(100% - 2 * var(--site-pad)) 1px no-repeat;
   padding-top: clamp(2.5rem, 6vh, 4rem);
 }
 
@@ -368,17 +428,29 @@
 }
 
 @media (max-width: 860px) {
-  .lp-hero-grid,
   .lp-split,
   .lp-head {
     grid-template-columns: 1fr;
   }
-  .lp-hero-grid {
-    min-height: 0;
-    gap: 2rem;
-  }
+  /* phone: photo on top, fading down into the paper the text sits on */
   .lp-hero-photo {
-    height: 52svh;
+    height: 46svh !important;
+    object-position: 62% 50%;
+  }
+  .lp-hero::after {
+    background: linear-gradient(
+      180deg,
+      rgba(247, 244, 238, 0) 0%,
+      rgba(247, 244, 238, 0) 28svh,
+      var(--civiq-offwhite) 46svh
+    );
+  }
+  .lp-hero-inner {
+    min-height: 0;
+    padding-top: 40svh;
+  }
+  .lp-topics {
+    margin-top: 2.25rem;
   }
   .lp-head {
     gap: 1rem;

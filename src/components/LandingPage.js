@@ -7,6 +7,15 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import "./landing.css";
 
+const TOPICS = [
+  ["/politics", "Politics"],
+  ["/dashboard", "Economy"],
+  ["/constitution", "Constitution"],
+  ["/map", "States"],
+  ["/aqi", "Air quality"],
+  ["/history", "History"],
+];
+
 // Real, checkable claims; each verdict cites a primary document.
 const CHECKS = [
   {
@@ -88,7 +97,15 @@ export default function LandingPage() {
 
       <main id="main-content">
         <section className="lp-hero" aria-labelledby="hero-heading">
-          <div className="site-wrap lp-hero-grid">
+          <Image
+            src="/images/sansad-bhavan-hero.jpg"
+            alt="The circular Sansad Bhavan in New Delhi, its colonnade behind trees and a red sandstone wall"
+            fill
+            priority
+            sizes="100vw"
+            className="lp-hero-photo"
+          />
+          <div className="site-wrap lp-hero-inner">
             <div className="lp-hero-copy">
               <h1 id="hero-heading">Check what&rsquo;s said about India against the public record.</h1>
               <p className="lp-hero-lead">
@@ -106,15 +123,13 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <div className="lp-hero-photo">
-              <Image
-                src="/images/history/ev-parliament-new.jpg"
-                alt="Aerial view of the new Sansad Bhavan in New Delhi, with Rashtrapati Bhavan behind it"
-                fill
-                priority
-                sizes="(max-width: 860px) 100vw, 55vw"
-              />
-            </div>
+            <nav className="lp-topics" aria-label="Topics">
+              {TOPICS.map(([href, label]) => (
+                <Link key={href} href={href}>
+                  {label}
+                </Link>
+              ))}
+            </nav>
           </div>
         </section>
 

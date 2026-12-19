@@ -4,7 +4,6 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link";
 import { BookmarkIcon, ChevronDownIcon, SearchIcon } from "@/components/Icons";
 import { useAuth } from "@/context/AuthContext";
-import { SITE_LANGUAGES, useLanguage } from "@/context/LanguageContext";
 import {
   CONSTITUTION_APPENDICES,
   CONSTITUTION_BOOK_PARTS,
@@ -73,7 +72,6 @@ function TurningPaperLeaf({ direction, outEntry, inEntry, isMobile }) {
 
 export default function ConstitutionBookReader({ embedded = false }) {
   const { user, isAuthenticated } = useAuth();
-  const { lang: siteLang, t, translateDynamic } = useLanguage();
 
   const allEntries = useMemo(() => {
     const partEntries = CONSTITUTION_BOOK_PARTS.flatMap((part) =>
@@ -117,22 +115,14 @@ export default function ConstitutionBookReader({ embedded = false }) {
   const utterancesRef = useRef([]);
   const [ttsUnavailable, setTtsUnavailable] = useState(false);
   const [isMobileView, setIsMobileView] = useState(false);
-  const [audioLang, setAudioLang] = useState("en");
-  const [translatedRead, setTranslatedRead] = useState({ id: null, lang: "en", text: "" });
-  const [translatingAudio, setTranslatingAudio] = useState(false);
   const [bookmark, setBookmark] = useState(null);
   const [savingBookmark, setSavingBookmark] = useState(false);
-  const translationMemoRef = useRef(new Map());
 
   const currentIndex = allEntries.findIndex((a) => a.id === selectedId);
   const currentEntry = allEntries[currentIndex] || allEntries[0];
   const renderedEntry = allEntries.find((a) => a.id === renderedId) || currentEntry;
 
   const bookmarkStorageKey = `${BOOKMARK_STORAGE_PREFIX}_${user?.id || "guest"}`;
-
-  useEffect(() => {
-    setAudioLang(siteLang || "en");
-  }, [siteLang]);
 
   useEffect(() => {
     if (user?.constitutionBookmark?.entryId) {
@@ -264,30 +254,7 @@ export default function ConstitutionBookReader({ embedded = false }) {
       return;
     }
 
-    const baseText = `${currentEntry.number}. ${currentEntry.title}. ${currentEntry.point1} ${currentEntry.point2}`;
-    let spokenText = baseText;
-    const targetCode = audioLang || "en";
-    const langMeta = SITE_LANGUAGES.find((l) => l.code === targetCode) || SITE_LANGUAGES[0];
-
-    if (targetCode !== "en") {
-      const cacheKey = `${targetCode}:${currentEntry.id}`;
-      if (translationMemoRef.current.has(cacheKey)) {
-        spokenText = translationMemoRef.current.get(cacheKey);
-      } else {
-        setTranslatingAudio(true);
-        try {
-          spokenText = await translateDynamic(baseText, targetCode);
-          translationMemoRef.current.set(cacheKey, spokenText);
-        } catch {
-          spokenText = baseText; // read the English text rather than nothing
-        } finally {
-          setTranslatingAudio(false);
-        }
-      }
-      setTranslatedRead({ id: currentEntry.id, lang: targetCode, text: spokenText });
-    } else {
-      setTranslatedRead({ id: null, lang: "en", text: "" });
-    }
+    const spokenText = `${currentEntry.number}. ${currentEntry.title}. ${currentEntry.point1} ${currentEntry.point2}`;
 
     const synth = window.speechSynthesis;
     // Voices load async (often empty on the first call on Linux/Chromium)
@@ -301,16 +268,15 @@ export default function ConstitutionBookReader({ embedded = false }) {
     }
     setTtsUnavailable(!voices.length);
     if (!voices.length) return;
-    const ttsLang = langMeta.ttsLang.toLowerCase();
     const matchedVoice =
-      voices.find((v) => v.lang.toLowerCase() === ttsLang) ||
-      voices.find((v) => v.lang.toLowerCase().startsWith(targetCode));
+      voices.find((v) => v.lang.toLowerCase() === "en-in") ||
+      voices.find((v) => v.lang.toLowerCase().startsWith("en"));
 
     // Chrome stops a single utterance after ~15s, so speak sentence-sized chunks in sequence
     const chunks = spokenText.match(/[^.!?।]+[.!?।]*/g)?.map((c) => c.trim()).filter(Boolean) || [spokenText];
     utterancesRef.current = chunks.map((text, i) => {
       const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = langMeta.ttsLang;
+      utter.lang = "en-IN";
       if (matchedVoice) utter.voice = matchedVoice;
       if (i === chunks.length - 1) utter.onend = () => setSpeaking(false);
       utter.onerror = (e) => {
@@ -476,7 +442,7 @@ export default function ConstitutionBookReader({ embedded = false }) {
               disabled={isFirst}
               onClick={() => !isFirst && navigateToEntry(allEntries[currentIndex - 1].id)}
             >
-              &lsaquo; {t("Previous")}
+              &lsaquo; Previous
             </button>
             <button
               type="button"
@@ -486,44 +452,23 @@ export default function ConstitutionBookReader({ embedded = false }) {
               disabled={isLast}
               onClick={() => !isLast && navigateToEntry(allEntries[currentIndex + 1].id)}
             >
-              {t("Next")} &rsaquo;
+              Next &rsaquo;
             </button>
           </div>
 
           <div className="cbook-action-group">
-            <select
-              aria-label="Constitution listening language"
-              value={audioLang}
-              onChange={(e) => {
-                if (speaking && typeof window !== "undefined" && "speechSynthesis" in window) {
-                  window.speechSynthesis.cancel();
-                  setSpeaking(false);
-                }
-                setAudioLang(e.target.value);
-              }}
-              className="cbook-btn-cream"
-              style={{ padding: "0 0.65rem", fontSize: "0.8rem" }}
-            >
-              {SITE_LANGUAGES.map((item) => (
-                <option key={item.code} value={item.code}>
-                  {item.nativeLabel}
-                </option>
-              ))}
-            </select>
-
             <button
               type="button"
               aria-label={speaking ? "Stop reading aloud" : "Read article aloud"}
               className={`cbook-btn-cream ${speaking ? "is-active" : ""}`}
               onClick={toggleReadAloud}
-              disabled={translatingAudio}
             >
               <SpeakerIcon size={15} />
-              <span>{translatingAudio ? "..." : speaking ? t("Stop") : t("Listen")}</span>
+              <span>{speaking ? "Stop" : "Listen"}</span>
             </button>
             {ttsUnavailable && (
               <span role="status" style={{ fontSize: "0.75rem", color: "var(--civiq-text-muted)" }}>
-                {t("No text-to-speech voice is installed in this browser.")}
+                No text-to-speech voice is installed in this browser.
               </span>
             )}
 
@@ -536,7 +481,7 @@ export default function ConstitutionBookReader({ embedded = false }) {
               title="Save your reading progress bookmark"
             >
               <BookmarkIcon size={14} filled={bookmark?.entryId === currentEntry.id} />
-              <span>{bookmark?.entryId === currentEntry.id ? t("Bookmarked") : t("Bookmark")}</span>
+              <span>{bookmark?.entryId === currentEntry.id ? "Bookmarked" : "Bookmark"}</span>
             </button>
 
             {bookmark?.entryId && bookmark.entryId !== currentEntry.id && (
@@ -546,31 +491,12 @@ export default function ConstitutionBookReader({ embedded = false }) {
                 onClick={() => navigateToEntry(bookmark.entryId)}
                 title={`Jump to saved bookmark: ${bookmark.articleNumber}`}
               >
-                {t("Resume Bookmark")} ({bookmark.articleNumber}, p.{bookmark.pageNumber})
+                Resume Bookmark ({bookmark.articleNumber}, p.{bookmark.pageNumber})
               </button>
             )}
           </div>
         </div>
 
-        {translatedRead.id === currentEntry.id && translatedRead.lang === audioLang && audioLang !== "en" && translatedRead.text && (
-          <div
-            className="civiq-card"
-            style={{
-              width: "100%",
-              marginTop: "0.9rem",
-              padding: "0.85rem 1.05rem",
-              background: "#FFFDF8",
-              borderColor: "var(--civiq-gold)",
-            }}
-          >
-            <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--civiq-red)", marginBottom: "0.25rem", textTransform: "uppercase" }}>
-              Audio &amp; Reading Translation ({SITE_LANGUAGES.find((l) => l.code === audioLang)?.nativeLabel})
-            </div>
-            <p style={{ fontSize: "0.84rem", color: "var(--civiq-charcoal)", lineHeight: 1.5 }}>
-              {translatedRead.text}
-            </p>
-          </div>
-        )}
       </div>
 
       {/* Table of Contents Below the Centered Volume */}

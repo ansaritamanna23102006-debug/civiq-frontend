@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { renderSafeCivicContent } from "./civicSenseContextMap";
+import { CivicSenseIcon } from "./CivicSenseIcon";
 
 export function formatMessageTime(isoOrDate) {
   if (!isoOrDate) return "";
@@ -41,6 +42,7 @@ export default function CivicSenseMessage({
 
   return (
     <div className="cs-msg-row cs-msg-row-bot">
+      <CivicSenseIcon size={30} className="cs-avatar" />
       <div className="cs-bot-col">
         <article className="cs-bubble-bot">
           {message.grounding?.usedLocalData && (

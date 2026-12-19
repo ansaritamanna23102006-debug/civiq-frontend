@@ -21,8 +21,6 @@ import {
 } from "./Icons";
 import { RoleGuard } from "./ProtectedRoute";
 import { useAuth } from "@/context/AuthContext";
-import { useLanguage } from "@/context/LanguageContext";
-import LanguageSelector from "./LanguageSelector";
 import { Wordmark } from "./Navbar";
 
 const SIDEBAR_GROUPS = [
@@ -100,7 +98,6 @@ function SidebarBody({
   user,
   loggingOut,
   onLogout,
-  t,
 }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
@@ -160,7 +157,7 @@ function SidebarBody({
                       <Icon size={16} />
                     </span>
                     <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                      {t(item.label)}
+                      {item.label}
                     </span>
                   </Link>
                 );
@@ -198,7 +195,7 @@ function SidebarBody({
                 className={`btn-secondary btn-sm civiq-sidebar-profile-btn ${isNavActive(pathname, ["/profile"]) ? "active" : ""}`}
               >
                 <UserIcon size={14} />
-                <span>{t("Profile")}</span>
+                <span>Profile</span>
               </Link>
               <button
                 type="button"
@@ -206,17 +203,17 @@ function SidebarBody({
                 disabled={loggingOut}
                 className="btn-primary btn-sm civiq-sidebar-logout-btn"
               >
-                {loggingOut ? "..." : t("Logout")}
+                {loggingOut ? "..." : "Logout"}
               </button>
             </div>
           </>
         ) : (
           <div className="civiq-sidebar-account-actions">
             <Link href="/login" onClick={onNavigate} className="btn-secondary btn-sm" style={{ flex: 1 }}>
-              {t("Login")}
+              Login
             </Link>
             <Link href="/register" onClick={onNavigate} className="btn-primary btn-sm" style={{ flex: 1 }}>
-              {t("Register")}
+              Register
             </Link>
           </div>
         )}
@@ -229,7 +226,6 @@ export default function AppShell({ children }) {
   const pathname = usePathname() || "/";
   const router = useRouter();
   const { user, isAuthenticated, isLoading, logout } = useAuth();
-  const { t } = useLanguage();
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -263,7 +259,6 @@ export default function AppShell({ children }) {
           user={user}
           loggingOut={loggingOut}
           onLogout={handleLogout}
-          t={t}
         />
       </aside>
 
@@ -284,7 +279,6 @@ export default function AppShell({ children }) {
               onLogout={handleLogout}
               onNavigate={() => setDrawerOpen(false)}
               onCloseDrawer={() => setDrawerOpen(false)}
-              t={t}
             />
           </div>
         </div>
@@ -326,13 +320,12 @@ export default function AppShell({ children }) {
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", flexShrink: 0 }}>
-            <LanguageSelector compact id="topbar-lang-select" />
             <Link
               href="/sources"
               className="civiq-topbar-pill"
               title="View official CIVIQ data sources & methodology"
             >
-              <span className="civiq-topbar-pill-text">{t("Verified Sources")}</span>
+              <span className="civiq-topbar-pill-text">Verified Sources</span>
             </Link>
           </div>
         </header>

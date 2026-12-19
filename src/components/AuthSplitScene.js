@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Wordmark } from "./Navbar";
 
 export function CiviqOctagonMark({ size = 34 }) {
@@ -48,30 +49,92 @@ export function EyeIcon({ hidden }) {
   );
 }
 
+const TABS = [
+  { href: "/login", label: "Sign in" },
+  { href: "/register", label: "Create account" },
+];
+
+const COPY = {
+  "/login": {
+    title: "Welcome back to the record.",
+    lead: "Your dashboard and your place in the Constitution are where you left them.",
+  },
+  "/register": {
+    title: "A free account opens the full record.",
+    lead: "Sworn affidavits, local-works spending, air quality and growth figures, each next to the document it came from.",
+  },
+};
+
+const SOURCES = [
+  ["Election Commission of India", "Affidavits, results, turnout"],
+  ["MPLADS portal", "Works each MP recommended"],
+  ["Central Pollution Control Board", "Air-quality bands"],
+  ["International Monetary Fund", "Growth and inflation"],
+];
+
 export default function AuthSplitScene({ children, headingId = "auth-heading" }) {
+  const pathname = usePathname();
+  const activeIndex = Math.max(0, TABS.findIndex((tab) => tab.href === pathname));
+  const copy = COPY[TABS[activeIndex].href];
+
   return (
     <div className="civiq-login-page">
-      <div className="civiq-login-foreground">
+      <Image
+        className="civiq-login-bg"
+        src="/images/sansad-bhavan-columns.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+      />
+
+      <header className="civiq-login-top">
         <Wordmark />
+        <Link href="/" className="civiq-login-back">
+          Back to the home page
+        </Link>
+      </header>
+
+      <div className="civiq-login-body">
+        <div className="civiq-login-story">
+          <p key={pathname} className="civiq-login-story-title" aria-hidden="true">
+            {copy.title}
+          </p>
+          <p className="civiq-login-story-lead">{copy.lead}</p>
+
+          <dl className="civiq-login-sources">
+            {SOURCES.map(([name, what]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{what}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
         <main className="civiq-login-stage">
           <section className="civiq-login-card" aria-labelledby={headingId}>
-            {children}
+            <nav className="civiq-login-tabs" aria-label="Account" style={{ "--tab": activeIndex }}>
+              {TABS.map((tab) => (
+                <Link
+                  key={tab.href}
+                  href={tab.href}
+                  replace
+                  className="civiq-login-tab"
+                  aria-current={pathname === tab.href ? "page" : undefined}
+                >
+                  {tab.label}
+                </Link>
+              ))}
+            </nav>
+            <div key={pathname} className="civiq-login-panel">
+              {children}
+            </div>
           </section>
         </main>
-        <p className="civiq-login-foot">
-          <Link href="/">Back to the home page</Link>
-        </p>
       </div>
 
-      <div className="civiq-login-photo">
-        <Image
-          src="/images/history/ev-parliament-new.jpg"
-          alt="Aerial view of the new Sansad Bhavan in New Delhi"
-          fill
-          priority
-          sizes="50vw"
-        />
-      </div>
+      <p className="civiq-login-caption">Sansad Bhavan, New Delhi</p>
     </div>
   );
 }

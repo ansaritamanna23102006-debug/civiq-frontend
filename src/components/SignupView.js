@@ -87,7 +87,7 @@ export default function SignupView() {
 
   return (
     <>
-      <h1 id="signup-heading" className="civiq-login-title">
+      <h1 id="signup-heading" className="civiq-sr-only">
         Create an account
       </h1>
       <p className="civiq-login-subtitle" style={{ marginBottom: "1.15rem" }}>
@@ -237,13 +237,6 @@ export default function SignupView() {
           {!submitting && <ArrowRightIcon size={17} />}
         </button>
       </form>
-
-      <div style={{ marginTop: "1.15rem", textAlign: "center", fontSize: "0.86rem", color: "#2D2A27" }}>
-        Already have an account?{" "}
-        <Link href="/login" style={{ color: "#9E0D16", fontWeight: 700, textDecoration: "none" }}>
-          Sign in
-        </Link>
-      </div>
     </>
   );
 }

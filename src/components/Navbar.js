@@ -6,7 +6,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { CloseIcon, MenuIcon } from "./Icons";
 import { RoleGuard } from "./ProtectedRoute";
 import { useAuth } from "@/context/AuthContext";
-import LanguageSelector from "./LanguageSelector";
 
 const NAV_LINKS = [
   { href: "/fact-check", label: "Fact checks" },
@@ -69,7 +68,6 @@ export default function Navbar() {
         </nav>
 
         <div className="site-nav-actions">
-          <LanguageSelector compact id="navbar-lang-select" />
           {showAuthed ? (
             <>
               <Link href="/profile" className="site-nav-account" aria-current={isActive("/profile") ? "page" : undefined}>

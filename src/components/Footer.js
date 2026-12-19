@@ -54,7 +54,7 @@ export default function Footer() {
       </div>
       <div className="site-wrap site-footer-base">
         <p>&copy; 2026 CIVIQ</p>
-        <p>Sansad Bhavan photograph: Ministry of Parliamentary Affairs, Government of India, GODL-India, via Wikimedia Commons.</p>
+        <p>Sansad Bhavan photographs: David C and Daderot, public domain, via Wikimedia Commons.</p>
       </div>
     </footer>
   );

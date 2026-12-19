@@ -25,11 +25,14 @@ export default function CivicSenseHeader({
   return (
     <header className="cs-header">
       <div className="cs-header-left">
-        <CivicSenseIcon size={38} />
+        <span className="cs-header-avatar">
+          <CivicSenseIcon size={40} />
+          <span className={`cs-status-dot ${isAvailable ? "is-online" : ""}`} aria-hidden="true" />
+        </span>
         <div className="cs-header-titles">
           <h2 className="cs-header-title">Civic Sense</h2>
           <p className="cs-header-subtitle">
-            {isAvailable ? "Ask anything. I bring receipts." : "Offline right now. Even I need a break."}
+            {isAvailable ? "Online · I bring receipts" : "Offline · even I need a break"}
           </p>
         </div>
       </div>

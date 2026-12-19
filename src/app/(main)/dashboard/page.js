@@ -18,7 +18,6 @@ import {
 } from "@/components/Icons";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { useAuth } from "@/context/AuthContext";
-import { useLanguage } from "@/context/LanguageContext";
 import { PROMISES_DATA } from "@/data/accountabilityData";
 import {
   ECONOMIC_CHARTS,
@@ -209,7 +208,6 @@ function SectorDonutVisual({ segments = [], centerHeadline = "", centerSub = "" 
 
 function DashboardContent() {
   const { user } = useAuth();
-  const { t } = useLanguage();
   const [gdpRange, setGdpRange] = useState("last5");
   const [reloadTick, setReloadTick] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -338,7 +336,7 @@ function DashboardContent() {
     return [
       {
         key: "gdp",
-        label: t("India's GDP (Nominal)"),
+        label: "India's GDP (Nominal)",
         icon: TrendUpIcon,
         tone: "red",
         value: liveGdp
@@ -358,7 +356,7 @@ function DashboardContent() {
       },
       {
         key: "population",
-        label: t("Population"),
+        label: "Population",
         icon: UsersIcon,
         tone: "gold",
         value: livePop
@@ -378,7 +376,7 @@ function DashboardContent() {
       },
       {
         key: "literacy",
-        label: t("Literacy Rate"),
+        label: "Literacy Rate",
         icon: BookOpenIcon,
         tone: "gold",
         value: liveLit
@@ -400,7 +398,7 @@ function DashboardContent() {
       },
       {
         key: "inflation",
-        label: t("Inflation (CPI)"),
+        label: "Inflation (CPI)",
         icon: AwardIcon,
         tone: "red",
         value: liveInf
@@ -429,7 +427,7 @@ function DashboardContent() {
               : "alert",
       },
     ];
-  }, [liveIndicatorPool, payload.liveMacro, t]);
+  }, [liveIndicatorPool, payload.liveMacro]);
 
   const gdpTrendModel = useMemo(() => {
     const dbGdpTrend = payload.trends.find((tItem) =>
@@ -498,9 +496,9 @@ function DashboardContent() {
         centerSub: `(${wbSec.year}, Live GDP Share)`,
         sourceLabel: `World Bank Live (% of GDP, ${wbSec.year})`,
         segments: [
-          { label: t("Services"), value: wbSec.servicesPct, color: "#A80F19", textColor: "#FFFFFF" },
-          { label: t("Industry"), value: wbSec.industryPct, color: "#D69A24", textColor: "#FFFFFF" },
-          { label: t("Agriculture"), value: wbSec.agriculturePct, color: "#DFD5C7", textColor: "#171717" },
+          { label: "Services", value: wbSec.servicesPct, color: "#A80F19", textColor: "#FFFFFF" },
+          { label: "Industry", value: wbSec.industryPct, color: "#D69A24", textColor: "#FFFFFF" },
+          { label: "Agriculture", value: wbSec.agriculturePct, color: "#DFD5C7", textColor: "#171717" },
         ],
       };
     }
@@ -517,12 +515,12 @@ function DashboardContent() {
       centerSub: `(FY ${labelPeriod})`,
       sourceLabel: "MoSPI National Accounts (GVA Share)",
       segments: [
-        { label: t("Services"), value: srvLast, color: "#A80F19", textColor: "#FFFFFF" },
-        { label: t("Industry"), value: indLast, color: "#D69A24", textColor: "#FFFFFF" },
-        { label: t("Agriculture"), value: agLast, color: "#DFD5C7", textColor: "#171717" },
+        { label: "Services", value: srvLast, color: "#A80F19", textColor: "#FFFFFF" },
+        { label: "Industry", value: indLast, color: "#D69A24", textColor: "#FFFFFF" },
+        { label: "Agriculture", value: agLast, color: "#DFD5C7", textColor: "#171717" },
       ],
     };
-  }, [payload.liveMacro, gdpTrendModel.headline, t]);
+  }, [payload.liveMacro, gdpTrendModel.headline]);
 
   const goalItems = useMemo(() => {
     const reLatest = getLastVal(CHART_SERIES_RENEWABLES, { label: "2024", value: 203.1 });
@@ -665,11 +663,11 @@ function DashboardContent() {
             <section className="civiq-dash-hero" aria-label="Dashboard overview hero">
               <div className="civiq-dash-hero-copy">
                 <div className="civiq-dash-greeting">
-                  <span>{t("Welcome back")}{firstName ? `, ${firstName}` : ""}</span>
+                  <span>Welcome back{firstName ? `, ${firstName}` : ""}</span>
                 </div>
-                <h1 className="civiq-dash-title">{t("National Civic Intelligence Dashboard")}</h1>
+                <h1 className="civiq-dash-title">National Civic Intelligence Dashboard</h1>
                 <p className="civiq-dash-subtitle">
-                  {t("Explore India's development, governance, economy and public life through verified data.")}
+                  {"Explore India's development, governance, economy and public life through verified data."}
                 </p>
               </div>
             </section>
@@ -707,7 +705,7 @@ function DashboardContent() {
                 <div className="civiq-dash-panel-header">
                   <div className="civiq-dash-panel-title-wrap">
                     <span className="civiq-dash-panel-marker" aria-hidden="true" />
-                    <h2 className="civiq-dash-panel-title">{t("India's GDP Trend (Nominal)")}</h2>
+                    <h2 className="civiq-dash-panel-title">{"India's GDP Trend (Nominal)"}</h2>
                   </div>
 
                   <select
@@ -744,7 +742,7 @@ function DashboardContent() {
                 <div className="civiq-dash-panel-header">
                   <div className="civiq-dash-panel-title-wrap">
                     <span className="civiq-dash-panel-marker" aria-hidden="true" />
-                    <h2 className="civiq-dash-panel-title">{t("Sector-wise GDP Contribution")}</h2>
+                    <h2 className="civiq-dash-panel-title">Sector-wise GDP Contribution</h2>
                   </div>
                 </div>
 
@@ -759,7 +757,7 @@ function DashboardContent() {
                     {sectorModel.sourceLabel}
                   </span>
                   <Link href="/history#economic-history" className="civiq-dash-link">
-                    <span>{t("View Full Breakdown")}</span>
+                    <span>View Full Breakdown</span>
                     <ArrowRightIcon size={13} />
                   </Link>
                 </div>
@@ -773,10 +771,10 @@ function DashboardContent() {
                 <div className="civiq-dash-panel-header">
                   <div className="civiq-dash-panel-title-wrap">
                     <span className="civiq-dash-panel-marker" aria-hidden="true" />
-                    <h2 className="civiq-dash-panel-title">{t("National Development Goals")}</h2>
+                    <h2 className="civiq-dash-panel-title">National Development Goals</h2>
                   </div>
                   <Link href="/promises" className="civiq-dash-link">
-                    <span>{t("View All")}</span>
+                    <span>View All</span>
                     <ArrowRightIcon size={13} />
                   </Link>
                 </div>
@@ -827,10 +825,10 @@ function DashboardContent() {
                 <div className="civiq-dash-panel-header">
                   <div className="civiq-dash-panel-title-wrap">
                     <span className="civiq-dash-panel-marker" aria-hidden="true" />
-                    <h2 className="civiq-dash-panel-title">{t("Civic Highlights")}</h2>
+                    <h2 className="civiq-dash-panel-title">Civic Highlights</h2>
                   </div>
                   <Link href="/politics" className="civiq-dash-link">
-                    <span>{t("View All")}</span>
+                    <span>View All</span>
                     <ArrowRightIcon size={13} />
                   </Link>
                 </div>
@@ -862,7 +860,7 @@ function DashboardContent() {
                 <div className="civiq-dash-panel-header">
                   <div className="civiq-dash-panel-title-wrap">
                     <span className="civiq-dash-panel-marker" aria-hidden="true" />
-                    <h2 className="civiq-dash-panel-title">{t("Quick Access")}</h2>
+                    <h2 className="civiq-dash-panel-title">Quick Access</h2>
                   </div>
                 </div>
 
@@ -872,7 +870,7 @@ function DashboardContent() {
                       <span className="civiq-dash-quick-icon" aria-hidden="true">
                         <MapPinIcon size={16} />
                       </span>
-                      <span>{t("Explore India Map")}</span>
+                      <span>Explore India Map</span>
                     </span>
                     <ArrowRightIcon size={15} />
                   </Link>
@@ -882,7 +880,7 @@ function DashboardContent() {
                       <span className="civiq-dash-quick-icon" aria-hidden="true">
                         <GlobeIcon size={16} />
                       </span>
-                      <span>{t("Compare Political Parties")}</span>
+                      <span>Compare Political Parties</span>
                     </span>
                     <ArrowRightIcon size={15} />
                   </Link>
@@ -892,7 +890,7 @@ function DashboardContent() {
                       <span className="civiq-dash-quick-icon" aria-hidden="true">
                         <WindIcon size={16} />
                       </span>
-                      <span>{t("Monitor Live AQI")}</span>
+                      <span>Monitor Live AQI</span>
                     </span>
                     <ArrowRightIcon size={15} />
                   </Link>
@@ -902,7 +900,7 @@ function DashboardContent() {
                       <span className="civiq-dash-quick-icon" aria-hidden="true">
                         <SparklesIcon size={16} />
                       </span>
-                      <span>{t("Ask Civic Sense")}</span>
+                      <span>Ask Civic Sense</span>
                     </span>
                     <ArrowRightIcon size={15} />
                   </Link>
