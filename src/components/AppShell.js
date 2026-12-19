@@ -27,45 +27,33 @@ import { Wordmark } from "./Navbar";
 
 const SIDEBAR_GROUPS = [
   {
-    label: "Core Intelligence",
+    label: "Overview",
     items: [
       { href: "/dashboard", label: "Dashboard", match: ["/dashboard"], icon: TrendUpIcon },
-      {
-        href: "/map",
-        label: "Interactive Map of India",
-        match: ["/map", "/india-map"],
-        icon: MapPinIcon,
-      },
-      { href: "/ranking", label: "Rankings", match: ["/ranking", "/rankings"], icon: AwardIcon },
+      { href: "/map", label: "Interactive Map of India", match: ["/map", "/india-map"], icon: MapPinIcon },
     ],
   },
   {
     label: "Democracy & Governance",
     items: [
-      {
-        href: "/constitution",
-        label: "Constitution & Rights",
-        match: ["/constitution", "/constitution-book"],
-        icon: ScalesIcon,
-      },
+      { href: "/constitution", label: "Constitution & Rights", match: ["/constitution", "/constitution-book"], icon: ScalesIcon },
+      { href: "/history", label: "Post-Independence History", match: ["/history"], icon: HistoryIcon },
       { href: "/politics", label: "Political Leaders", match: ["/politics", "/scanner"], icon: ParliamentIcon },
       { href: "/ruling-pm", label: "Current Ruling Party", match: ["/ruling-pm"], icon: BookOpenIcon },
-      {
-        href: "/manifesto",
-        label: "Party Manifestos",
-        match: ["/manifesto", "/promises"],
-        icon: FileTextIcon,
-      },
       { href: "/comparison", label: "Compare Political Parties", match: ["/comparison"], icon: GlobeIcon },
+      { href: "/manifesto", label: "Party Manifestos", match: ["/manifesto", "/promises"], icon: FileTextIcon },
     ],
   },
   {
-    label: "India & Public Life",
+    label: "India in Numbers",
     items: [
-      { href: "/history", label: "Post-Independence History", match: ["/history"], icon: HistoryIcon },
+      { href: "/ranking", label: "Rankings", match: ["/ranking", "/rankings"], icon: AwardIcon },
       { href: "/aqi", label: "AQI Monitor", match: ["/aqi"], icon: WindIcon },
-      { href: "/faq", label: "FAQ", match: ["/faq", "/assistant"], icon: HelpCircleIcon },
     ],
+  },
+  {
+    label: "Help",
+    items: [{ href: "/faq", label: "FAQ", match: ["/faq", "/assistant"], icon: HelpCircleIcon }],
   },
 ];
 
