@@ -7,17 +7,17 @@ export default function AboutPage() {
     <div>
       <PageHeader
         kicker="Platform Mission"
-        title="About CIVIQ"
-        description="CIVIQ is an independent Indian Civic Intelligence Platform built around a single editorial principle: Facts. Not Opinions."
+        title="About Perspective Prism"
+        description="Perspective Prism is an independent Indian Civic Intelligence Platform built around a single editorial principle: Facts. Not Opinions."
         badge={<span className="civiq-badge civiq-badge-gold">Understand India. Decide Better.</span>}
       />
 
       <div className="civiq-container" style={{ paddingTop: "2.25rem", paddingBottom: "4rem" }}>
         <div className="grid-2" style={{ marginBottom: "2.5rem" }}>
           <div className="civiq-card">
-            <h2 className="civiq-h3" style={{ marginBottom: "0.6rem" }}>Why CIVIQ Exists</h2>
+            <h2 className="civiq-h3" style={{ marginBottom: "0.6rem" }}>Why Perspective Prism Exists</h2>
             <p style={{ fontSize: "0.94rem", color: "var(--civiq-text-muted)", lineHeight: 1.7 }}>
-              Public discourse is often fragmented across opinionated headlines. CIVIQ brings together constitutional education, macroeconomic indicators, state-level governance data, party records, manifestos, and international benchmarks in one structured, non-partisan workspace.
+              Public discourse is often fragmented across opinionated headlines. Perspective Prism brings together constitutional education, macroeconomic indicators, state-level governance data, party records, manifestos, and international benchmarks in one structured, non-partisan workspace.
             </p>
           </div>
           <div className="civiq-card">

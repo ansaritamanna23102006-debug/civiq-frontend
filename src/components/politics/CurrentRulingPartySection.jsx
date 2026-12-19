@@ -150,7 +150,7 @@ export default function CurrentRulingPartySection({ compact = false }) {
           <p style={{ fontSize: "0.83rem", color: "#71685F", marginTop: "0.35rem", lineHeight: 1.5 }}>
             Founded {bjpParty?.founded || "1980"} &bull; HQ: {bjpParty?.hq || "New Delhi"} &bull;{" "}
             {bjpParty?.lokSabhaSeats ?? 240} Lok Sabha / {bjpParty?.rajyaSabhaSeats ?? 96} Rajya Sabha seats
-            (CIVIQ Party Registry).
+            (Perspective Prism Party Registry).
           </p>
           <div style={{ fontSize: "0.78rem", color: "#171717", marginTop: "0.45rem" }}>
             <strong>Leadership:</strong> {bjpParty?.leadership || "Jagat Prakash Nadda, Narendra Modi"}

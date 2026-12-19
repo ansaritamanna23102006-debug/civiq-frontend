@@ -4,7 +4,7 @@ export function CiviqLogo({ size = 38 }) {
   return (
     <img
       src="/images/civiq-logo.png"
-      alt="CIVIQ — Understand India. Decide Better."
+      alt="Perspective Prism — Understand India. Decide Better."
       style={{ height: size, width: "auto", objectFit: "contain", display: "block" }}
     />
   );

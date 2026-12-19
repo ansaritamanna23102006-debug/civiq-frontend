@@ -1,4 +1,4 @@
-// Illustrative mock datasets for CIVIQ Frontend Demonstration.
+// Illustrative mock datasets for Perspective Prism Frontend Demonstration.
 // Clearly distinguished in UI with illustrative labels.
 
 export const HERO_STATS = [

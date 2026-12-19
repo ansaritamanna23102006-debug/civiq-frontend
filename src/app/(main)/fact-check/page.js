@@ -42,7 +42,7 @@ export default function FactCheckPage() {
     e.preventDefault();
     const val = claimText.trim();
     if (!val) {
-      setSubmittedMsg("Enter a statement above to preview how CIVIQ logs a claim.");
+      setSubmittedMsg("Enter a statement above to preview how Perspective Prism logs a claim.");
       return;
     }
     setSubmittedMsg(`Recorded sample check for "${val}". Live verification connects to primary source archives.`);

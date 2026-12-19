@@ -1,4 +1,4 @@
-// Comprehensive verified structural historical datasets for CIVIQ History of India (1947–2026)
+// Comprehensive verified structural historical datasets for Perspective Prism History of India (1947–2026)
 
 export const OVERVIEW_CARDS = [
   {

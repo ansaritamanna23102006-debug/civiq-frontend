@@ -281,7 +281,7 @@ export default function AffidavitDirectoryPanel({ mode = "mp" }) {
       {loading ? (
         <LoadingState
           title={isMp ? "Loading 2024 Lok Sabha MPs..." : "Loading State MLAs..."}
-          message="Fetching normalized election affidavit disclosures from CIVIQ backend."
+          message="Fetching normalized election affidavit disclosures from Perspective Prism backend."
         />
       ) : error ? (
         <ErrorState

@@ -167,7 +167,7 @@ export default function LandingPage() {
             <div>
               <h2 id="record-heading">Everything your MP has sworn to, on one page</h2>
               <p className="lp-body">
-                Before every election, candidates file a sworn affidavit with the Election Commission. CIVIQ
+                Before every election, candidates file a sworn affidavit with the Election Commission. Perspective Prism
                 reads those filings and puts them beside the MP&rsquo;s local-area spending, so you see both
                 at once.
               </p>

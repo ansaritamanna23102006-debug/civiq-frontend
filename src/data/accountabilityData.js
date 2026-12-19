@@ -447,12 +447,12 @@ export const GLOBAL_RANKINGS_DATA = [
 
 export const FAQ_ITEMS = [
   {
-    category: "About CIVIQ",
-    q: "What is CIVIQ and does it endorse any political party?",
-    a: "CIVIQ (Understand India. Decide Better.) is an independent civic intelligence platform designed for neutral democratic literacy. It does not endorse any party or candidate and presents every political entity with equal visual treatment.",
+    category: "About Perspective Prism",
+    q: "What is Perspective Prism and does it endorse any political party?",
+    a: "Perspective Prism (Understand India. Decide Better.) is an independent civic intelligence platform designed for neutral democratic literacy. It does not endorse any party or candidate and presents every political entity with equal visual treatment.",
   },
   {
-    category: "About CIVIQ",
+    category: "About Perspective Prism",
     q: "Are the numbers on this website live government API feeds?",
     a: "No. This is a frontend-only interface using structured illustrative mock data alongside standard constitutional frameworks. Every chart and dashboard marks illustrative values clearly.",
   },
@@ -468,8 +468,8 @@ export const FAQ_ITEMS = [
   },
   {
     category: "Indian Politics",
-    q: "How does CIVIQ select and present political parties?",
-    a: "CIVIQ lists recognised National and major Regional Parties neutrally with identical card structure covering founded year, headquarters, leadership, alliance, and parliamentary seat representation.",
+    q: "How does Perspective Prism select and present political parties?",
+    a: "Perspective Prism lists recognised National and major Regional Parties neutrally with identical card structure covering founded year, headquarters, leadership, alliance, and parliamentary seat representation.",
   },
   {
     category: "Indian Politics",
@@ -483,18 +483,18 @@ export const FAQ_ITEMS = [
   },
   {
     category: "Economy",
-    q: "Why do both nominal GDP and PPP rankings appear in CIVIQ?",
+    q: "Why do both nominal GDP and PPP rankings appear in Perspective Prism?",
     a: "Nominal GDP compares economies at market exchange rates (where India ranks 5th), while Purchasing Power Parity (PPP) adjusts for domestic price levels (where India ranks 3rd).",
   },
   {
     category: "Rankings",
-    q: "Why does CIVIQ always display source, year, and methodology on Rankings?",
+    q: "Why does Perspective Prism always display source, year, and methodology on Rankings?",
     a: "Global indices measure very different underlying indicators. Showing the source, reporting year, and methodology prevents misleading headline comparisons.",
   },
   {
     category: "Data Sources",
-    q: "Which primary public sources does CIVIQ model its structure after?",
-    a: "CIVIQ models its civic data categories after official registries such as the Election Commission of India (ECI), Ministry of Statistics (MoSPI), Reserve Bank of India (RBI), Sansad / Lok Sabha Secretariats, and UNDP/IMF/WIPO reports.",
+    q: "Which primary public sources does Perspective Prism model its structure after?",
+    a: "Perspective Prism models its civic data categories after official registries such as the Election Commission of India (ECI), Ministry of Statistics (MoSPI), Reserve Bank of India (RBI), Sansad / Lok Sabha Secretariats, and UNDP/IMF/WIPO reports.",
   },
   {
     category: "Website Usage",
@@ -503,8 +503,8 @@ export const FAQ_ITEMS = [
   },
   {
     category: "Website Usage",
-    q: "Does CIVIQ Assistant connect to an external AI model?",
-    a: "No. The CIVIQ Assistant (/assistant) runs entirely on frontend mock responses so you can explore civic Q&A workflows without any backend or API keys.",
+    q: "Does Perspective Prism Assistant connect to an external AI model?",
+    a: "No. The Perspective Prism Assistant (/assistant) runs entirely on frontend mock responses so you can explore civic Q&A workflows without any backend or API keys.",
   },
 ];
 
@@ -545,7 +545,7 @@ export const ASSISTANT_PRESET_RESPONSES = [
   {
     keywords: ["compare", "politician", "representative", "mp"],
     answer:
-      "Use CIVIQ's Politician Comparison tool (/comparison) to place two representatives side by side. It displays education, political experience, election history, declared assets & liabilities, legal status disclosures, parliamentary attendance, questions asked, and documented achievements.",
+      "Use Perspective Prism's Politician Comparison tool (/comparison) to place two representatives side by side. It displays education, political experience, election history, declared assets & liabilities, legal status disclosures, parliamentary attendance, questions asked, and documented achievements.",
     links: [{ label: "Compare Representatives", href: "/comparison" }],
   },
 ];

@@ -80,7 +80,7 @@ function isNavActive(pathname, prefixes) {
 
 function getBreadcrumb(pathname) {
   const matched = BREADCRUMB_MAP.find((b) => pathname === b.prefix || pathname.startsWith(`${b.prefix}/`));
-  return matched || { section: "Platform", title: "CIVIQ Overview" };
+  return matched || { section: "Platform", title: "Perspective Prism Overview" };
 }
 
 function getUserInitials(name) {
@@ -323,7 +323,7 @@ export default function AppShell({ children }) {
             <Link
               href="/sources"
               className="civiq-topbar-pill"
-              title="View official CIVIQ data sources & methodology"
+              title="View official Perspective Prism data sources & methodology"
             >
               <span className="civiq-topbar-pill-text">Verified Sources</span>
             </Link>

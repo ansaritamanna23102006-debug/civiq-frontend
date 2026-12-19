@@ -10,7 +10,7 @@ export const RULING_PARTY_SOURCE_DOC = Object.freeze({
   scopeLimitations: [
     "CRP.pdf is an official Union Council of Ministers portfolio roster (Pages 1–5, as on 30.11.2026).",
     "CRP.pdf does not list party affiliation tags per minister inside its tables, party ideology, manifesto text, party organizational office-bearers, or constituency election vote shares.",
-    "Party identification (Bharatiya Janata Party) and ruling coalition context (NDA) are linked strictly from verified CIVIQ records alongside the 30.11.2026 portfolio roster.",
+    "Party identification (Bharatiya Janata Party) and ruling coalition context (NDA) are linked strictly from verified Perspective Prism records alongside the 30.11.2026 portfolio roster.",
   ],
 });
 

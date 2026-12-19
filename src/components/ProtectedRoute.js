@@ -39,7 +39,7 @@ export default function ProtectedRoute({
     return (
       <div className="civiq-container" style={{ padding: "3rem 1.5rem", maxWidth: 640 }}>
         <LoadingState
-          title="Restoring your CIVIQ session..."
+          title="Restoring your Perspective Prism session..."
           message="Verifying your authentication status with the server."
         />
       </div>

@@ -413,7 +413,7 @@ export default function AQIMonitorPage() {
               {cityLoading ? (
                 <LoadingState
                   title={`Fetching live AQI for ${selectedCityName}...`}
-                  message="Querying CIVIQ's cached CPCB station telemetry service."
+                  message="Querying Perspective Prism's cached CPCB station telemetry service."
                 />
               ) : cityError ? (
                 <ErrorState

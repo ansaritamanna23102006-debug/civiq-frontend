@@ -139,7 +139,7 @@ function ProfileContent() {
     <div>
       <PageHeader
         kicker="Account & Security"
-        title="My CIVIQ Profile"
+        title="My Perspective Prism Profile"
         description="Manage your registered profile name, inspect your account status, and update your password securely."
         badge={
           <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "center" }}>
@@ -166,7 +166,7 @@ function ProfileContent() {
 
       <div className="civiq-container" style={{ paddingTop: "2.25rem", paddingBottom: "4rem" }}>
         {profileLoading && !user ? (
-          <LoadingState title="Loading profile..." message="Fetching your account from CIVIQ." />
+          <LoadingState title="Loading profile..." message="Fetching your account from Perspective Prism." />
         ) : profileError && !user ? (
           <ErrorState
             title="Could not load profile"

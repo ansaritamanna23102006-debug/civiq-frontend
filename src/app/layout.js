@@ -3,9 +3,9 @@ import { AuthProvider } from "@/context/AuthContext";
 import CivicSenseWidget from "@/components/civicSense/CivicSenseWidget";
 
 export const metadata = {
-  title: "CIVIQ — India's public record, checked",
+  title: "Perspective Prism — India's public record, checked",
   description:
-    "CIVIQ brings together verified information and public data on India's politics, economy and governance, so you can check a claim before you share it.",
+    "Perspective Prism brings together verified information and public data on India's politics, economy and governance, so you can check a claim before you share it.",
 };
 
 export default function RootLayout({ children }) {

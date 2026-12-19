@@ -7,7 +7,7 @@ export default function KnowledgePage() {
     <div>
       <PageHeader
         kicker="Civic Literacy Hub"
-        title="CIVIQ Knowledge & Explainers"
+        title="Perspective Prism Knowledge & Explainers"
         description="Foundational explainers on how India's Constitution, Union Parliament, Federalism, and Electoral System function."
         actions={
           <Link href="/constitution-book" className="btn-primary btn-sm">

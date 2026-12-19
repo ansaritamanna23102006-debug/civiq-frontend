@@ -25,7 +25,7 @@ const COLUMNS = [
     title: "About",
     links: [
       ["/sources", "Sources and method"],
-      ["/about", "About CIVIQ"],
+      ["/about", "About Perspective Prism"],
       ["/faq", "Questions"],
     ],
   },
@@ -53,7 +53,7 @@ export default function Footer() {
         ))}
       </div>
       <div className="site-wrap site-footer-base">
-        <p>&copy; 2026 CIVIQ</p>
+        <p>&copy; 2026 Perspective Prism</p>
         <p>Sansad Bhavan photographs: David C and Daderot, public domain, via Wikimedia Commons.</p>
       </div>
     </footer>

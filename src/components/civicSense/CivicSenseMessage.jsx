@@ -46,10 +46,10 @@ export default function CivicSenseMessage({
       <div className="cs-bot-col">
         <article className="cs-bubble-bot">
           {message.grounding?.usedLocalData && (
-            <p className="cs-grounding-tag verified">Checked against CIVIQ records</p>
+            <p className="cs-grounding-tag verified">Checked against Perspective Prism records</p>
           )}
           {message.grounding?.mode === "STATIC_NAVIGATION" && (
-            <p className="cs-grounding-tag nav">Where to look on CIVIQ</p>
+            <p className="cs-grounding-tag nav">Where to look on Perspective Prism</p>
           )}
 
           <div className="cs-bubble-content">

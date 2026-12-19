@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { CloseIcon, MenuIcon } from "./Icons";
 import { RoleGuard } from "./ProtectedRoute";
@@ -16,8 +17,11 @@ const NAV_LINKS = [
 
 export function Wordmark() {
   return (
-    <Link href="/" className="wordmark" aria-label="CIVIQ home">
-      civiq<span aria-hidden="true">.</span>
+    <Link href="/" className="wordmark" aria-label="Perspective Prism home">
+      <Image src="/images/perspective-prism-mark.png" alt="" width={46} height={32} className="wordmark-mark" priority />
+      <span className="wordmark-text" aria-hidden="true">
+        Perspective <span>Prism</span>
+      </span>
     </Link>
   );
 }

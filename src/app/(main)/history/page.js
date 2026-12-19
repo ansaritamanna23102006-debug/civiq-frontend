@@ -155,7 +155,7 @@ export default function HistoryPage() {
               Understand India&rsquo;s Past. Measure Its Progress. Explore Its Future.
             </h2>
             <p style={{ marginTop: "0.5rem", fontSize: "0.92rem", color: "#E8DED2" }}>
-              CIVIQ &ndash; Understand India. Decide Better. &bull; Facts. Not Opinions.
+              Perspective Prism &ndash; Understand India. Decide Better. &bull; Facts. Not Opinions.
             </p>
           </div>
         </section>

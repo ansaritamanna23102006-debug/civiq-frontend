@@ -4,7 +4,7 @@ const DEFAULT_TIMEOUT_MS = 15000;
 let unauthorizedHandler = null;
 
 /**
- * Normalized API error thrown by the CIVIQ frontend API client.
+ * Normalized API error thrown by the Perspective Prism frontend API client.
  */
 export class ApiClientError extends Error {
   constructor(
@@ -89,7 +89,7 @@ export function buildApiUrl(path = "", query = null) {
 }
 
 /**
- * Core HTTP request helper matching the CIVIQ backend API envelope:
+ * Core HTTP request helper matching the Perspective Prism backend API envelope:
  * Success: { success: true, message, data, timestamp }
  * Error:   { success: false, message, details?, timestamp }
  */
@@ -166,8 +166,8 @@ export async function apiRequest(
     const isTimeout = controller.signal.aborted && err?.message === "Request timeout";
     throw new ApiClientError(
       isTimeout
-        ? "The request timed out while contacting the CIVIQ server."
-        : "Unable to connect to the CIVIQ API server. Please check your network or backend status.",
+        ? "The request timed out while contacting the Perspective Prism server."
+        : "Unable to connect to the Perspective Prism API server. Please check your network or backend status.",
       {
         status: 0,
         code: isTimeout ? "TIMEOUT" : "NETWORK_ERROR",
@@ -245,7 +245,7 @@ export function apiDelete(path, options = {}) {
 }
 
 /**
- * Checks live CIVIQ backend API & MongoDB health via GET /api/v1/health.
+ * Checks live Perspective Prism backend API & MongoDB health via GET /api/v1/health.
  */
 export function checkApiHealth(options = {}) {
   return apiGet("/health", { auth: false, ...options });

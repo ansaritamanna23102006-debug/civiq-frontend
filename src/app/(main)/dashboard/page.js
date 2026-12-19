@@ -247,7 +247,7 @@ function DashboardContent() {
 
       const coreRejected = results.slice(0, 2).every((r) => r.status === "rejected");
       if (coreRejected) {
-        const firstErr = results[0].reason || new Error("Unable to connect to CIVIQ backend services.");
+        const firstErr = results[0].reason || new Error("Unable to connect to Perspective Prism backend services.");
         if (firstErr?.name === "AbortError" || firstErr?.code === "ABORTED") return;
         setError(firstErr);
         return;
@@ -560,7 +560,7 @@ function DashboardContent() {
       return payload.updates.slice(0, 4).map((item, idx) => ({
         id: item._id || item.id || `db-upd-${idx}`,
         title: item.title || item.indicatorName || "Updated Civic Indicator",
-        meta: `${formatShortDate(item.updatedAt || item.verifiedAt)} • ${item.sourceName || "CIVIQ Verified DB"}`,
+        meta: `${formatShortDate(item.updatedAt || item.verifiedAt)} • ${item.sourceName || "Perspective Prism Verified DB"}`,
         href: "/history",
         icon: FileTextIcon,
       }));
@@ -647,7 +647,7 @@ function DashboardContent() {
         {loading ? (
           <LoadingState
             title="Loading National Civic Intelligence Dashboard..."
-            message="Fetching live CIVIQ backend feeds and verified national benchmarks."
+            message="Fetching live Perspective Prism backend feeds and verified national benchmarks."
           />
         ) : error ? (
           <ErrorState

@@ -8,7 +8,7 @@ import { FAQ_ITEMS } from "@/data/accountabilityData";
 
 const FAQ_CATEGORIES = [
   "All",
-  "About CIVIQ",
+  "About Perspective Prism",
   "Indian Constitution",
   "Indian Politics",
   "Government",
@@ -22,7 +22,7 @@ const TOPIC_CARDS = [
   { category: "Indian Constitution", title: "Constitution & Law", desc: "Articles, Fundamental Rights, and basic structure." },
   { category: "Indian Politics", title: "Elections & Parties", desc: "Party neutrality, parliament, and electoral roles." },
   { category: "Rankings", title: "Economy & Rankings", desc: "Global indices, state comparisons, and metrics." },
-  { category: "Data Sources", title: "Data & Verification", desc: "Source attribution and how CIVIQ verifies records." },
+  { category: "Data Sources", title: "Data & Verification", desc: "Source attribution and how Perspective Prism verifies records." },
 ];
 
 export default function FAQPage() {
@@ -53,10 +53,10 @@ export default function FAQPage() {
             <span style={{ color: "var(--civiq-red)" }}>Questions</span>
           </>
         }
-        description="Clear, verified answers on CIVIQ's non-partisan principles, data sources, constitutional modules, parliamentary structure, and verification standards."
+        description="Clear, verified answers on Perspective Prism's non-partisan principles, data sources, constitutional modules, parliamentary structure, and verification standards."
         actions={
           <Link href="/assistant" className="btn-primary btn-sm">
-            Ask CIVIQ Assistant
+            Ask Perspective Prism Assistant
           </Link>
         }
       />

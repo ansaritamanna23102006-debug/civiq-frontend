@@ -1,5 +1,5 @@
 /* ==========================================================
-   CIVIQ – INDIA'S CIVIC INTELLIGENCE PLATFORM
+   Perspective Prism – INDIA'S CIVIC INTELLIGENCE PLATFORM
    Design System & Global Styles
    ========================================================== */
 
@@ -1666,12 +1666,18 @@ img {
   color: #fff;
 }
 
+.civiq-login-top .wordmark-text span,
+.site-footer .wordmark-text span {
+  color: #F2894E;
+}
+
 .civiq-login-back {
   font-size: 0.9rem;
   color: rgba(255, 255, 255, 0.82);
   text-decoration: underline;
   text-decoration-color: rgba(255, 255, 255, 0.35);
   text-underline-offset: 5px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
   transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
@@ -1681,7 +1687,7 @@ img {
 }
 
 .civiq-login-body {
-  flex: 1;
+  flex: 1 1;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(360px, 440px);
   align-items: center;
@@ -2303,7 +2309,7 @@ img {
   gap: 1.5rem;
   flex-wrap: wrap;
   padding: 0.35rem 0;
-  flex: 1;
+  flex: 1 1;
 }
 
 .civiq-dash-donut-legend {
@@ -2473,15 +2479,25 @@ img {
 }
 
 .wordmark {
-  font-family: var(--font-serif);
-  font-size: 1.7rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1;
+  white-space: nowrap;
   color: var(--civiq-charcoal);
 }
 
-.wordmark span {
+.wordmark-mark {
+  width: auto;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.wordmark-text span {
   color: var(--civiq-red);
 }
 

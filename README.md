@@ -1,6 +1,6 @@
-# CIVIQ Frontend (`civiq-frontend`)
+# Perspective Prism Frontend (`civiq-frontend`)
 
-Next.js 15 App Router frontend for **CIVIQ — India Awareness & Intelligence Platform**.
+Next.js 15 App Router frontend for **Perspective Prism — India Awareness & Intelligence Platform**.
 
 ## Dependency & Security Baseline
 

@@ -804,7 +804,7 @@ export default function ComparisonPage() {
                 </div>
 
                 {(roleScope === "MP" && mpLoading) || (roleScope === "MLA" && mlaLoading) ? (
-                  <LoadingState title={`Searching live ${roleScope} records...`} message="Fetching election & affidavit details from CIVIQ API." />
+                  <LoadingState title={`Searching live ${roleScope} records...`} message="Fetching election & affidavit details from Perspective Prism API." />
                 ) : leaderA && leaderB ? (
                   <>
                     <SectionHeading

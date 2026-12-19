@@ -14,7 +14,7 @@ export default function NotFound() {
             The civic intelligence section you requested could not be found.
           </p>
           <Link href="/" className="btn-primary">
-            Return to CIVIQ Home
+            Return to Perspective Prism Home
           </Link>
         </div>
       </main>

@@ -26,7 +26,7 @@ function isSafeHttpUrl(url) {
 }
 
 export function LoadingState({
-  title = "Loading CIVIQ data...",
+  title = "Loading Perspective Prism data...",
   message = "Fetching verified records from the backend.",
   compact = false,
 }) {
@@ -69,7 +69,7 @@ export function LoadingState({
 
 export function ErrorState({
   title = "Unable to load data",
-  message = "An error occurred while communicating with the CIVIQ API.",
+  message = "An error occurred while communicating with the Perspective Prism API.",
   details = null,
   status = null,
   onRetry = null,

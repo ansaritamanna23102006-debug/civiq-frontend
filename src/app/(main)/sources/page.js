@@ -15,12 +15,12 @@ export default function SourcesPage() {
       <PageHeader
         kicker="Citations & Transparency"
         title="Data Sources & Methodology"
-        description="CIVIQ distinguishes clearly between verified institutional frameworks and illustrative frontend mock values."
+        description="Perspective Prism distinguishes clearly between verified institutional frameworks and illustrative frontend mock values."
         badge={<span className="illustrative-note">Frontend Prototype &bull; No live API connections</span>}
       />
 
       <div className="civiq-container" style={{ paddingTop: "2.25rem", paddingBottom: "4rem" }}>
-        <SectionHeading kicker="Reference Registries" title="Institutional Benchmarks Modeled in CIVIQ" />
+        <SectionHeading kicker="Reference Registries" title="Institutional Benchmarks Modeled in Perspective Prism" />
         <div className="civiq-table-wrap">
           <table className="civiq-table">
             <thead>

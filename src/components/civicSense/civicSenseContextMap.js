@@ -3,20 +3,20 @@ import Link from "next/link";
 export const ROUTE_CONTEXT_MAP = {
   "/": {
     module: "general",
-    label: "CIVIQ Home",
+    label: "Perspective Prism Home",
     suggestions: [
-      "Give me a quick guided tour of what I can explore on CIVIQ.",
+      "Give me a quick guided tour of what I can explore on Perspective Prism.",
       "Explain Fundamental Rights in India's Constitution clearly.",
-      "What verified indicators and rankings does CIVIQ track?",
+      "What verified indicators and rankings does Perspective Prism track?",
     ],
   },
   "/dashboard": {
     module: "dashboard",
     label: "India Dashboard",
     suggestions: [
-      "Summarize the latest verified national indicators on CIVIQ.",
+      "Summarize the latest verified national indicators on Perspective Prism.",
       "Explain the difference between nominal GDP and PPP GDP.",
-      "Which sectors currently have verified observations on CIVIQ?",
+      "Which sectors currently have verified observations on Perspective Prism?",
     ],
   },
   "/constitution": {
@@ -68,7 +68,7 @@ export const ROUTE_CONTEXT_MAP = {
     module: "manifesto",
     label: "Party Manifestos",
     suggestions: [
-      "How does CIVIQ document party manifestos without bias?",
+      "How does Perspective Prism document party manifestos without bias?",
       "What is the difference between a manifesto pledge and a verified outcome?",
       "How can I compare party promises across topics?",
     ],
@@ -78,24 +78,24 @@ export const ROUTE_CONTEXT_MAP = {
     label: "Manifesto Promises Tracker",
     suggestions: [
       "What implementation statuses are tracked for manifesto promises?",
-      "How does CIVIQ classify supporting vs contradicting evidence?",
-      "Summarize currently tracked manifesto promises on CIVIQ.",
+      "How does Perspective Prism classify supporting vs contradicting evidence?",
+      "Summarize currently tracked manifesto promises on Perspective Prism.",
     ],
   },
   "/fact-check": {
     module: "fact-check",
     label: "Fact-Check Explorer",
     suggestions: [
-      "Show recently verified fact-checks available on CIVIQ.",
-      "What verdict categories does CIVIQ use for public claims?",
-      "Why does CIVIQ require primary sources for every verdict?",
+      "Show recently verified fact-checks available on Perspective Prism.",
+      "What verdict categories does Perspective Prism use for public claims?",
+      "Why does Perspective Prism require primary sources for every verdict?",
     ],
   },
   "/rankings": {
     module: "rankings",
     label: "India & State Rankings",
     suggestions: [
-      "Summarize India's verified global ranking positions on CIVIQ.",
+      "Summarize India's verified global ranking positions on Perspective Prism.",
       "Why do methodology differences matter when comparing rankings?",
       "How are Indian states compared using verified indicators?",
     ],
@@ -104,7 +104,7 @@ export const ROUTE_CONTEXT_MAP = {
     module: "rankings",
     label: "India & State Rankings",
     suggestions: [
-      "Summarize India's verified global ranking positions on CIVIQ.",
+      "Summarize India's verified global ranking positions on Perspective Prism.",
       "How can I compare state performance fairly?",
       "Explain what Z-score and min-max normalization mean in rankings.",
     ],
@@ -113,8 +113,8 @@ export const ROUTE_CONTEXT_MAP = {
     module: "rankings",
     label: "Political & State Comparisons",
     suggestions: [
-      "Compare Indian states using verified CIVIQ indicators.",
-      "How can I compare political parties objectively on CIVIQ?",
+      "Compare Indian states using verified Perspective Prism indicators.",
+      "How can I compare political parties objectively on Perspective Prism?",
       "Where can I inspect comparative manifesto categories?",
     ],
   },
@@ -122,16 +122,16 @@ export const ROUTE_CONTEXT_MAP = {
     module: "map",
     label: "Interactive India Map",
     suggestions: [
-      "Which states and UTs have verified regional data on CIVIQ's map?",
+      "Which states and UTs have verified regional data on Perspective Prism's map?",
       "How can I inspect regional indicators for a state?",
-      "Why does CIVIQ omit unverified district boundaries?",
+      "Why does Perspective Prism omit unverified district boundaries?",
     ],
   },
   "/map": {
     module: "map",
     label: "Interactive India Map",
     suggestions: [
-      "Explore verified state and Union Territory profiles on CIVIQ.",
+      "Explore verified state and Union Territory profiles on Perspective Prism.",
       "How many Indian states vs Union Territories exist officially?",
       "Where can I check state air quality trends?",
     ],
@@ -141,7 +141,7 @@ export const ROUTE_CONTEXT_MAP = {
     label: "National Air Quality Monitor",
     suggestions: [
       "Explain how India's National Air Quality Index (AQI) bands work.",
-      "What verified environmental indicators does CIVIQ track?",
+      "What verified environmental indicators does Perspective Prism track?",
       "Explain PM2.5 vs PM10 and citizen health guidance.",
     ],
   },
@@ -149,9 +149,9 @@ export const ROUTE_CONTEXT_MAP = {
     module: "technology",
     label: "Science & Technology",
     suggestions: [
-      "What Indian science and technology initiatives are tracked on CIVIQ?",
+      "What Indian science and technology initiatives are tracked on Perspective Prism?",
       "Explain how Digital Public Infrastructure like UPI works.",
-      "Summarize ISRO milestones documented on CIVIQ.",
+      "Summarize ISRO milestones documented on Perspective Prism.",
     ],
   },
 };
