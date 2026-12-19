@@ -161,7 +161,6 @@ function mergeBackendWithGeometry(baseList, apiJurisdictions) {
 
 export default function IndiaMapView() {
   const [statesList, setStatesList] = useState(STATES_DATA);
-  const [dataSourceStorage, setDataSourceStorage] = useState("verified_baseline");
   const [selectedId, setSelectedId] = useState("MH");
   const [hoveredId, setHoveredId] = useState(null);
   const [metric, setMetric] = useState("literacy");
@@ -175,7 +174,6 @@ export default function IndiaMapView() {
       .then((res) => {
         if (Array.isArray(res?.jurisdictions) && res.jurisdictions.length === 36) {
           setStatesList(mergeBackendWithGeometry(STATES_DATA, res.jurisdictions));
-          if (res.storage) setDataSourceStorage(res.storage);
         }
       })
       .catch(() => {
@@ -277,7 +275,7 @@ export default function IndiaMapView() {
               borderRadius: 999,
             }}
           >
-            36 / 36 Jurisdictions • 543 Lok Sabha Seats ({dataSourceStorage === "mongodb" ? "MongoDB" : "API Verified"})
+            36 / 36 Jurisdictions • 543 Lok Sabha Seats
           </span>
         }
       />

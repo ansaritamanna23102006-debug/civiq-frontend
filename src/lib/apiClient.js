@@ -245,7 +245,7 @@ export function apiDelete(path, options = {}) {
 }
 
 /**
- * Checks live Perspective Prism backend API & MongoDB health via GET /api/v1/health.
+ * Checks live Perspective Prism backend API and database health via GET /api/v1/health.
  */
 export function checkApiHealth(options = {}) {
   return apiGet("/health", { auth: false, ...options });

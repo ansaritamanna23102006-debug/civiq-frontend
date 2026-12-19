@@ -105,9 +105,9 @@ export default function ManifestoPage() {
   return (
     <div>
       <PageHeader
-        kicker="MongoDB Election Manifesto Archive"
+        kicker="Election Manifesto Archive"
         title="Political Manifestos Library"
-        description="Structured text, key pledges, and election metadata extracted from 28 Lok Sabha and Vidhan Sabha party manifesto PDFs — indexed directly in MongoDB for fast querying."
+        description="Structured text, key pledges, and election metadata extracted from 28 Lok Sabha and Vidhan Sabha party manifesto PDFs, searchable in one place."
         actions={
           <Link href="/promises" className="btn-primary btn-sm">
             <span>Track Promise Delivery</span>
@@ -179,13 +179,13 @@ export default function ManifestoPage() {
         </div>
 
         <SectionHeading
-          kicker="MongoDB Collection: Manifestos"
+          kicker="Manifesto Documents"
           title={`Indexed Party Manifestos (${totalCount})`}
-          description="Click any manifesto document below to inspect extracted highlights, themes, and page excerpts stored directly in MongoDB."
+          description="Click any manifesto document below to inspect extracted highlights, themes, and page excerpts."
         />
 
         {loading ? (
-          <LoadingState title="Loading Manifesto Archive from MongoDB..." message="Fetching indexed party manifestos and extracted sections." />
+          <LoadingState title="Loading Manifesto Archive..." message="Fetching indexed party manifestos and extracted sections." />
         ) : error ? (
           <ErrorState title="Could not load manifesto library" message={error.message} onRetry={() => loadLibrary()} />
         ) : documents.length === 0 ? (
@@ -242,7 +242,7 @@ export default function ManifestoPage() {
         )}
       </div>
 
-      {/* Modal inspecting full extracted MongoDB record */}
+      {/* Modal inspecting full extracted manifesto record */}
       {isModalOpen && (
         <div
           className="civiq-modal-backdrop"
@@ -275,7 +275,7 @@ export default function ManifestoPage() {
 
             <h3 className="civiq-h3" style={{ fontSize: "1.28rem", marginBottom: "0.35rem" }}>{detailDoc.title}</h3>
             <div style={{ fontSize: "0.8rem", color: "var(--civiq-text-muted)", marginBottom: "1rem" }}>
-              Scope: {detailDoc.state} &bull; Pages: {detailDoc.pageCount} &bull; Language: {detailDoc.language} &bull; Indexed in MongoDB
+              Scope: {detailDoc.state} &bull; Pages: {detailDoc.pageCount} &bull; Language: {detailDoc.language}
             </div>
 
             {detailLoading ? (
